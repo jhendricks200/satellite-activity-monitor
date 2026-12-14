@@ -1,0 +1,80 @@
+{
+  "alabuga": {
+    "name": "Alabuga Special Economic Zone, Tatarstan, Russia",
+    "what": "Russia's main plant for Shahed-type (Geran) attack drones, in the south-east corner of the zone.",
+    "lon": 52.03,
+    "lat": 55.82,
+    "bbox": [
+      51.96,
+      55.78,
+      52.1,
+      55.86
+    ],
+    "reference": [
+      "2019-04",
+      "2020-10"
+    ],
+    "sources": [
+      {
+        "title": "A Closer Look at the Yelabuga UAV Factory",
+        "by": "Bermudez, Cha and Jun, CSIS Beyond Parallel",
+        "date": "2026-03-09",
+        "url": "https://beyondparallel.csis.org/a-closer-look-at-the-yelabuga-uav-factory/"
+      },
+      {
+        "title": "New Workshops and Warehouses Built at Alabuga Shahed Production Site",
+        "by": "Militarnyi",
+        "date": "2026-09-02",
+        "url": "https://militarnyi.com/en/news/new-workshops-and-warehouses-built-at-alabuga-shahed-production-site-satellite-imagery/"
+      }
+    ]
+  },
+  "yelabuga_control": {
+    "name": "Yelabuga town, Tatarstan, Russia (no-change control)",
+    "what": "Negative control. A settled town 8 km south of the Alabuga zone, including its protected historic centre. It is seen on the same satellite passes as Alabuga, so season, snow and cloud conditions are identical. No large construction is expected here.",
+    "control": true,
+    "lon": 52.06,
+    "lat": 55.76,
+    "bbox": [
+      52.02,
+      55.745,
+      52.1,
+      55.775
+    ],
+    "reference": [
+      "2019-04",
+      "2020-10"
+    ],
+    "sources": []
+  },
+  "palisades_fire": {
+    "name": "Palisades Fire, Los Angeles, California (civilian check with ground truth)",
+    "what": "Validation site. A wildfire with an official mapped perimeter and a known start date (7 January 2025), used to score the detector's flagged area and change month against ground truth.",
+    "validation": true,
+    "lon": -118.59,
+    "lat": 34.08,
+    "bbox": [
+      -118.71,
+      34.01,
+      -118.48,
+      34.15
+    ],
+    "reference": [
+      "2022-01",
+      "2024-12"
+    ],
+    "skip_months": [],
+    "truth": "truth/palisades_perimeter.geojson",
+    "truth_month": "2025-01",
+    "sources": [
+      {
+        "title": "WFIGS Interagency Fire Perimeters, incident 2025-CALFD-000738 (23,448 acres = 9,489.1 hectares, discovered 2025-01-07 18:30 UTC, perimeter current 2025-01-21)",
+        "by": "National Interagency Fire Center",
+        "date": "2025-01-21",
+        "url": "https://data-nifc.opendata.arcgis.com/datasets/nifc::wfigs-interagency-fire-perimeters/about"
+      }
+    ],
+    "cropland_filter": false,
+    "truth_hectares": 9489.1
+  }
+}

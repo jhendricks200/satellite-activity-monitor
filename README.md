@@ -3,10 +3,23 @@
 Watches strategic facilities on free Sentinel-2 satellite imagery and finds
 the month each change on the ground began.
 
-Imagery shows change on the ground. It does not show intent, and at 10 metres
-a pixel it resolves buildings, earthworks and burn scars, not vehicles or
-equipment. What a facility is comes from the published reporting cited for
-each site in `sites.json`.
+Imagery shows change on the ground. It does not show intent. What a facility
+is comes from the published reporting cited for each site in `sites.json`.
+
+### What the imagery can and cannot resolve
+
+Sentinel-2 does not record every band at the same detail. The blue, green,
+red and near-infrared bands are 10 m a pixel. The two shortwave infrared
+bands and the cloud classification layer are 20 m a pixel. This project
+resamples everything onto one 10 m grid so the bands line up, and resampling
+adds no detail. In practice:
+
+- The true-colour pictures and the vegetation index are real 10 m data.
+- The built-up, bare-soil and burn indices use shortwave infrared, so their
+  real detail is 20 m, and so is the edge of every cloud mask.
+- The smallest change reported is 0.3 hectares, about 30 pixels at 10 m or
+  8 pixels at 20 m. Large buildings, earthworks and burn scars are visible.
+  Vehicles, equipment and small structures are not.
 
 ## How it works
 
@@ -31,15 +44,101 @@ each site in `sites.json`.
    coloured by the year each change began, and `summary.json` listing the
    scene IDs behind every month so each result can be checked in the
    Copernicus Browser.
+6. **Score against ground truth where it exists.** `monitor/score.py`
+   compares the change map with an official outline and reports precision,
+   recall, F1 and false positive rate. It first checks that the outline
+   covers the officially reported area and stops if it does not.
+
+## Sites
+
+`sites.json` holds three kinds of site. Monitored sites are the strategic
+facilities the product is about. A no-change control is a settled town on
+the same satellite passes, used to measure false alarms. A validation site
+is a civilian event with official ground truth, used to put numbers on the
+detector, because nobody publishes ground truth for the strategic sites.
 
 ## Run it
 
     pip install -r requirements.txt
     python run.py alabuga 2019-04-01 2026-11-30
+    python run.py yelabuga_control 2019-04-01 2026-11-30
+    python run.py palisades_fire 2022-01-01 2025-07-31
     python -m pytest -q
+
+## Acceptance criteria
+
+Results are recorded in `RESULTS.md`. Each milestone is judged on numbers
+fixed before the run.
+
+**Milestone 1, baseline detector**
+
+1. No-change control: on a settled town seen on the same satellite passes as
+   a monitored site, the detector flags under 1% of the area.
+2. Known change: on Alabuga, the detector flags the construction that
+   published reporting describes, and every dated facility that can be
+   located falls in a change blob whose first month lies inside the
+   published construction window. (Open: the published reports give no
+   coordinates, so facilities must first be located from their figures.)
+3. Every month in `summary.json` lists the scene IDs it was built from.
+4. Tests pass.
+
+The civilian validation site was added after these criteria were written, so
+it has no pass bar. Its scores are reported as measured.
+
+**Milestone 2, learned detector**
+
+The two detectors want different inputs. The baseline reads a pixel's whole
+history, month after month. The network reads two pictures. OSCD supplies
+only pairs of pictures, so on OSCD the baseline cannot run as built: there
+is no history to measure a pixel's normal swing, no recent season for the
+cropland filter and nothing to date. A single headline number from OSCD
+would therefore favour the network. The comparison is split in two, and
+each part says who is at a disadvantage.
+
+*Comparison A, on OSCD (the network's home ground).* Ten test pairs, scored
+pixel by pixel: precision, recall, F1 and false positive rate.
+
+- The network is trained on the 14 training pairs.
+- The baseline runs in pair mode: picture one is the before state, picture
+  two is the after state, and a pixel is changed when any index shifts by
+  more than a threshold. This is the baseline's first test only, with the
+  history-based tests removed, and it is reported under the name "baseline,
+  pair mode" so it is not mistaken for the full detector.
+- Both methods may use the 14 training pairs to set their numbers (the
+  network its weights, the baseline its one threshold). Neither sees the ten
+  test pairs until the final score.
+- Both use the same six bands the monitor reads. OSCD is top-of-atmosphere
+  imagery and the monitor reads surface reflectance, which is a known gap
+  between the benchmark and the product.
+
+*Comparison B, on this project's sites (the baseline's home ground).* Both
+methods produce a change map for the same site and the same period, scored
+against the same truth.
+
+- The baseline runs in full, on the monthly series.
+- The network is given the baseline's own before and after pictures: the
+  median of the reference months and the median of the latest months.
+- Scored on: the no-change control (percent flagged), and a new validation
+  site with official ground truth that is chosen and frozen before either
+  method is run on it. The Palisades Fire is reported too, but it is not a
+  blind test for the baseline, because the cropland filter setting was
+  chosen after seeing its first score.
+- The network is out of its training range here, since OSCD is labelled
+  mostly for urban growth.
+
+*Decision rule.* What ships is decided by comparison B, because that is the
+product's task: the network ships only if it beats the full baseline on F1
+at the new validation site and does not flag more of the control.
+Comparison A is published as a benchmark figure whichever way it falls. If
+the baseline wins B, that result is published and the baseline ships alone.
+
+What the benchmark can and cannot show: OSCD is 24 Sentinel-2 image pairs
+(14 for training, 10 for testing), labelled mostly for urban growth. A score
+on it measures skill at urban change. It says nothing reliable about fire
+damage, demolition or earthworks, and it will not be presented as if it did.
 
 ## Status
 
-Milestone 1: data pipeline and baseline detector on one site. Next: a learned
-change detector trained and scored on the public OSCD benchmark, three more
+Milestone 1: data pipeline and baseline detector on one monitored site, a
+no-change control and a civilian validation site. Next: the learned detector and its comparison, more
 sites, and the website.
