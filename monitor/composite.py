@@ -1,4 +1,4 @@
-"""Turn individual passes into one clear picture per month.
+"""Turn individual scenes into one clear picture per month.
 
 A monthly composite is the per-pixel median of every clear view taken that
 month. Clouds and shadows were already set to NaN, so they drop out.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Facility Change Monitor</title>
-<meta name="description" content="Dated change at strategic facilities, detected on free Sentinel-2 satellite imagery and scored against ground truth.">
+<meta name="description" content="Detecting physical changes in free Sentinel-2 satellite imagery, estimating when they occurred, and scoring the method in the open.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,6 +14,7 @@
   <a class="mast-name" href="#top">Facility Change Monitor</a>
   <nav aria-label="Sections">
     <a href="#monitor">Monitor</a>
+    <a href="#model">Model choice</a>
     <a href="#scorecard">Scorecard</a>
     <a href="#validation">Validation</a>
     <a href="#method">Method</a>
@@ -23,11 +24,10 @@
 <main id="top">
 
 <section class="cover">
-  <p class="kicker">Change detection on free Sentinel-2 satellite imagery</p>
-  <h1>What changed at the facility, and in which month.</h1>
-  <p class="lede">This monitor reads every clear Sentinel-2 pass over a site, compares each
-    10 metre pixel with its own history, and reports where the ground changed for good and
-    the month it began. Every result names the satellite scenes behind it.</p>
+  <p class="kicker">Facility Change Monitor, on free Sentinel-2 imagery</p>
+  <h1>Satellite Change Detection</h1>
+  <p class="lede">Detecting physical changes in satellite imagery, estimating when they
+    occurred and tracing each finding back to its original source.</p>
   <p class="caveat">Imagery shows change on the ground. It does not show intent. What a
     facility is comes from the published reporting cited beside it.</p>
   <div class="tiles" id="tiles"></div>
@@ -71,7 +71,31 @@
   </div>
 </section>
 
-<section id="scorecard" class="band paper">
+<section id="model" class="band paper">
+  <div class="section-head">
+    <h2>Why the simpler model won</h2>
+    <p>A trained neural network outperformed the baseline on an academic benchmark. On an
+      independent wildfire evaluation, the baseline achieved 0.821 F1 against the network's
+      0.161. The network was excluded from deployment.</p>
+  </div>
+  <div class="rejected">
+    <p>The network is a small Siamese model trained on OSCD, a public benchmark of Sentinel-2
+      image pairs labelled for urban change. The rule for using it was written down before
+      any score was seen: it had to beat the simpler detector at a blind site and flag no
+      more of the control. It failed both.</p>
+    <div id="score-network"></div>
+    <p class="note">On its own benchmark the network is compared with the simpler detector cut
+      down to two pictures, which is all the benchmark provides. OSCD is 24 image pairs
+      labelled mostly for urban growth, so a score on it says little about other kinds of
+      change. The network also scored below the 0.579 its designers report with all 13 bands.</p>
+    <h4>Cost of the imagery mismatch</h4>
+    <p>The benchmark's pictures are top-of-atmosphere and the monitor reads surface
+      reflectance. Reading the same scenes both ways measured what that costs the network.</p>
+    <div id="score-gap"></div>
+  </div>
+</section>
+
+<section id="scorecard" class="band">
   <div class="section-head">
     <h2>Scorecard</h2>
     <p>What has been measured, against what, and what has not been measured yet. Scores were
@@ -89,16 +113,19 @@
         flagged. The last column is the share of correct pixels the detector dated to the
         month of the fire or the month after. The Eaton Fire was a blind test: its settings
         were fixed before the detector was run there. The Palisades Fire is not blind, because one setting was chosen there after
-        a first run scored recall 0.26. A fire perimeter contains unburned patches, so recall
-        cannot reach 1.0.</p>
+        a first run scored recall 0.26. A perimeter outlines the edge of a fire and can
+        enclose ground that did not burn. How much of the missing recall is unburned ground
+        has not been measured.</p>
     </article>
 
     <article class="card measured">
       <p class="card-tag">Measured</p>
-      <h3>A place where nothing happened</h3>
+      <h3>A control town with no known change</h3>
       <div id="score-control"></div>
-      <p class="note">Yelabuga town sits 8 km from the monitored site and is seen on the same
-        satellite passes, so season, snow and cloud are identical. One control in one climate.</p>
+      <p class="note">Yelabuga town sits 8 km from Alabuga and is seen in the same satellite
+        scenes, so season, snow and cloud are identical. The flagged patches were not checked
+        independently, so the figure is a ceiling on false alarms there and some of it may
+        be real change. One control in one climate.</p>
     </article>
 
     <article class="card unmeasured">
@@ -130,23 +157,6 @@
     </article>
   </div>
 
-  <div class="rejected">
-    <h3>A neural network was trained, tested and rejected</h3>
-    <p>A small Siamese network was trained on OSCD, a public benchmark of Sentinel-2 image
-      pairs labelled for urban change. The rule for using it was written down first: it had
-      to beat the simpler detector at the blind site and flag no more of the control. It
-      failed both, so the simpler detector is the one this site uses.</p>
-    <div id="score-network"></div>
-    <p class="note">On its own benchmark the network is compared with the simpler detector cut
-      down to two pictures, which is what the benchmark provides. OSCD is 24 image pairs
-      labelled mostly for urban growth, so a score on it says little about other kinds of
-      change. The network also scored below the 0.579 its designers report with all 13 bands.</p>
-    <h4>Cost of the imagery mismatch</h4>
-    <p>The benchmark's pictures are top-of-atmosphere and the monitor reads surface
-      reflectance. Reading the same passes both ways measured what that costs the network.</p>
-    <div id="score-gap"></div>
-  </div>
-
   <div class="record">
     <h3>Record of corrections</h3>
     <ul>
@@ -163,7 +173,7 @@
   </div>
 </section>
 
-<section id="validation" class="band">
+<section id="validation" class="band paper">
   <div class="section-head">
     <h2>Validation sites</h2>
     <p>Civilian sites with ground truth. They are here to test the detector, and they are
@@ -183,22 +193,25 @@
   </div>
 </section>
 
-<section id="method" class="band paper">
+<section id="method" class="band">
   <div class="section-head">
     <h2>Method and limits</h2>
   </div>
   <div class="columns">
     <ol class="steps">
-      <li><strong>Find every pass.</strong> Every Sentinel-2 pass over the site is listed
-        from a free public catalogue. A satellite passes about every five days.</li>
-      <li><strong>Keep only clear pixels.</strong> Cloud, cloud shadow, haze, snow and missing
-        data are removed pixel by pixel. A scene's overall cloud figure is not trusted.</li>
+      <li><strong>Find the scenes.</strong> Sentinel-2 scenes over the site are listed from a
+        free public catalogue. A scene is one image tile from one overflight, and a satellite
+        comes over about every five days. Scenes whose whole tile is rated more than half
+        cloud are left out at this step.</li>
+      <li><strong>Keep only clear pixels.</strong> In the scenes that remain, cloud, cloud
+        shadow, haze, snow and missing data are removed pixel by pixel. A scene with less
+        than a tenth of the site clear is dropped.</li>
       <li><strong>One picture per month.</strong> The clear views in each month are combined
         into a median picture.</li>
       <li><strong>Compare each pixel with its own past.</strong> Four spectral indices
         (vegetation, built-up, bare soil, burn) are compared between a reference period and
-        the most recent months. A pixel has changed when the shift is large and larger than
-        that pixel's normal swing.</li>
+        the most recent six months. A pixel has changed when the shift is large and larger
+        than that pixel's normal swing. Patches under 0.3 hectares are dropped.</li>
       <li><strong>Date it.</strong> The estimated month is when the pixel moved to its new
         state and stayed there.</li>
     </ol>

@@ -1,4 +1,7 @@
-"""Find Sentinel-2 passes over a site and read them onto one fixed 10 m grid.
+"""Find Sentinel-2 scenes over a site and read them onto one fixed 10 m grid.
+
+A scene is one image tile from one overflight. Two tiles can overlap a site,
+so one overflight can give two scenes.
 
 Imagery comes from the Earth Search catalog (Element 84), which serves the
 Sentinel-2 L2A archive on AWS as cloud-optimised GeoTIFFs. No login is needed.
@@ -42,7 +45,11 @@ def site_grid(site, pixel=10):
 
 
 def find_scenes(site, start, end, max_cloud=50):
-    """All L2A scenes over the site between two dates, oldest first."""
+    """L2A scenes over the site between two dates, oldest first.
+
+    Scenes whose whole tile is rated max_cloud percent cloud or more are left
+    out here. The rest are masked pixel by pixel in read_scene.
+    """
     search = Client.open(CATALOG).search(
         collections=["sentinel-2-l2a"],
         bbox=site["bbox"],
@@ -50,7 +57,7 @@ def find_scenes(site, start, end, max_cloud=50):
         query={"eo:cloud_cover": {"lt": max_cloud}},
     )
     scenes = sorted(search.items(), key=lambda item: item.datetime)
-    # The same pass can be listed twice when it was reprocessed; keep one.
+    # The same scene can be listed twice when it was reprocessed; keep one.
     seen, unique = set(), []
     for item in scenes:
         key = (item.datetime.date(), item.properties["grid:code"])

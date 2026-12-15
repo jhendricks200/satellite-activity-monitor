@@ -93,7 +93,10 @@ def base_entry(key, site, months, scenes, first):
         "flagged_hectares": round(float((first >= 0).sum()) * 0.01, 1),
         "flagged_percent": round(100 * float((first >= 0).mean()), 2),
         "months_used": len(months),
-        "passes_used": sum(len(ids) for ids in scenes.values()),
+        # A scene is one image tile from one overflight. Where tiles overlap, one overflight
+        # gives two scenes, so the count of distinct dates is given as well.
+        "scenes_used": sum(len(ids) for ids in scenes.values()),
+        "dates_used": len({scene_id.split("_")[2] for ids in scenes.values() for scene_id in ids}),
         "first_month": months[0], "last_month": months[-1],
         "size": list(web_size(first.shape[1], first.shape[0])),
         # run.py leaves out the snow months unless the site says otherwise

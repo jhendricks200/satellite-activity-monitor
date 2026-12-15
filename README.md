@@ -23,23 +23,30 @@ adds no detail. In practice:
 
 ## How it works
 
-1. **Find every pass.** `monitor/imagery.py` searches the free Earth Search
-   catalogue (Element 84, Sentinel-2 L2A on AWS) for every pass over the site.
-2. **Keep only clear pixels.** Each pass carries a scene classification layer.
-   Pixels classed as cloud, cloud shadow, cirrus, snow or no data are dropped
-   pixel by pixel. A scene's overall cloud figure is not enough: a pass rated
-   3% cloudy can still have a cloud over the site.
+1. **Find the scenes.** `monitor/imagery.py` searches the free Earth Search
+   catalogue (Element 84, Sentinel-2 L2A on AWS) for scenes over the site. A
+   scene is one image tile from one overflight. Where two tiles overlap a
+   site, one overflight gives two scenes, so scene counts are larger than
+   the number of acquisition dates. Scenes whose whole tile is rated 50%
+   cloud or more are left out at this step.
+2. **Keep only clear pixels.** Each scene carries a scene classification
+   layer. Pixels classed as cloud, cloud shadow, cirrus, snow or no data are
+   dropped pixel by pixel, because a tile rated 3% cloudy can still have a
+   cloud over the site. A scene with less than a tenth of the site clear is
+   dropped.
 3. **One picture per month.** `monitor/composite.py` takes the median of the
-   clear views in each month. Winter months are skipped because snow hides
-   the ground.
-4. **Test each pixel against its own history.** `monitor/detect.py` turns
+   clear views in each month. November to March are skipped by default
+   because snow hides the ground at Alabuga. A site can turn that off.
+4. **Compare each pixel's start with its end.** `monitor/detect.py` turns
    each month into four indices (vegetation, built-up, bare soil, burn). A
-   reference period gives each pixel its normal range: the median and a
-   robust spread (median absolute deviation). A month more than five robust
-   standard deviations away is unusual. A change is a pixel that becomes
-   unusual and stays that way for at least two of the next three clear
-   months, and its date is the first month of that run. Blobs under 0.3
-   hectares are dropped.
+   pixel's before state is its median over a reference period and its after
+   state is its median over the latest six months. It has changed when an
+   index moved by more than 0.15 and by more than three times that pixel's
+   normal swing in the reference period (a robust spread, the median
+   absolute deviation). Pixels that still turn green in season are filtered
+   out as cropland, unless a site turns that off. The change is dated to
+   the month the pixel crossed halfway to its after state and stayed there.
+   Blobs under 0.3 hectares are dropped.
 5. **Pictures and a summary.** `run.py` writes a before and after view, a map
    coloured by the year each change began, and `summary.json` listing the
    scene IDs behind every month so each result can be checked in the
@@ -58,7 +65,8 @@ everywhere in the outputs.
 
 `sites.json` holds three kinds of site. Monitored sites are the strategic
 facilities the product is about. A no-change control is a settled town on
-the same satellite passes, used to measure false alarms. A validation site
+the same satellite scenes, used to put a ceiling on false alarms: what is
+flagged there is either a false alarm or real change nobody has checked. A validation site
 is a civilian event with official ground truth, used to put numbers on the
 detector, because nobody publishes ground truth for the strategic sites.
 

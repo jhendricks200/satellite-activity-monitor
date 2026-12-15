@@ -13,6 +13,9 @@ function monthName(month) {
 const number = (value, digits = 0) =>
   value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const percent = (share, digits = 0) => `${number(share * 100, digits)}%`;
+// "532 satellite scenes on 211 dates". Overlapping tiles give two scenes on one date.
+const scenesAndDates = (site) => `${number(site.scenes_used)} satellite scenes` +
+  (site.dates_used === site.scenes_used ? "" : ` on ${number(site.dates_used)} dates`);
 
 // Small helper to build an element: el("p", {class: "note"}, "text")
 function el(tag, attributes = {}, ...children) {
@@ -74,11 +77,15 @@ function renderTiles(data) {
   const site = data.monitored[0];
   const eaton = data.checked.find((s) => s.key === "eaton_fire");
   const control = data.checked.find((s) => s.key === "yelabuga_control");
+  const desert = data.monitored.find((s) => s.key === "shahroud_missile");
+  const network = data.comparison_b.eaton_fire.network;
   const tiles = [
-    [`${number(site.flagged_hectares)} ha`, `of lasting change detected at Alabuga since ${site.before.month.slice(0, 4)}, from ${number(site.passes_used)} clear satellite passes`],
+    [`${number(site.flagged_hectares)} ha`, `of lasting change detected at Alabuga since ${site.before.month.slice(0, 4)}, from ${number(site.scenes_used)} satellite scenes`],
     [number(eaton.truth_check.f1, 2), "F1 at a blind wildfire test, scored against the official perimeter"],
-    [`${number(control.flagged_percent, 2)}%`, "of a no-change control town flagged by mistake"],
-    ["No number yet", "for construction accuracy. The scorecard says what is and is not measured.", "open"],
+    [`${number(control.flagged_percent, 2)}%`, "of the control area flagged as changed"],
+    ["Rejected", `A trained neural network scored F1 ${number(network.f1, 2)} at the same blind test, so it was left out`],
+    [`${number(desert.flagged_hectares)} ha`, "flagged at a desert site where the pictures show new buildings. A known miss, kept on the page"],
+    ["No number yet", "for construction accuracy. The scorecard says what is and is not measured", "open"],
   ];
   $("tiles").replaceChildren(...tiles.map(([big, what, extra]) =>
     el("div", { class: `tile ${extra || ""}` }, el("span", { class: "big" }, big), el("span", { class: "what" }, what))));
@@ -227,12 +234,12 @@ function renderScorecard(data) {
 
   $("score-control").replaceChildren(
     el("span", { class: "figure" }, `${number(control.flagged_percent, 2)}%`),
-    el("p", {}, `of the town was flagged as changed: ${number(control.flagged_hectares, 1)} of ${number(control.site_hectares)} hectares, over ${control.months_used} monthly pictures. The bar set beforehand was 1%.`));
+    el("p", {}, `of the control area was flagged as changed: ${number(control.flagged_hectares, 1)} of ${number(control.site_hectares)} hectares, over ${control.months_used} monthly pictures. The bar set beforehand was 1%.`));
 
   const desert = data.monitored.find((s) => s.key === "shahroud_missile");
   $("score-desert").replaceChildren(
     el("span", { class: "figure" }, `${number(desert.flagged_hectares)} ha`),
-    el("p", {}, `flagged across ${number(desert.site_hectares)} hectares, over ${desert.months_used} monthly pictures from ${number(desert.passes_used)} clear passes.`));
+    el("p", {}, `flagged across ${number(desert.site_hectares)} hectares, over ${desert.months_used} monthly pictures from ${number(desert.scenes_used)} satellite scenes.`));
 
   const a = data.comparison_a, b = data.comparison_b;
   const f1 = (scores) => number(scores.f1, 3);
@@ -273,7 +280,7 @@ function renderChecked(sites) {
     $("check-perimeter-label").style.display = site.perimeter ? "" : "none";
     const check = site.truth_check;
     const facts = [["Area flagged", `${number(site.flagged_hectares, 1)} ha (${number(site.flagged_percent, 2)}% of the site)`],
-      ["Monthly pictures", `${site.months_used}, from ${number(site.passes_used)} clear passes`]];
+      ["Monthly pictures", `${site.months_used}, from ${scenesAndDates(site)}`]];
     if (check) {
       facts.push(["Official perimeter", `${number(check.truth_hectares_official, 1)} ha`],
         ["Precision", number(check.precision, 3)], ["Recall", number(check.recall, 3)], ["F1", number(check.f1, 3)],

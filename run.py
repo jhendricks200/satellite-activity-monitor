@@ -2,7 +2,7 @@
 
     python run.py alabuga 2019-04-01 2026-11-30
 
-Steps: find every Sentinel-2 pass, read the clear pixels, build monthly
+Steps: find the Sentinel-2 scenes, read the clear pixels, build monthly
 composites (cached in data/), run the change detector, write pictures and a
 JSON summary to out/<site>/.
 """
@@ -34,10 +34,10 @@ def load_composites(key, site, start, end):
     for item in scenes:
         if item.datetime.strftime("%m") not in skip:
             by_month[composite.month_key(item)].append(item)
-    print(f"{len(scenes)} passes found, {sum(map(len, by_month.values()))} in months used")
+    print(f"{len(scenes)} scenes found, {sum(map(len, by_month.values()))} in months used")
 
     def build_month(month, items):
-        """Read one month's passes and save its composite. Returns the scene IDs used."""
+        """Read one month's scenes and save its composite. Returns the scene IDs used."""
         path, ids_path = cache / f"{month}.npy", cache / f"{month}.json"
         if path.exists():
             return json.loads(ids_path.read_text())
@@ -46,7 +46,7 @@ def load_composites(key, site, start, end):
             array = imagery.read_scene(item, grid)
             if array is not None:
                 kept.append((item.id, array))
-        print(f"{month}: {len(kept)} of {len(items)} passes clear enough", flush=True)
+        print(f"{month}: {len(kept)} of {len(items)} scenes clear enough", flush=True)
         if not kept:
             return None
         month_img = composite.monthly_composites({month: [a for _, a in kept]})[month]

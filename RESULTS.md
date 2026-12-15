@@ -1,5 +1,13 @@
 # Results
 
+A note on words, added 15 December 2026. Sections written before that date
+count "passes". Those counts are satellite scenes: one image tile from one
+overflight. Where two tiles overlap a site, one overflight gives two scenes.
+The Eaton Fire's 532 scenes fall on 211 dates and Tuapse's 345 on 186. At
+the other sites each date gave one scene. Scenes are also filtered once
+before any pixel is read: a scene whose whole tile is rated 50% cloud or
+more is not requested.
+
 Runs on 14 December 2026. For Alabuga and Yelabuga:
 `python run.py <site> 2019-04-01 2026-11-30`, before state April 2019 to
 October 2020, after state the latest six clear months, winter months
@@ -62,9 +70,12 @@ What this shows:
 - Almost everything flagged is inside the official outline (precision 0.96).
 - The detector did flag part of the two unburned islands as changed: the
   correction moved about 5 hectares from hits to false alarms.
-- Recall cannot reach 1.0 against this outline. A fire perimeter is the
-  outer edge of the fire and contains unburned patches and surviving
-  buildings.
+- A fire perimeter is the outer edge of the fire and can enclose unburned
+  patches and surviving buildings, so some of the missing recall may be
+  ground that did not burn. That share has not been measured. (Corrected 15
+  December 2026: this line used to say recall cannot reach 1.0 against the
+  outline. That was wrong as stated. A detector that flagged every pixel
+  inside the outline would score recall 1.0.)
 - Dating is weaker on fire than the area score. 29% of correctly flagged
   pixels are dated late, mostly to June 2025. Spring regrowth pulls those
   pixels back toward their before state, and they cross over again when the
@@ -289,7 +300,7 @@ to December 2023 (before the first reported strike), every month used
 (desert, and snow pixels are already removed by the cloud layer), all other
 settings at their defaults.
 
-| Monthly pictures | Clear passes | Site | Flagged |
+| Monthly pictures | Scenes used | Site | Flagged |
 |---|---|---|---|
 | 59 | 589 | 13,614 ha | 0 ha |
 

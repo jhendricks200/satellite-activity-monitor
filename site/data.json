@@ -22,7 +22,8 @@
    "flagged_hectares": 436.6,
    "flagged_percent": 5.43,
    "months_used": 54,
-   "passes_used": 282,
+   "scenes_used": 282,
+   "dates_used": 282,
    "first_month": "2019-04",
    "last_month": "2026-10",
    "size": [
@@ -331,7 +332,8 @@
    "flagged_hectares": 6.3,
    "flagged_percent": 0.45,
    "months_used": 53,
-   "passes_used": 345,
+   "scenes_used": 345,
+   "dates_used": 186,
    "first_month": "2022-04",
    "last_month": "2026-11",
    "size": [
@@ -617,7 +619,8 @@
    "flagged_hectares": 0.0,
    "flagged_percent": 0.0,
    "months_used": 59,
-   "passes_used": 589,
+   "scenes_used": 589,
+   "dates_used": 589,
    "first_month": "2022-01",
    "last_month": "2026-11",
    "size": [
@@ -903,7 +906,8 @@
    "flagged_hectares": 4002.5,
    "flagged_percent": 12.45,
    "months_used": 43,
-   "passes_used": 532,
+   "scenes_used": 532,
+   "dates_used": 211,
    "first_month": "2022-01",
    "last_month": "2025-07",
    "size": [
@@ -960,7 +964,8 @@
    "flagged_hectares": 6890.6,
    "flagged_percent": 20.26,
    "months_used": 43,
-   "passes_used": 168,
+   "scenes_used": 168,
+   "dates_used": 168,
    "first_month": "2022-01",
    "last_month": "2025-07",
    "size": [
@@ -1010,7 +1015,8 @@
    "flagged_hectares": 1.7,
    "flagged_percent": 0.1,
    "months_used": 54,
-   "passes_used": 274,
+   "scenes_used": 274,
+   "dates_used": 274,
    "first_month": "2019-04",
    "last_month": "2026-10",
    "size": [
