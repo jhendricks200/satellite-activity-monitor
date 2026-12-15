@@ -166,11 +166,16 @@ The page itself is three plain files with no libraries: `site/index.html`
 (the text), `site/style.css` (the look) and `site/app.js` (fills the page
 from `data.json`).
 
+    python run.py tuapse_refinery 2022-04-01 2026-11-30
     python build_site.py                       # after the run.py commands above
     python -m http.server 8000 --directory site
 
 The page puts the scorecard up front and keeps two things apart: wildfire
 validation, which has numbers, and construction detection at the monitored
 site, which does not yet.
+
+A second monitored site, the Tuapse oil refinery, was added during this
+milestone. Its numbers and the one setting chosen after a first run are in
+`RESULTS.md`.
 
 Next: more monitored sites.

@@ -241,3 +241,37 @@ Things done after the protocol was frozen, for the record:
 - The protocol does not name a source for Level-1C imagery. Google's public
   Sentinel-2 bucket was used, because the Level-1C bucket behind Earth
   Search charges the reader.
+
+# Milestone 3
+
+## Second monitored site: Tuapse oil refinery
+
+A monitored site, so there is no ground truth and no score. Published
+reporting (Militarnyi, 30 April 2026; UNITED24 Media, 26 April 2026) dates
+drone strikes on the refinery to 16, 20 and 28 April 2026 and says more than
+half of its storage tanks were destroyed or damaged. Those dates are
+reported by the outlets from commercial imagery and open-source analysts.
+The months below are this detector's estimates.
+
+| Run | Monthly pictures | Flagged | Dated April 2026 | Dated January 2026 | Dated January 2024 |
+|---|---|---|---|---|---|
+| First run, winter months left out (the default) | 35 | 8.3 ha (0.59%) | 4.4 ha | none (winter not used) | none (winter not used) |
+| Second run, every month used | 53 | 6.3 ha (0.45%) | 2.2 ha | 0.5 ha | 1.1 ha |
+
+The site's bounding box is 1,400 hectares and takes in the refinery, the
+port and part of the town. The largest flagged patch is a tank farm in the
+southern half of the refinery that turns from white tanks to black ground.
+
+Setting changed after seeing a result: the first run used the default that
+leaves out November to March, which exists for snow at Alabuga. With it, any
+change between November and April is dated to April, so an April estimate
+could not be told apart from a winter one. Tuapse is on the Black Sea coast
+and its winter pictures are usable, so `skip_months` was set to empty for
+this site and the run repeated. Both runs are in the table. The site shows
+the second.
+
+What this does and does not show. The estimated month of the largest patch
+agrees with the month of the reported strikes. That is one agreement at one
+site and it is not a score. The flagged patch is smaller than the area that
+looks burned in the pictures, and the smaller January 2024 and January 2026
+patches have not been checked against anything.

@@ -45,7 +45,7 @@ function makeViewer(figure, size, layerNames) {
   const afterSide = el("div", { class: "after-side" }, after, ...Object.values(layers));
   const leftTag = el("span", { class: "tag left" });
   const rightTag = el("span", { class: "tag right" });
-  const slider = el("input", { type: "range", min: "0", max: "100", value: "50", step: "0.5",
+  const slider = el("input", { type: "range", min: "0", max: "100", value: "30", step: "0.5",
     "aria-label": "Move the divider between the earlier and the later picture" });
   slider.addEventListener("input", () => stage.style.setProperty("--split", `${slider.value}%`));
 
@@ -84,18 +84,15 @@ function renderTiles(data) {
     el("div", { class: `tile ${extra || ""}` }, el("span", { class: "big" }, big), el("span", { class: "what" }, what))));
 }
 
-// ---- Monitored site ------------------------------------------------------
-function renderMonitor(site) {
-  $("monitor-name").textContent = site.name;
-  $("monitor-what").textContent = site.what;
-  const viewer = makeViewer($("monitor-viewer"), site.size, ["change"]);
-  // Start on the last picture taken in the same month of the year as the earlier one,
-  // so the two sides show the same season.
-  const sameSeason = site.frames.map((frame) => frame.month.slice(5)).lastIndexOf(site.before.month.slice(5));
-  let current = sameSeason >= 0 ? sameSeason : site.frames.length - 1;
+// ---- Monitored sites -----------------------------------------------------
+const SHORT_MONTHS = MONTHS.map((name) => name.slice(0, 3));
+// "2023-07" -> "Jul 2023", for the picture buttons
+const shortMonth = (month) => `${SHORT_MONTHS[Number(month.slice(5)) - 1]} ${month.slice(0, 4)}`;
 
-  function showFrame(index) {
-    current = index;
+function renderMonitored(sites) {
+  let viewer;   // the viewer for the site on show; rebuilt when the site changes
+
+  function showFrame(site, index) {
     const frame = site.frames[index];
     viewer.show({
       beforeImage: site.before.image, beforeLabel: monthName(site.before.month),
@@ -110,18 +107,38 @@ function renderMonitor(site) {
     renderTimeline(site, frame.month);
   }
 
-  $("monitor-frames").replaceChildren(...site.frames.map((frame, index) => {
-    const label = index === site.frames.length - 1 ? "Latest" : frame.month.slice(0, 4);
-    const button = el("button", { type: "button", title: monthName(frame.month) }, label);
-    button.addEventListener("click", () => showFrame(index));
-    return button;
+  function showSite(siteIndex) {
+    const site = sites[siteIndex];
+    [...$("monitor-tabs").children].forEach((tab, i) => tab.setAttribute("aria-selected", i === siteIndex));
+    $("monitor-name").textContent = site.name;
+    $("monitor-what").textContent = site.what;
+    viewer = makeViewer($("monitor-viewer"), site.size, ["change"]);
+    $("monitor-toggle").checked = true;
+    $("monitor-frames").replaceChildren(...site.frames.map((frame, index) => {
+      const button = el("button", { type: "button" }, shortMonth(frame.month));
+      button.addEventListener("click", () => showFrame(site, index));
+      return button;
+    }));
+    $("monitor-winter").textContent = site.skips_winter
+      ? "Snow hides the ground from November to March, so change over winter is dated to April."
+      : "Every month of the year is used at this site.";
+    $("monitor-sources").replaceChildren(...site.sources.map((source) =>
+      el("li", {}, el("a", { href: source.url, rel: "noopener" }, source.title), `. ${source.by}, ${source.date}.`)));
+    $("monitor-table").replaceChildren(table(["Estimated month", "Hectares"],
+      site.timeline.filter((row) => row.hectares > 0).map((row) => [monthName(row.month), number(row.hectares, 1)])));
+    // Start on the last picture taken in the same month of the year as the earlier one,
+    // so the two sides show the same season.
+    const sameSeason = site.frames.map((frame) => frame.month.slice(5)).lastIndexOf(site.before.month.slice(5));
+    showFrame(site, sameSeason >= 0 ? sameSeason : site.frames.length - 1);
+  }
+
+  $("monitor-tabs").replaceChildren(...sites.map((site, index) => {
+    const tab = el("button", { type: "button", role: "tab" }, site.name.split(",")[0]);
+    tab.addEventListener("click", () => showSite(index));
+    return tab;
   }));
   $("monitor-toggle").addEventListener("change", (event) => viewer.setLayerVisible("change", event.target.checked));
-  $("monitor-sources").replaceChildren(...site.sources.map((source) =>
-    el("li", {}, el("a", { href: source.url, rel: "noopener" }, source.title), `. ${source.by}, ${source.date}.`)));
-  $("monitor-table").replaceChildren(table(["Estimated month", "Hectares"],
-    site.timeline.filter((row) => row.hectares > 0).map((row) => [monthName(row.month), number(row.hectares, 1)])));
-  showFrame(current);
+  showSite(0);
 }
 
 // ---- Timeline: one bar per observed month --------------------------------
@@ -132,7 +149,7 @@ function renderTimeline(site, uptoMonth) {
   const barSpace = (width - left) / rows.length;
   const barWidth = Math.max(3, barSpace - 2);
   const peak = Math.max(...rows.map((row) => row.hectares));
-  const step = peak > 100 ? 50 : peak > 40 ? 20 : 10;
+  const step = peak > 100 ? 50 : peak > 40 ? 20 : peak > 10 ? 10 : peak > 4 ? 2 : 1;
   const topValue = Math.ceil(peak / step) * step;
   const y = (value) => top + (height - top - bottom) * (1 - value / topValue);
   const ns = "http://www.w3.org/2000/svg";
@@ -164,9 +181,13 @@ function renderTimeline(site, uptoMonth) {
     hit.addEventListener("blur", hideTip);
     add("rect", { class: row.month <= uptoMonth ? "bar" : "bar later", x, y: barTop, width: barWidth,
       height: Math.max(0, height - bottom - barTop), rx: Math.min(2, barWidth / 2), "pointer-events": "none" });
-    if (row.hectares === peak) add("text", { class: "value", x: x + barWidth / 2, y: barTop - 4, "text-anchor": "middle" }, `${number(row.hectares)} ha`);
-    // Year label under the first observed month of each year.
-    if (index === 0 || rows[index - 1].month.slice(0, 4) !== row.month.slice(0, 4)) {
+    if (row.hectares === peak) add("text", { class: "value", x: x + barWidth / 2, y: barTop - 4, "text-anchor": "middle" }, `${number(row.hectares, peak < 10 ? 1 : 0)} ha`);
+    // Year label under the first observed month of each year. A year with only a month
+    // or two at the start of the chart gets no label, so labels do not collide.
+    const year = row.month.slice(0, 4);
+    const startsYear = index === 0 || rows[index - 1].month.slice(0, 4) !== year;
+    const monthsShown = rows.filter((other) => other.month.slice(0, 4) === year).length;
+    if (startsYear && (index > 0 || monthsShown >= 4)) {
       add("line", { class: "grid", x1: x - 1, x2: x - 1, y1: height - bottom, y2: height - bottom + 6 });
       add("text", { x: x + 1, y: height - bottom + 18 }, row.month.slice(0, 4));
     }
@@ -267,7 +288,7 @@ function renderChecked(sites) {
 
 fetch("data.json").then((response) => response.json()).then((data) => {
   renderTiles(data);
-  renderMonitor(data.monitored[0]);
+  renderMonitored(data.monitored);
   renderScorecard(data);
   renderChecked(data.checked);
 });

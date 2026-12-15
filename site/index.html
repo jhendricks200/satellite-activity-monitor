@@ -36,9 +36,10 @@
 <section id="monitor" class="band">
   <div class="section-head">
     <h2>Monitored site</h2>
-    <p>One strategic site so far. Step through the years to see where the ground changed
+    <p>Two strategic sites so far. Step through the pictures to see where the ground changed
       and the month the detector estimates it began.</p>
   </div>
+  <div class="tabs" id="monitor-tabs" role="tablist"></div>
   <div class="desk">
     <figure class="viewer" id="monitor-viewer"></figure>
     <aside class="panel">
@@ -54,8 +55,7 @@
       <h4>Change by estimated month it began</h4>
       <div class="chart" id="monitor-chart"></div>
       <p class="note">Hectares of lasting change, by the month the detector estimates it began.
-        These are estimates from imagery, not confirmed dates. Snow hides the ground from
-        November to March, so change over winter is dated to April.</p>
+        These are estimates from imagery, not confirmed dates. <span id="monitor-winter"></span></p>
       <details>
         <summary>Table of the same numbers</summary>
         <div id="monitor-table"></div>
@@ -103,14 +103,17 @@
 
     <article class="card unmeasured">
       <p class="card-tag">Not yet measured</p>
-      <h3>Construction</h3>
-      <p>Construction is what the monitor is for, and its accuracy there has no number yet.
-        Nobody publishes ground truth for a site like Alabuga. The wildfire scores show the
-        method finds and dates one kind of change. They do not carry over to construction.</p>
-      <p>What exists so far: the flagged area at Alabuga matches the expansion that published
-        reporting describes, and the detector misses part of one large building site where
-        the land was already bare. A facility by facility check of estimated months against
-        published construction dates is still open.</p>
+      <h3>Construction and strike damage</h3>
+      <p>These are what the monitor is for, and its accuracy on them has no number yet.
+        Nobody publishes ground truth for sites like Alabuga or Tuapse. The wildfire scores
+        show the method finds and dates one kind of change. They do not carry over.</p>
+      <p>What exists so far. At Alabuga the flagged area matches the expansion that published
+        reporting describes, the detector misses part of one large building site where the
+        land was already bare, and a facility by facility check of estimated months against
+        published construction dates is still open. At Tuapse the largest flagged patch is
+        a tank farm that turns from white tanks to black ground, and its estimated month,
+        April 2026, is the month of the reported strikes. That is one agreement at one site,
+        and the patch covers only part of the ground that looks burned.</p>
     </article>
   </div>
 

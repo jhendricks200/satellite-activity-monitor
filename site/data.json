@@ -29,6 +29,7 @@
     890,
     903
    ],
+   "skips_winter": true,
    "before": {
     "month": "2020-07",
     "image": "img/alabuga/before.jpg"
@@ -307,6 +308,286 @@
      "hectares": 0.1
     }
    ]
+  },
+  {
+   "key": "tuapse_refinery",
+   "name": "Tuapse oil refinery, Krasnodar Krai, Russia",
+   "what": "Oil refinery and export tank farm on the Black Sea coast. Published satellite imagery analysis reports that drone strikes on 16, 20 and 28 April 2026 destroyed or damaged more than half of its storage tanks.",
+   "sources": [
+    {
+     "title": "Six Oil Tanks Burned Down at the Tuapse Oil Refinery Following the Drone Attack on April 28",
+     "by": "Vladyslav Khomenko, Militarnyi",
+     "date": "2026-04-30",
+     "url": "https://militarnyi.com/en/news/six-oil-tanks-tuapse-refinery-drone-attack/"
+    },
+    {
+     "title": "Massive Ukrainian Attack Cripples Key Russian Refinery in Tuapse. Here's What Satellite Images Reveal",
+     "by": "Ivan Khomenko, UNITED24 Media",
+     "date": "2026-04-26",
+     "url": "https://united24media.com/latest-news/massive-ukrainian-attack-cripples-key-russian-refinery-in-tuapse-heres-what-satellite-images-reveal-18229"
+    }
+   ],
+   "site_hectares": 1400,
+   "flagged_hectares": 6.3,
+   "flagged_percent": 0.45,
+   "months_used": 53,
+   "passes_used": 345,
+   "first_month": "2022-04",
+   "last_month": "2026-11",
+   "size": [
+    720,
+    778
+   ],
+   "skips_winter": false,
+   "before": {
+    "month": "2023-07",
+    "image": "img/tuapse_refinery/before.jpg"
+   },
+   "frames": [
+    {
+     "month": "2024-07",
+     "image": "img/tuapse_refinery/2024-07.jpg",
+     "overlay": "img/tuapse_refinery/2024-07_change.png",
+     "hectares_so_far": 1.2,
+     "scenes": [
+      "S2A_37TEJ_20240703_0_L2A",
+      "S2A_37TDJ_20240703_0_L2A",
+      "S2A_37TDJ_20240713_0_L2A",
+      "S2B_37TEJ_20240718_0_L2A",
+      "S2B_37TDJ_20240718_0_L2A",
+      "S2B_37TEJ_20240728_0_L2A",
+      "S2B_37TDJ_20240728_0_L2A"
+     ]
+    },
+    {
+     "month": "2025-07",
+     "image": "img/tuapse_refinery/2025-07.jpg",
+     "overlay": "img/tuapse_refinery/2025-07_change.png",
+     "hectares_so_far": 1.9,
+     "scenes": [
+      "S2C_37TEJ_20250708_0_L2A",
+      "S2C_37TDJ_20250708_0_L2A",
+      "S2A_37TEJ_20250710_1_L2A",
+      "S2A_37TDJ_20250710_0_L2A",
+      "S2B_37TEJ_20250713_0_L2A",
+      "S2B_37TDJ_20250713_0_L2A",
+      "S2C_37TEJ_20250718_0_L2A",
+      "S2C_37TDJ_20250718_0_L2A",
+      "S2A_37TDJ_20250720_0_L2A",
+      "S2B_37TEJ_20250723_0_L2A",
+      "S2B_37TDJ_20250723_1_L2A",
+      "S2C_37TEJ_20250728_0_L2A",
+      "S2C_37TDJ_20250728_0_L2A",
+      "S2A_37TEJ_20250730_1_L2A",
+      "S2A_37TDJ_20250730_0_L2A"
+     ]
+    },
+    {
+     "month": "2026-03",
+     "image": "img/tuapse_refinery/2026-03.jpg",
+     "overlay": "img/tuapse_refinery/2026-03_change.png",
+     "hectares_so_far": 2.8,
+     "scenes": [
+      "S2A_37TEJ_20260307_1_L2A",
+      "S2A_37TDJ_20260307_0_L2A",
+      "S2B_37TEJ_20260310_0_L2A",
+      "S2B_37TDJ_20260310_1_L2A",
+      "S2C_37TEJ_20260315_0_L2A",
+      "S2C_37TDJ_20260315_0_L2A"
+     ]
+    },
+    {
+     "month": "2026-05",
+     "image": "img/tuapse_refinery/2026-05.jpg",
+     "overlay": "img/tuapse_refinery/2026-05_change.png",
+     "hectares_so_far": 5.3,
+     "scenes": [
+      "S2B_37TEJ_20260509_0_L2A",
+      "S2B_37TDJ_20260509_0_L2A",
+      "S2C_37TEJ_20260514_0_L2A",
+      "S2C_37TDJ_20260514_0_L2A"
+     ]
+    },
+    {
+     "month": "2026-07",
+     "image": "img/tuapse_refinery/2026-07.jpg",
+     "overlay": "img/tuapse_refinery/2026-07_change.png",
+     "hectares_so_far": 6.2,
+     "scenes": [
+      "S2B_37TEJ_20260708_1_L2A",
+      "S2B_37TDJ_20260708_0_L2A",
+      "S2C_37TEJ_20260713_0_L2A",
+      "S2C_37TDJ_20260713_0_L2A",
+      "S2B_37TEJ_20260718_0_L2A",
+      "S2B_37TDJ_20260718_0_L2A",
+      "S2C_37TEJ_20260723_0_L2A",
+      "S2C_37TDJ_20260723_0_L2A",
+      "S2B_37TEJ_20260728_0_L2A",
+      "S2B_37TDJ_20260728_1_L2A"
+     ]
+    },
+    {
+     "month": "2026-10",
+     "image": "img/tuapse_refinery/2026-10.jpg",
+     "overlay": "img/tuapse_refinery/2026-10_change.png",
+     "hectares_so_far": 6.3,
+     "scenes": [
+      "S2A_37TEJ_20261003_1_L2A",
+      "S2A_37TDJ_20261003_0_L2A",
+      "S2B_37TEJ_20261006_0_L2A",
+      "S2B_37TDJ_20261006_0_L2A",
+      "S2C_37TEJ_20261011_0_L2A",
+      "S2C_37TDJ_20261011_0_L2A",
+      "S2C_37TDJ_20261021_0_L2A",
+      "S2A_37TEJ_20261023_1_L2A",
+      "S2A_37TDJ_20261023_0_L2A",
+      "S2B_37TEJ_20261026_0_L2A",
+      "S2B_37TDJ_20261026_1_L2A"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "month": "2023-11",
+     "hectares": 0.1
+    },
+    {
+     "month": "2024-01",
+     "hectares": 1.1
+    },
+    {
+     "month": "2024-02",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-03",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-04",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-05",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-06",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-07",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-08",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-09",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-10",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-11",
+     "hectares": 0.3
+    },
+    {
+     "month": "2024-12",
+     "hectares": 0.1
+    },
+    {
+     "month": "2025-01",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-02",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-03",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-04",
+     "hectares": 0.1
+    },
+    {
+     "month": "2025-05",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-06",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-07",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-08",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-09",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-10",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-11",
+     "hectares": 0.2
+    },
+    {
+     "month": "2025-12",
+     "hectares": 0.2
+    },
+    {
+     "month": "2026-01",
+     "hectares": 0.5
+    },
+    {
+     "month": "2026-03",
+     "hectares": 0.1
+    },
+    {
+     "month": "2026-04",
+     "hectares": 2.2
+    },
+    {
+     "month": "2026-05",
+     "hectares": 0.3
+    },
+    {
+     "month": "2026-06",
+     "hectares": 0.6
+    },
+    {
+     "month": "2026-07",
+     "hectares": 0.2
+    },
+    {
+     "month": "2026-08",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-09",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-10",
+     "hectares": 0.1
+    },
+    {
+     "month": "2026-11",
+     "hectares": 0.0
+    }
+   ]
   }
  ],
  "checked": [
@@ -333,6 +614,7 @@
     1400,
     1079
    ],
+   "skips_winter": false,
    "before": {
     "month": "2024-12",
     "image": "img/eaton_fire/before.jpg"
@@ -389,6 +671,7 @@
     1400,
     1034
    ],
+   "skips_winter": false,
    "before": {
     "month": "2024-12",
     "image": "img/palisades_fire/before.jpg"
@@ -435,9 +718,10 @@
    "first_month": "2019-04",
    "last_month": "2026-10",
    "size": [
-    507,
-    341
+    1014,
+    682
    ],
+   "skips_winter": true,
    "before": {
     "month": "2020-10",
     "image": "img/yelabuga_control/before.jpg"

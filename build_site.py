@@ -22,27 +22,38 @@ NEW = (255, 222, 54, 235)      # change that began since the previous frame: hig
 EARLIER = (95, 205, 228, 170)  # change that began before that: pale blue
 OUTLINE = (255, 255, 255, 255)
 MAX_WIDTH = 1400               # wider pictures are shrunk to this for the web
+MIN_WIDTH = 700                # narrower pictures are enlarged by a whole number to reach this
 
 WINDOWS = {  # site -> the run window used for it
     "alabuga": ("2019-04-01", "2026-11-30"),
     "yelabuga_control": ("2019-04-01", "2026-11-30"),
     "palisades_fire": ("2022-01-01", "2025-07-31"),
     "eaton_fire": ("2022-01-01", "2025-07-31"),
+    "tuapse_refinery": ("2022-04-01", "2026-11-30"),
 }
-# Alabuga is shown one July at a time (the only month fully clear every year), then the latest month.
-ALABUGA_BEFORE = "2020-07"
-ALABUGA_FRAMES = ["2021-07", "2022-07", "2023-07", "2024-07", "2025-07", "2026-07", "2026-10"]
+# Monitored sites: the earlier picture, and the later pictures to step through.
+MONITORED = {
+    # One July at a time (the only month fully clear every year), then the latest month.
+    "alabuga": {"before": "2020-07",
+                "frames": ["2021-07", "2022-07", "2023-07", "2024-07", "2025-07", "2026-07", "2026-10"]},
+    # Two summers, then the month before and the month after the reported April 2026 strikes.
+    "tuapse_refinery": {"before": "2023-07",
+                        "frames": ["2024-07", "2025-07", "2026-03", "2026-05", "2026-07", "2026-10"]},
+}
 
 
-def shrink(image):
-    if image.width <= MAX_WIDTH:
-        return image
-    return image.resize((MAX_WIDTH, round(image.height * MAX_WIDTH / image.width)), Image.LANCZOS)
+def web_size(width, height):
+    """The size a picture is saved at: shrunk if very wide, enlarged if small."""
+    if width > MAX_WIDTH:
+        return MAX_WIDTH, round(height * MAX_WIDTH / width)
+    factor = -(-MIN_WIDTH // width) if width < MIN_WIDTH else 1   # rounds up
+    return width * factor, height * factor
 
 
 def save_picture(composite, path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    shrink(Image.fromarray(render.true_colour(composite.astype("float32")))).save(path, quality=88)
+    image = Image.fromarray(render.true_colour(composite.astype("float32")))
+    image.resize(web_size(*image.size), Image.LANCZOS).save(path, quality=88)
     return str(path.relative_to(SITE))
 
 
@@ -52,9 +63,7 @@ def save_overlay(layers, shape, path):
     for mask, colour in layers:
         rgba[mask] = colour
     image = Image.fromarray(rgba)
-    if image.width > MAX_WIDTH:
-        image = image.resize((MAX_WIDTH, round(image.height * MAX_WIDTH / image.width)), Image.NEAREST)
-    image.save(path, optimize=True)
+    image.resize(web_size(*image.size), Image.NEAREST).save(path, optimize=True)
     return str(path.relative_to(SITE))
 
 
@@ -79,8 +88,9 @@ def base_entry(key, site, months, scenes, first):
         "months_used": len(months),
         "passes_used": sum(len(ids) for ids in scenes.values()),
         "first_month": months[0], "last_month": months[-1],
-        "size": [min(first.shape[1], MAX_WIDTH),
-                 first.shape[0] if first.shape[1] <= MAX_WIDTH else round(first.shape[0] * MAX_WIDTH / first.shape[1])],
+        "size": list(web_size(first.shape[1], first.shape[0])),
+        # run.py leaves out the snow months unless the site says otherwise
+        "skips_winter": site.get("skip_months") != [],
     }
 
 
@@ -88,11 +98,11 @@ def build_monitored(key, sites):
     site, months, stack, scenes, grid, first = load(key, sites)
     folder = SITE / "img" / key
     entry = base_entry(key, site, months, scenes, first)
-    entry["before"] = {"month": ALABUGA_BEFORE,
-                       "image": save_picture(stack[months.index(ALABUGA_BEFORE)], folder / "before.jpg")}
+    before = MONITORED[key]["before"]
+    entry["before"] = {"month": before, "image": save_picture(stack[months.index(before)], folder / "before.jpg")}
     entry["frames"] = []
     previous = months.index(site["reference"][1]) if site["reference"][1] in months else 0
-    for month in ALABUGA_FRAMES:
+    for month in MONITORED[key]["frames"]:
         t = months.index(month)
         new = (first > previous) & (first <= t)
         earlier = (first >= 0) & (first <= previous)
@@ -131,7 +141,7 @@ def build_checked(key, sites):
 def main():
     sites = json.loads(Path("sites.json").read_text())
     data = {
-        "monitored": [build_monitored("alabuga", sites)],
+        "monitored": [build_monitored(key, sites) for key in MONITORED],
         "checked": [build_checked(k, sites) for k in ("eaton_fire", "palisades_fire", "yelabuga_control")],
         "comparison_a": json.loads(Path("out/m2/comparison_a.json").read_text()),
         "comparison_b": json.loads(Path("out/m2/comparison_b.json").read_text()),

@@ -29,6 +29,37 @@
       }
     ]
   },
+  "tuapse_refinery": {
+    "name": "Tuapse oil refinery, Krasnodar Krai, Russia",
+    "what": "Oil refinery and export tank farm on the Black Sea coast. Published satellite imagery analysis reports that drone strikes on 16, 20 and 28 April 2026 destroyed or damaged more than half of its storage tanks.",
+    "lon": 39.098,
+    "lat": 44.103,
+    "bbox": [
+      39.075,
+      44.085,
+      39.12,
+      44.12
+    ],
+    "reference": [
+      "2022-04",
+      "2023-10"
+    ],
+    "sources": [
+      {
+        "title": "Six Oil Tanks Burned Down at the Tuapse Oil Refinery Following the Drone Attack on April 28",
+        "by": "Vladyslav Khomenko, Militarnyi",
+        "date": "2026-04-30",
+        "url": "https://militarnyi.com/en/news/six-oil-tanks-tuapse-refinery-drone-attack/"
+      },
+      {
+        "title": "Massive Ukrainian Attack Cripples Key Russian Refinery in Tuapse. Here's What Satellite Images Reveal",
+        "by": "Ivan Khomenko, UNITED24 Media",
+        "date": "2026-04-26",
+        "url": "https://united24media.com/latest-news/massive-ukrainian-attack-cripples-key-russian-refinery-in-tuapse-heres-what-satellite-images-reveal-18229"
+      }
+    ],
+    "skip_months": []
+  },
   "yelabuga_control": {
     "name": "Yelabuga town, Tatarstan, Russia (no-change control)",
     "what": "Negative control. A settled town 8 km south of the Alabuga zone, including its protected historic centre. It is seen on the same satellite passes as Alabuga, so season, snow and cloud conditions are identical. No large construction is expected here.",
