@@ -6,53 +6,93 @@
 <title>Facility Change Monitor</title>
 <meta name="description" content="Detecting physical changes in free Sentinel-2 satellite imagery, estimating when they occurred, and scoring the method in the open.">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111318'/%3E%3Crect x='5' y='5' width='10' height='10' fill='%235fcde4'/%3E%3Crect x='17' y='17' width='10' height='10' fill='%23ffde36'/%3E%3Crect x='17' y='5' width='10' height='10' fill='none' stroke='%23eef1f6' stroke-width='1.5'/%3E%3Crect x='5' y='17' width='10' height='10' fill='none' stroke='%23eef1f6' stroke-width='1.5'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("fcm-theme");
+    var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    if (dark) document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="mast">
-  <a class="mast-name" href="#top">Facility Change Monitor</a>
-  <nav aria-label="Sections">
-    <a href="#monitor">Monitor</a>
-    <a href="#model">Model choice</a>
-    <a href="#scorecard">Scorecard</a>
-    <a href="#validation">Validation</a>
-    <a href="#method">Method</a>
+  <a class="mast-name" href="#overview" data-nav="overview">Facility Change Monitor</a>
+  <nav class="mast-nav" aria-label="Sections">
+    <a href="#overview" data-nav="overview" aria-current="page">Overview</a>
+    <a href="#monitor" data-nav="monitor">Monitor</a>
+    <a href="#model" data-nav="model">Model choice</a>
+    <a href="#scorecard" data-nav="scorecard">Scorecard</a>
+    <a href="#validation" data-nav="validation">Validation</a>
+    <a href="#method" data-nav="method">Method</a>
   </nav>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <path d="M13.2 10.4A5.5 5.5 0 0 1 5.6 2.8a5.5 5.5 0 1 0 7.6 7.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+    <svg class="icon-sun" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="theme-label" id="theme-label">Dark</span>
+  </button>
 </header>
 
 <main id="top">
 
-<section class="cover">
+<section id="overview" class="view cover" data-view="overview">
   <div class="cover-stage">
-    <div class="cover-picture" id="cover-picture">
-      <div class="cover-count">
-        <p class="cover-place" id="cover-place"></p>
-        <p class="cover-year" id="cover-year"></p>
-        <p class="cover-readout" id="cover-readout"></p>
-      </div>
-      <p class="cover-credit" id="cover-credit"></p>
-      <div class="cover-controls">
-        <ul class="legend">
-          <li><span class="swatch new"></span>Began since the previous July</li>
-          <li><span class="swatch earlier"></span>Began earlier</li>
-        </ul>
-        <div class="cover-years" id="cover-years" role="group" aria-label="Year shown"></div>
-      </div>
-    </div>
     <div class="cover-plate">
       <h1>Satellite Change Detection</h1>
       <p class="lede">Detecting physical changes in satellite imagery, estimating when they
         occurred and tracing each finding back to its original source.</p>
-      <p class="caveat"><mark>Imagery shows change on the ground. It does not show intent.</mark> What a
+      <p class="caveat"><strong>Imagery shows change on the ground. It does not show intent.</strong> What a
         facility is comes from the published reporting cited beside it.</p>
-      <p class="cover-next"><a href="#monitor">Compare the pictures yourself, at three sites</a></p>
+      <a class="cover-cta" href="#monitor" data-nav="monitor">
+        <span>Compare the pictures yourself, at three sites</span>
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+          <path d="M3 8h10m0 0-4-4m4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="cover-viewport">
+      <div class="cover-picture" id="cover-picture">
+        <div class="cover-scrim-top" aria-hidden="true"></div>
+        <div class="cover-count">
+          <p class="cover-place" id="cover-place"></p>
+          <p class="cover-year" id="cover-year"></p>
+          <p class="cover-readout" id="cover-readout"></p>
+        </div>
+        <div class="cover-meta">
+          <p class="cover-credit" id="cover-credit"></p>
+          <div class="scale-hud" id="cover-scale" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="cover-dock">
+        <div class="cover-dock-row">
+          <ul class="legend">
+            <li><span class="swatch new"></span>Began since the previous July</li>
+            <li><span class="swatch earlier"></span>Began earlier</li>
+          </ul>
+          <div class="cover-years" id="cover-years" role="group" aria-label="Year shown"></div>
+        </div>
+        <div class="cover-track" aria-hidden="true">
+          <span class="cover-progress" id="cover-progress"></span>
+        </div>
+      </div>
     </div>
   </div>
+
   <dl class="facts" id="tiles"></dl>
 </section>
 
-<section id="monitor" class="band">
+<section id="monitor" class="view band" data-view="monitor" hidden>
   <div class="section-head">
     <h2>Monitored site</h2>
     <p>Three strategic sites so far. Step through the pictures to see where the ground changed
@@ -64,8 +104,18 @@
     <aside class="panel">
       <h3 id="monitor-name"></h3>
       <p id="monitor-what"></p>
-      <div class="frames" id="monitor-frames" role="group" aria-label="Choose the picture on the right"></div>
-      <label class="check"><input type="checkbox" id="monitor-toggle" checked> Show detected change</label>
+      <div class="frame-toolbar">
+        <button type="button" class="play-btn" id="monitor-play" aria-label="Play frames in sequence">Play</button>
+        <div class="frames" id="monitor-frames" role="group" aria-label="Choose the picture on the right"></div>
+      </div>
+      <div class="overlay-bar">
+        <span class="overlay-label">Detected change</span>
+        <div class="segmented" id="monitor-overlay-mode" role="group" aria-label="Detected change overlay visibility">
+          <button type="button" data-opacity="1" aria-pressed="true">Full</button>
+          <button type="button" data-opacity="0.5" aria-pressed="false">50%</button>
+          <button type="button" data-opacity="0" aria-pressed="false">Off</button>
+        </div>
+      </div>
       <p class="readout" id="monitor-readout"></p>
       <ul class="legend">
         <li><span class="swatch new"></span>Began since the previous picture</li>
@@ -88,9 +138,13 @@
       <ul class="sources" id="monitor-sources"></ul>
     </aside>
   </div>
+  <nav class="view-pager" aria-label="Section navigation">
+    <a href="#overview" data-nav="overview">← Overview</a>
+    <a href="#model" data-nav="model">Next: Model choice →</a>
+  </nav>
 </section>
 
-<section id="model" class="band paper">
+<section id="model" class="view band" data-view="model" hidden>
   <div class="section-head">
     <h2>Does a bigger model earn its place?</h2>
     <p>Two experiments, each with its rules written down first. A small network trained from
@@ -99,9 +153,10 @@
       could barely see a burn scar. Two larger sizes of it followed. They did not clearly do
       better, because one training run moves the score about as much as size does.</p>
   </div>
-  <div class="rejected">
+
+  <div class="model-block">
     <h3>Three versions and three sizes, scored on sites none of them had seen</h3>
-    <p>After the detector missed two solar farms, three versions were fixed and committed
+    <p class="lead-copy">After the detector missed two solar farms, three versions were fixed and committed
       before the test sites were opened: the detector as it stood, a revised detector that
       is still a per-pixel rule with no training, and Prithvi-EO-2.0, a model pretrained on
       4.2 million satellite samples, in its smallest size and fine-tuned on 24 other solar
@@ -109,38 +164,63 @@
       try a larger model only if the smaller one was competitive. The largest size followed
       on a rented graphics card under the same rule. Solar farms and city building change
       are separate tests.</p>
-    <div id="score-versions"></div>
-    <p class="note" id="score-versions-note"></p>
-    <p id="score-sizes-note"></p>
-    <p>Prithvi wins the solar test by a wide margin, and the smallest size is the cheapest
-      version to run once trained, because it needs two summer pictures where the detectors
-      need six years of them. Its cost is labelled data: official outlines of 24 farms.
-      Trained on solar farms it finds almost none of a burn scar at any size, so under
-      the rule written beforehand it is a specialist and is not used at the monitored sites. The revised detector meets the rule to replace
-      the original there, but most of its gain came from one of the four farms (0.62 there,
-      under 0.2 at the other three), while Prithvi was consistent across all four. The
-      original detector therefore stays at the monitored sites for now.</p>
-    <h3>The earlier experiment: why the simpler model won</h3>
-    <p>A trained neural network outperformed the baseline on an academic benchmark. On an
-      independent wildfire evaluation, the baseline achieved 0.821 F1 against the network's
-      0.161. The network was excluded from deployment.</p>
-    <p>The network is a small Siamese model trained on OSCD, a public benchmark of Sentinel-2
-      image pairs labelled for urban change. The rule for using it was written down before
-      any score was seen: it had to beat the simpler detector at a blind site and flag no
-      more of the control. It failed both.</p>
-    <div id="score-network"></div>
-    <p class="note">On its own benchmark the network is compared with the simpler detector cut
-      down to two pictures, which is all the benchmark provides. OSCD is 24 image pairs
-      labelled mostly for urban growth, so a score on it says little about other kinds of
-      change. The network also scored below the 0.579 its designers report with all 13 bands.</p>
-    <h4>Cost of the imagery mismatch</h4>
-    <p>The benchmark's pictures are top-of-atmosphere and the monitor reads surface
-      reflectance. Reading the same scenes both ways measured what that costs the network.</p>
-    <div id="score-gap"></div>
+
+    <figure class="model-graphic" id="model-visual"></figure>
+
+    <div class="editorial-split">
+      <div class="editorial-main">
+        <div id="score-versions"></div>
+        <p class="note" id="score-versions-note"></p>
+      </div>
+      <aside class="editorial-aside">
+        <h4>What the scaling runs showed</h4>
+        <p id="score-sizes-note"></p>
+        <p>Prithvi wins the solar test by a wide margin, and the smallest size is the cheapest
+          version to run once trained, because it needs two summer pictures where the detectors
+          need six years of them. Its cost is labelled data: official outlines of 24 farms.
+          Trained on solar farms it finds almost none of a burn scar at any size, so under
+          the rule written beforehand it is a specialist and is not used at the monitored sites.
+          The revised detector meets the rule to replace the original there, but most of its gain
+          came from one of the four farms (0.62 there, under 0.2 at the other three), while
+          Prithvi was consistent across all four. The original detector therefore stays at the
+          monitored sites for now.</p>
+      </aside>
+    </div>
   </div>
+
+  <div class="model-block model-earlier">
+    <h3>The earlier experiment: why the simpler model won</h3>
+    <div class="editorial-split">
+      <div class="editorial-main">
+        <p>A trained neural network outperformed the baseline on an academic benchmark. On an
+          independent wildfire evaluation, the baseline achieved 0.821 F1 against the network's
+          0.161. The network was excluded from deployment.</p>
+        <p>The network is a small Siamese model trained on OSCD, a public benchmark of Sentinel-2
+          image pairs labelled for urban change. The rule for using it was written down before
+          any score was seen: it had to beat the simpler detector at a blind site and flag no
+          more of the control. It failed both.</p>
+        <div id="score-network"></div>
+        <p class="note">On its own benchmark the network is compared with the simpler detector cut
+          down to two pictures, which is all the benchmark provides. OSCD is 24 image pairs
+          labelled mostly for urban growth, so a score on it says little about other kinds of
+          change. The network also scored below the 0.579 its designers report with all 13 bands.</p>
+      </div>
+      <aside class="editorial-aside">
+        <h4>Cost of the imagery mismatch</h4>
+        <p>The benchmark's pictures are top-of-atmosphere and the monitor reads surface
+          reflectance. Reading the same scenes both ways measured what that costs the network.</p>
+        <div id="score-gap"></div>
+      </aside>
+    </div>
+  </div>
+
+  <nav class="view-pager" aria-label="Section navigation">
+    <a href="#monitor" data-nav="monitor">← Monitor</a>
+    <a href="#scorecard" data-nav="scorecard">Next: Scorecard →</a>
+  </nav>
 </section>
 
-<section id="scorecard" class="band">
+<section id="scorecard" class="view band" data-view="scorecard" hidden>
   <div class="section-head">
     <h2>Scorecard</h2>
     <p>What has been measured, against what, and what has not been measured yet. Scores were
@@ -150,7 +230,7 @@
 
   <div class="cards">
     <article class="card measured">
-      <p class="card-tag">Measured</p>
+      <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Measured</p>
       <h3>Wildfire burn scars</h3>
       <p>The detector's flagged area, scored pixel by pixel against official fire perimeters
         from the National Interagency Fire Center.</p>
@@ -158,14 +238,14 @@
       <p class="note">False alarms are the share of ground outside the perimeter that was
         flagged. The last column is the share of correct pixels the detector dated to the
         month of the fire or the month after. The Eaton Fire was a blind test: its settings
-        were fixed before the detector was run there. The Palisades Fire is not blind, because one setting was chosen there after
-        a first run scored recall 0.26. A perimeter outlines the edge of a fire and can
-        enclose ground that did not burn. How much of the missing recall is unburned ground
-        has not been measured.</p>
+        were fixed before the detector was run there. The Palisades Fire is not blind, because
+        one setting was chosen there after a first run scored recall 0.26. A perimeter outlines
+        the edge of a fire and can enclose ground that did not burn. How much of the missing
+        recall is unburned ground has not been measured.</p>
     </article>
 
     <article class="card measured">
-      <p class="card-tag">Measured</p>
+      <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Measured</p>
       <h3>A control town with no known change</h3>
       <div id="score-control"></div>
       <p class="note">Yelabuga town sits 8 km from Alabuga and is seen in the same satellite
@@ -175,7 +255,7 @@
     </article>
 
     <article class="card missed">
-      <p class="card-tag">Measured: a miss</p>
+      <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Measured: a miss</p>
       <h3>Construction, tested on two solar farms</h3>
       <p>The detector's flagged area, scored pixel by pixel against the outlines of two solar
         farms that began operating in 2024, from the U.S. Large-Scale Solar Photovoltaic
@@ -190,7 +270,7 @@
     </article>
 
     <article class="card missed">
-      <p class="card-tag">Measured: a miss</p>
+      <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Measured: a miss</p>
       <h3>Building on bare desert</h3>
       <div id="score-desert"></div>
       <p>Published analysis of the Shahroud missile production site in Iran describes strikes,
@@ -202,8 +282,23 @@
         rescue it.</p>
     </article>
 
+    <figure class="editorial-plate wide">
+      <div class="plate-art">
+        <img src="img/editorial/spectral_blindspot.jpg" width="1200" height="675"
+          alt="Side-by-side editorial terrain diagram comparing construction cleared from green woodland, which produces a strong spectral shift and is flagged, against concrete built on pale desert ground, which produces almost no spectral ratio shift and is missed.">
+      </div>
+      <figcaption class="plate-captions two-col">
+        <div>
+          <strong>Why vegetated sites register.</strong> Clearing woodland or fields for earthworks and industrial roofs shifts vegetation, bare-soil and built-up ratios well past each pixel's normal seasonal swing.
+        </div>
+        <div>
+          <strong>Why bare desert sites disappear.</strong> Concrete and graded roads built on pale desert ground share nearly the same band ratios as the sand and rock they replace, leaving sites like Shahroud and Gemini Solar unflagged.
+        </div>
+      </figcaption>
+    </figure>
+
     <article class="card measured wide">
-      <p class="card-tag">Measured</p>
+      <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Measured</p>
       <h3>Solar farm construction, every version on four unseen farms</h3>
       <p>The second and third largest solar farms of 2024 on each side of the country,
         picked by rule. Each version's code, settings and weights were committed before
@@ -213,25 +308,36 @@
     </article>
 
     <article class="card unmeasured wide">
-      <p class="card-tag">Not yet measured</p>
+      <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Not yet measured</p>
       <h3>Construction and strike damage at the monitored sites</h3>
-      <p>These are what the monitor is for, and nobody publishes ground truth for sites like
-        Alabuga or Tuapse. The wildfire scores show the method finds and dates one kind of
-        change. The solar farm tests show it misses another, and that a model trained on
-        labelled examples can find it. There are no labelled examples of missile plants or
-        refineries to train on. None of these is a score for a monitored site.</p>
-      <p>What the two tests mean for reading the monitor. The detector rarely flags ground
-        that did not change, and it misses construction that leaves the colour ratios close
-        to where they were. An area flagged at a monitored site is therefore more likely to
-        understate the change than to overstate it, and ground that is not flagged has not
-        been shown to be unchanged. That reading is an inference from the validation sites.</p>
-      <p>What exists so far. At Alabuga the flagged area matches the expansion that published
-        reporting describes, the detector misses part of one large building site where the
-        land was already bare, and a facility by facility check of estimated months against
-        published construction dates is still open. At Tuapse the largest flagged patch is
-        a tank farm that turns from white tanks to black ground, and its estimated month,
-        April 2026, is the month of the reported strikes. That is one agreement at one site,
-        and the patch covers only part of the ground that looks burned.</p>
+      <div class="unmeasured-grid">
+        <div>
+          <h4>Why no ground truth exists</h4>
+          <p>These are what the monitor is for, and nobody publishes ground truth for sites like
+            Alabuga or Tuapse. The wildfire scores show the method finds and dates one kind of
+            change. The solar farm tests show it misses another, and that a model trained on
+            labelled examples can find it. There are no labelled examples of missile plants or
+            refineries to train on. None of these is a score for a monitored site.</p>
+        </div>
+        <div>
+          <h4>What the two tests mean for reading the monitor</h4>
+          <p>The detector rarely flags ground that did not change, and it misses construction
+            that leaves the colour ratios close to where they were. An area flagged at a
+            monitored site is therefore more likely to understate the change than to overstate
+            it, and ground that is not flagged has not been shown to be unchanged. That reading
+            is an inference from the validation sites.</p>
+        </div>
+        <div>
+          <h4>What exists so far</h4>
+          <p>At Alabuga the flagged area matches the expansion that published reporting
+            describes, the detector misses part of one large building site where the land was
+            already bare, and a facility by facility check of estimated months against published
+            construction dates is still open. At Tuapse the largest flagged patch is a tank farm
+            that turns from white tanks to black ground, and its estimated month, April 2026,
+            is the month of the reported strikes. That is one agreement at one site, and the
+            patch covers only part of the ground that looks burned.</p>
+        </div>
+      </div>
     </article>
   </div>
 
@@ -249,9 +355,14 @@
         because spring regrowth briefly undoes the change the dating rule looks for.</li>
     </ul>
   </div>
+
+  <nav class="view-pager" aria-label="Section navigation">
+    <a href="#model" data-nav="model">← Model choice</a>
+    <a href="#validation" data-nav="validation">Next: Validation →</a>
+  </nav>
 </section>
 
-<section id="validation" class="band paper">
+<section id="validation" class="view band" data-view="validation" hidden>
   <div class="section-head">
     <h2>Validation sites</h2>
     <p>Civilian sites with ground truth: two wildfires, a town with no known change and two
@@ -264,18 +375,42 @@
     <aside class="panel">
       <h3 id="check-name"></h3>
       <p id="check-what"></p>
-      <label class="check"><input type="checkbox" id="check-flagged" checked> Show what the detector flagged</label>
-      <label class="check" id="check-perimeter-label"><input type="checkbox" id="check-perimeter" checked> <span id="check-perimeter-text">Show the official perimeter</span></label>
+      <label class="check">
+        <input type="checkbox" id="check-flagged" checked>
+        <span class="swatch new" aria-hidden="true"></span>
+        <span>Show what the detector flagged</span>
+      </label>
+      <label class="check" id="check-perimeter-label">
+        <input type="checkbox" id="check-perimeter" checked>
+        <span class="swatch outline" aria-hidden="true"></span>
+        <span id="check-perimeter-text">Show the official perimeter</span>
+      </label>
       <div id="check-facts"></div>
       <ul class="sources" id="check-sources"></ul>
     </aside>
   </div>
+
+  <nav class="view-pager" aria-label="Section navigation">
+    <a href="#scorecard" data-nav="scorecard">← Scorecard</a>
+    <a href="#method" data-nav="method">Next: Method →</a>
+  </nav>
 </section>
 
-<section id="method" class="band">
+<section id="method" class="view band" data-view="method" hidden>
   <div class="section-head">
     <h2>Method and limits</h2>
   </div>
+
+  <figure class="editorial-plate method-plate">
+    <div class="plate-art">
+      <img src="img/editorial/orbital_swath.jpg" width="1200" height="675"
+        alt="Editorial technical diagram of a Sentinel-2 satellite sweeping a 10-metre optical pixel grid over woodland, industrial buildings and newly cleared earthworks.">
+    </div>
+    <figcaption class="plate-captions">
+      <strong>How Sentinel-2 samples a site.</strong> Every five days the satellite sweeps the site on a fixed 10-metre pixel grid (20 metres in shortwave infrared and cloud masks). Only persistent multi-band shifts covering at least 0.3 hectares (30 pixels) are retained.
+    </figcaption>
+  </figure>
+
   <div class="columns">
     <ol class="steps">
       <li><strong>Find the scenes.</strong> Sentinel-2 scenes over the site are listed from a
@@ -310,6 +445,11 @@
         (U.S. Geological Survey and Lawrence Berkeley National Laboratory).</p>
     </div>
   </div>
+
+  <nav class="view-pager" aria-label="Section navigation">
+    <a href="#validation" data-nav="validation">← Validation</a>
+    <a href="#overview" data-nav="overview">Back to Overview →</a>
+  </nav>
 </section>
 
 </main>
