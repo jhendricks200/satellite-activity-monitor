@@ -60,6 +60,43 @@
     ],
     "skip_months": []
   },
+  "shahroud_missile": {
+    "name": "Shahroud missile production site, Semnan Province, Iran",
+    "what": "Solid-propellant missile production complex inside the Shahroud space base. Published imagery analysis reports strikes in October 2024, in June 2025 and during the war that began on 28 February 2026, repairs after the June 2025 strikes, and tunnel digging since autumn 2024.",
+    "lon": 55.305,
+    "lat": 36.22,
+    "bbox": [
+      55.236,
+      36.171,
+      55.372,
+      36.268
+    ],
+    "reference": [
+      "2022-01",
+      "2023-12"
+    ],
+    "skip_months": [],
+    "sources": [
+      {
+        "title": "Iranian Missile Production Infrastructure after Epic Fury",
+        "by": "Lair, Hosford, Duitsman and Ford, Foreign Policy Research Institute",
+        "date": "2026-10-14",
+        "url": "https://www.fpri.org/article/2026/10/iranian-missile-production-infrastructure-after-epic-fury/"
+      },
+      {
+        "title": "Iran begins rebuilding missile sites, but key component is missing",
+        "by": "Jon Gambrell, Associated Press, via PBS NewsHour",
+        "date": "2025-09-24",
+        "url": "https://www.pbs.org/newshour/world/ap-report-iran-begins-rebuilding-missile-sites-but-key-component-is-missing"
+      },
+      {
+        "title": "U.S. Forces Launch Operation Epic Fury",
+        "by": "U.S. Central Command",
+        "date": "2026-02-28",
+        "url": "https://www.centcom.mil/MEDIA/PRESS-RELEASES/Press-Release-View/Article/4418396"
+      }
+    ]
+  },
   "yelabuga_control": {
     "name": "Yelabuga town, Tatarstan, Russia (no-change control)",
     "what": "Negative control. A settled town 8 km south of the Alabuga zone, including its protected historic centre. It is seen on the same satellite passes as Alabuga, so season, snow and cloud conditions are identical. No large construction is expected here.",

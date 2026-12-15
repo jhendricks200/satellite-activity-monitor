@@ -167,6 +167,7 @@ The page itself is three plain files with no libraries: `site/index.html`
 from `data.json`).
 
     python run.py tuapse_refinery 2022-04-01 2026-11-30
+    python run.py shahroud_missile 2022-01-01 2026-11-30
     python build_site.py                       # after the run.py commands above
     python -m http.server 8000 --directory site
 
@@ -177,5 +178,9 @@ site, which does not yet.
 A second monitored site, the Tuapse oil refinery, was added during this
 milestone. Its numbers and the one setting chosen after a first run are in
 `RESULTS.md`.
+
+A third, the Shahroud missile production site in Iran, is a recorded miss:
+the detector flagged nothing on bare desert where the pictures show new
+buildings. It stays on the page as a known limit.
 
 Next: more monitored sites.

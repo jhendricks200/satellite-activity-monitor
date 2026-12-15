@@ -30,6 +30,7 @@ WINDOWS = {  # site -> the run window used for it
     "palisades_fire": ("2022-01-01", "2025-07-31"),
     "eaton_fire": ("2022-01-01", "2025-07-31"),
     "tuapse_refinery": ("2022-04-01", "2026-11-30"),
+    "shahroud_missile": ("2022-01-01", "2026-11-30"),
 }
 # Monitored sites: the earlier picture, and the later pictures to step through.
 MONITORED = {
@@ -39,6 +40,11 @@ MONITORED = {
     # Two summers, then the month before and the month after the reported April 2026 strikes.
     "tuapse_refinery": {"before": "2023-07",
                         "frames": ["2024-07", "2025-07", "2026-03", "2026-05", "2026-07", "2026-10"]},
+    # Pictures either side of the June 2025 strikes and of the war that began on 28 February 2026.
+    # The site is 12 km wide, so the pictures show only the built-up part: rows and columns of the grid.
+    "shahroud_missile": {"before": "2023-07",
+                         "frames": ["2024-07", "2025-05", "2025-10", "2026-02", "2026-05", "2026-10"],
+                         "window": (slice(100, 500), slice(200, 700)), "gain": 2.3},
 }
 
 
@@ -50,9 +56,10 @@ def web_size(width, height):
     return width * factor, height * factor
 
 
-def save_picture(composite, path):
+def save_picture(composite, path, gain=3.5):
+    """gain brightens the picture. Bright desert needs less of it than forest."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    image = Image.fromarray(render.true_colour(composite.astype("float32")))
+    image = Image.fromarray(render.true_colour(composite.astype("float32"), gain))
     image.resize(web_size(*image.size), Image.LANCZOS).save(path, quality=88)
     return str(path.relative_to(SITE))
 
@@ -99,17 +106,23 @@ def build_monitored(key, sites):
     folder = SITE / "img" / key
     entry = base_entry(key, site, months, scenes, first)
     before = MONITORED[key]["before"]
-    entry["before"] = {"month": before, "image": save_picture(stack[months.index(before)], folder / "before.jpg")}
+    # The part of the site the pictures show. Numbers always cover the whole site.
+    rows, columns = MONITORED[key].get("window", (slice(None), slice(None)))
+    shown = first[rows, columns]
+    gain = MONITORED[key].get("gain", 3.5)
+    entry["size"] = list(web_size(shown.shape[1], shown.shape[0]))
+    entry["before"] = {"month": before,
+                       "image": save_picture(stack[months.index(before)][:, rows, columns], folder / "before.jpg", gain)}
     entry["frames"] = []
     previous = months.index(site["reference"][1]) if site["reference"][1] in months else 0
     for month in MONITORED[key]["frames"]:
         t = months.index(month)
-        new = (first > previous) & (first <= t)
-        earlier = (first >= 0) & (first <= previous)
+        new = (shown > previous) & (shown <= t)
+        earlier = (shown >= 0) & (shown <= previous)
         entry["frames"].append({
             "month": month,
-            "image": save_picture(stack[t], folder / f"{month}.jpg"),
-            "overlay": save_overlay([(earlier, EARLIER), (new, NEW)], first.shape, folder / f"{month}_change.png"),
+            "image": save_picture(stack[t][:, rows, columns], folder / f"{month}.jpg", gain),
+            "overlay": save_overlay([(earlier, EARLIER), (new, NEW)], shown.shape, folder / f"{month}_change.png"),
             "hectares_so_far": round(float(((first >= 0) & (first <= t)).sum()) * 0.01, 1),
             "scenes": scenes[month],
         })

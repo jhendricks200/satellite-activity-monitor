@@ -588,6 +588,302 @@
      "hectares": 0.0
     }
    ]
+  },
+  {
+   "key": "shahroud_missile",
+   "name": "Shahroud missile production site, Semnan Province, Iran",
+   "what": "Solid-propellant missile production complex inside the Shahroud space base. Published imagery analysis reports strikes in October 2024, in June 2025 and during the war that began on 28 February 2026, repairs after the June 2025 strikes, and tunnel digging since autumn 2024.",
+   "sources": [
+    {
+     "title": "Iranian Missile Production Infrastructure after Epic Fury",
+     "by": "Lair, Hosford, Duitsman and Ford, Foreign Policy Research Institute",
+     "date": "2026-10-14",
+     "url": "https://www.fpri.org/article/2026/10/iranian-missile-production-infrastructure-after-epic-fury/"
+    },
+    {
+     "title": "Iran begins rebuilding missile sites, but key component is missing",
+     "by": "Jon Gambrell, Associated Press, via PBS NewsHour",
+     "date": "2025-09-24",
+     "url": "https://www.pbs.org/newshour/world/ap-report-iran-begins-rebuilding-missile-sites-but-key-component-is-missing"
+    },
+    {
+     "title": "U.S. Forces Launch Operation Epic Fury",
+     "by": "U.S. Central Command",
+     "date": "2026-02-28",
+     "url": "https://www.centcom.mil/MEDIA/PRESS-RELEASES/Press-Release-View/Article/4418396"
+    }
+   ],
+   "site_hectares": 13614,
+   "flagged_hectares": 0.0,
+   "flagged_percent": 0.0,
+   "months_used": 59,
+   "passes_used": 589,
+   "first_month": "2022-01",
+   "last_month": "2026-11",
+   "size": [
+    1000,
+    800
+   ],
+   "skips_winter": false,
+   "before": {
+    "month": "2023-07",
+    "image": "img/shahroud_missile/before.jpg"
+   },
+   "frames": [
+    {
+     "month": "2024-07",
+     "image": "img/shahroud_missile/2024-07.jpg",
+     "overlay": "img/shahroud_missile/2024-07_change.png",
+     "hectares_so_far": 0.0,
+     "scenes": [
+      "S2B_40SCF_20240704_0_L2A",
+      "S2B_40SCF_20240707_0_L2A",
+      "S2A_40SCF_20240712_0_L2A",
+      "S2B_40SCF_20240714_0_L2A",
+      "S2B_40SCF_20240717_0_L2A",
+      "S2A_40SCF_20240719_0_L2A",
+      "S2A_40SCF_20240722_0_L2A",
+      "S2B_40SCF_20240724_0_L2A",
+      "S2B_40SCF_20240727_0_L2A",
+      "S2A_40SCF_20240729_0_L2A"
+     ]
+    },
+    {
+     "month": "2025-05",
+     "image": "img/shahroud_missile/2025-05.jpg",
+     "overlay": "img/shahroud_missile/2025-05_change.png",
+     "hectares_so_far": 0.0,
+     "scenes": [
+      "S2B_40SCF_20250503_0_L2A",
+      "S2C_40SCF_20250505_0_L2A",
+      "S2C_40SCF_20250508_0_L2A",
+      "S2B_40SCF_20250510_0_L2A",
+      "S2B_40SCF_20250513_0_L2A",
+      "S2C_40SCF_20250515_0_L2A",
+      "S2A_40SCF_20250517_0_L2A",
+      "S2C_40SCF_20250518_0_L2A",
+      "S2B_40SCF_20250520_0_L2A",
+      "S2B_40SCF_20250523_0_L2A",
+      "S2C_40SCF_20250525_0_L2A",
+      "S2B_40SCF_20250530_0_L2A"
+     ]
+    },
+    {
+     "month": "2025-10",
+     "image": "img/shahroud_missile/2025-10.jpg",
+     "overlay": "img/shahroud_missile/2025-10_change.png",
+     "hectares_so_far": 0.0,
+     "scenes": [
+      "S2C_40SCF_20251002_0_L2A",
+      "S2A_40SCF_20251004_0_L2A",
+      "S2C_40SCF_20251005_0_L2A",
+      "S2B_40SCF_20251007_0_L2A",
+      "S2B_40SCF_20251010_0_L2A",
+      "S2C_40SCF_20251012_0_L2A",
+      "S2C_40SCF_20251015_0_L2A",
+      "S2B_40SCF_20251017_0_L2A",
+      "S2B_40SCF_20251020_0_L2A",
+      "S2C_40SCF_20251022_0_L2A",
+      "S2A_40SCF_20251024_0_L2A",
+      "S2B_40SCF_20251027_0_L2A",
+      "S2B_40SCF_20251030_0_L2A"
+     ]
+    },
+    {
+     "month": "2026-02",
+     "image": "img/shahroud_missile/2026-02.jpg",
+     "overlay": "img/shahroud_missile/2026-02_change.png",
+     "hectares_so_far": 0.0,
+     "scenes": [
+      "S2C_40SCF_20260202_0_L2A",
+      "S2C_40SCF_20260209_0_L2A",
+      "S2C_40SCF_20260212_0_L2A",
+      "S2B_40SCF_20260217_0_L2A",
+      "S2C_40SCF_20260219_0_L2A",
+      "S2C_40SCF_20260222_0_L2A",
+      "S2B_40SCF_20260224_0_L2A",
+      "S2B_40SCF_20260227_0_L2A"
+     ]
+    },
+    {
+     "month": "2026-05",
+     "image": "img/shahroud_missile/2026-05.jpg",
+     "overlay": "img/shahroud_missile/2026-05_change.png",
+     "hectares_so_far": 0.0,
+     "scenes": [
+      "S2A_40SCF_20260502_0_L2A",
+      "S2C_40SCF_20260503_0_L2A",
+      "S2B_40SCF_20260505_1_L2A",
+      "S2C_40SCF_20260510_0_L2A",
+      "S2C_40SCF_20260513_0_L2A",
+      "S2B_40SCF_20260515_1_L2A",
+      "S2C_40SCF_20260523_0_L2A",
+      "S2B_40SCF_20260525_0_L2A",
+      "S2B_40SCF_20260528_0_L2A",
+      "S2C_40SCF_20260530_0_L2A"
+     ]
+    },
+    {
+     "month": "2026-10",
+     "image": "img/shahroud_missile/2026-10.jpg",
+     "overlay": "img/shahroud_missile/2026-10_change.png",
+     "hectares_so_far": 0.0,
+     "scenes": [
+      "S2B_40SCF_20261005_0_L2A",
+      "S2C_40SCF_20261010_0_L2A",
+      "S2B_40SCF_20261012_1_L2A",
+      "S2B_40SCF_20261015_0_L2A",
+      "S2C_40SCF_20261017_0_L2A",
+      "S2A_40SCF_20261019_0_L2A",
+      "S2C_40SCF_20261020_0_L2A",
+      "S2B_40SCF_20261022_1_L2A",
+      "S2B_40SCF_20261025_0_L2A",
+      "S2C_40SCF_20261027_0_L2A"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "month": "2024-01",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-02",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-03",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-04",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-05",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-06",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-07",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-08",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-09",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-10",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-11",
+     "hectares": 0.0
+    },
+    {
+     "month": "2024-12",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-01",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-02",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-03",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-04",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-05",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-06",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-07",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-08",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-09",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-10",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-11",
+     "hectares": 0.0
+    },
+    {
+     "month": "2025-12",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-01",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-02",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-03",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-04",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-05",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-06",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-07",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-08",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-09",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-10",
+     "hectares": 0.0
+    },
+    {
+     "month": "2026-11",
+     "hectares": 0.0
+    }
+   ]
   }
  ],
  "checked": [

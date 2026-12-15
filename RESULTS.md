@@ -275,3 +275,40 @@ agrees with the month of the reported strikes. That is one agreement at one
 site and it is not a score. The flagged patch is smaller than the area that
 looks burned in the pictures, and the smaller January 2024 and January 2026
 patches have not been checked against anything.
+
+## Third monitored site: Shahroud missile production site (a miss)
+
+Published analysis (Foreign Policy Research Institute, 14 October 2026;
+Associated Press, 24 September 2025) describes strikes on this site in
+October 2024, June 2025 and during the war that began on 28 February 2026,
+repairs after the June 2025 strikes, and tunnel digging since autumn 2024.
+The bounding box is the OpenStreetMap outline of the Shahroud space base.
+
+Settings were written down before the run: reference period January 2022
+to December 2023 (before the first reported strike), every month used
+(desert, and snow pixels are already removed by the cloud layer), all other
+settings at their defaults.
+
+| Monthly pictures | Clear passes | Site | Flagged |
+|---|---|---|---|
+| 59 | 589 | 13,614 ha | 0 ha |
+
+The detector flagged nothing, although the monthly pictures show new
+buildings, roads and graded ground in the built-up part of the site.
+
+One diagnostic was run afterwards to explain the result. It changes no
+setting. In the built-up part (400 by 500 pixels), 230 pixels (2.3
+hectares) passed the pixel test, in fragments that were all below the 0.3
+hectare minimum once isolated pixels were removed. Over the same area the
+plain brightness of the ground changed by more than 20% on about 81
+hectares. The four indices are ratios between bands. Bare ground turning
+into concrete, roads or spoil changes how bright a pixel is far more than
+it changes those ratios.
+
+What this shows: the baseline detector does not work for construction on
+bare desert. Its measured results so far are for burn scars in chaparral
+and for a no-change town in a temperate climate, and its one large
+construction site (Alabuga) was farmland and forest before it was built on.
+No threshold was changed to rescue this site. A brightness measure would be
+a change to the detector and would need its own frozen protocol and a
+rescore of every site.

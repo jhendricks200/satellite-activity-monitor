@@ -145,6 +145,11 @@ function renderMonitored(sites) {
 // Bars up to the chosen picture are dark; later months are pale.
 function renderTimeline(site, uptoMonth) {
   const rows = site.timeline;
+  if (site.flagged_hectares === 0) {   // nothing to chart
+    $("monitor-chart").replaceChildren(el("p", { class: "empty" },
+      "The detector flagged nothing at this site. The scorecard explains why."));
+    return;
+  }
   const width = 520, height = 190, left = 30, bottom = 34, top = 14;
   const barSpace = (width - left) / rows.length;
   const barWidth = Math.max(3, barSpace - 2);
@@ -223,6 +228,11 @@ function renderScorecard(data) {
   $("score-control").replaceChildren(
     el("span", { class: "figure" }, `${number(control.flagged_percent, 2)}%`),
     el("p", {}, `of the town was flagged as changed: ${number(control.flagged_hectares, 1)} of ${number(control.site_hectares)} hectares, over ${control.months_used} monthly pictures. The bar set beforehand was 1%.`));
+
+  const desert = data.monitored.find((s) => s.key === "shahroud_missile");
+  $("score-desert").replaceChildren(
+    el("span", { class: "figure" }, `${number(desert.flagged_hectares)} ha`),
+    el("p", {}, `flagged across ${number(desert.site_hectares)} hectares, over ${desert.months_used} monthly pictures from ${number(desert.passes_used)} clear passes.`));
 
   const a = data.comparison_a, b = data.comparison_b;
   const f1 = (scores) => number(scores.f1, 3);
