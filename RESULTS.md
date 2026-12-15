@@ -639,3 +639,37 @@ Escalation: V4 beats V3 by more than 0.05 on both tracks, which is the
 written condition for V5 (Prithvi 300M). That run needs a graphics card.
 John approved it on 15 December 2026 on the condition that the rule was
 met. No money has been spent so far.
+
+## V5: Prithvi 300M (prepared, not yet run)
+
+The 300M model has 307.5 million weights. On this project's four processors
+one training step of eight chips takes 20 seconds (5.7 for the 100M model)
+and peaks at 11.2 GB of memory, so a track would take more than five hours.
+The protocol sends this size to a graphics card. John runs it in Google
+Colab with `notebooks/prithvi_300M_colab.ipynb`. No score exists yet.
+
+Changes made to the code after V4 was scored, so that it can run there:
+
+- `train_prithvi.py` and `monitor/prithvi.py` move the model and each batch
+  to a graphics card when the machine has one. On processors nothing
+  changes.
+- `train_prithvi.py` takes its training pictures from a source that can be
+  swapped. `colab_bundle.py` packs the finished pictures (the arrays V3 and
+  V4 were trained and scored on, at full precision, each with a SHA-256
+  fingerprint) and the few code files into one zip, because the repository
+  is private and the pictures are not in git. `colab_v5.py` trains and
+  scores from that zip and refuses an array whose fingerprint differs.
+- The model download is written in pieces under a temporary name and waits
+  when Hugging Face turns a request away.
+
+Check that these changes alter nothing: `colab_v5.py` was run from the
+unpacked zip with the tiny model on this machine. Both training logs match
+V3's pass for pass, both weights files have the same SHA-256 as V3's, and
+every Track S, Track B, cross check and guard score equals the V3 figure
+above. The recipe, the labels and the thresholds' procedure are untouched.
+
+What a graphics card changes: its arithmetic differs in the last digits
+from a processor's, so a V5 run cannot be reproduced bit for bit the way
+the processor runs can. The results file records the card, the library
+version, the seconds, the peak memory and the weights' fingerprints.
+

@@ -12,6 +12,9 @@ Hugging Face into data/prithvi/ and are not part of this repository.
 """
 import importlib.util
 import json
+import shutil
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -22,6 +25,7 @@ from torch import nn
 SIZES = {  # name here -> (repository on Hugging Face, weights file)
     "tiny": ("Prithvi-EO-2.0-tiny-TL", "Prithvi_EO_V2_tiny_TL.pt"),
     "100M": ("Prithvi-EO-2.0-100M-TL", "Prithvi_EO_V2_100M_TL.pt"),
+    "300M": ("Prithvi-EO-2.0-300M-TL", "Prithvi_EO_V2_300M_TL.pt"),
 }
 ROOT = Path("data/prithvi")
 CHIP = 224     # pixels on a side, the size the model was pretrained on
@@ -37,8 +41,17 @@ def fetch(size):
         if not (folder / name).exists():
             url = f"https://huggingface.co/ibm-nasa-geospatial/{repo}/resolve/main/{name}"
             request = urllib.request.Request(url, headers={"User-Agent": "facility-change-monitor/0.1"})
-            with urllib.request.urlopen(request) as response:
-                (folder / name).write_bytes(response.read())
+            for attempt in range(5):
+                try:
+                    # In pieces, under a temporary name: the largest weights file is 1.3 GB and a cut-off copy must not be kept.
+                    with urllib.request.urlopen(request) as response, open(folder / (name + ".part"), "wb") as file:
+                        shutil.copyfileobj(response, file)
+                    break
+                except urllib.error.HTTPError as error:     # the site turns away bursts of requests; wait and ask again
+                    if error.code != 429 or attempt == 4:
+                        raise
+                    time.sleep(30)
+            (folder / (name + ".part")).rename(folder / name)
     return folder
 
 
@@ -100,12 +113,13 @@ def probability_map(model, before, after, step=CHIP // 2):
     height, width = before.shape[1:]
     total, count = np.zeros((height, width), "float32"), np.zeros((height, width), "float32")
     spots = [(top, left) for top in tile_starts(height, step) for left in tile_starts(width, step)]
+    device = next(model.parameters()).device     # the processor or graphics card the model sits on
     model.eval()
     with torch.no_grad():
         for start in range(0, len(spots), 16):
             batch = spots[start:start + 16]
-            cut = lambda p: torch.stack([p[:, t:t + CHIP, l:l + CHIP] for t, l in batch])
-            scores = torch.sigmoid(model(cut(before), cut(after))).numpy()
+            cut = lambda p: torch.stack([p[:, t:t + CHIP, l:l + CHIP] for t, l in batch]).to(device)
+            scores = torch.sigmoid(model(cut(before), cut(after))).cpu().numpy()
             for (top, left), score in zip(batch, scores):
                 total[top:top + CHIP, left:left + CHIP] += score
                 count[top:top + CHIP, left:left + CHIP] += 1

@@ -18,10 +18,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from monitor import imagery, oscd, score
 from monitor.prithvi import CHIP, ChangeNet, tile_starts
 
 EPOCHS, BATCH = 20, 8
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"   # a graphics card if the machine has one
 IGNORE = 255
 THRESHOLDS = [round(0.1 * i, 1) for i in range(1, 10)]
 
@@ -37,6 +37,7 @@ def summer_picture(key, year):
 
 def solar_site(key, site):
     """Before picture, after picture and label map for one farm. Label: 1 changed, 0 unchanged, 255 left out."""
+    from monitor import imagery, score     # read here so a machine that is handed finished pictures needs neither
     before, after = summer_picture(key, 2019), summer_picture(key, 2025)
     grid = imagery.site_grid(site)
     outlines = json.load(open(site["truth"]))["features"]
@@ -60,23 +61,28 @@ def chips(before, after, label, step):
     return out
 
 
-def load(track):
-    """Training chips and validation chips for a track."""
-    train, valid = [], []
+def pictures(track):
+    """Every training and validation site of a track, one at a time: role, before, after, label."""
     if track == "solar":
         sites = json.loads(Path("comparison_sites.json").read_text())
         for key, site in sites.items():
-            if site["role"] == "training":
-                train += chips(*solar_site(key, site), step=CHIP)
-            elif site["role"] == "validation":
-                valid += chips(*solar_site(key, site), step=CHIP)
+            if site["role"] in ("training", "validation"):
+                yield (site["role"], *solar_site(key, site))
     else:
+        from monitor import oscd
         for city in oscd.cities("train"):
             before, after, changed = oscd.load_pair(city, "train")
-            if city in oscd.HELD_BACK:
-                valid += chips(before, after, changed.astype("uint8"), step=CHIP)
-            else:
-                train += chips(before, after, changed.astype("uint8"), step=CHIP // 2)
+            yield ("validation" if city in oscd.HELD_BACK else "training", before, after, changed.astype("uint8"))
+
+
+def load(track, source=pictures):
+    """Training chips and validation chips for a track. City training chips overlap by half, the rest do not."""
+    train, valid = [], []
+    for role, before, after, label in source(track):
+        if role == "training":
+            train += chips(before, after, label, step=CHIP if track == "solar" else CHIP // 2)
+        else:
+            valid += chips(before, after, label, step=CHIP)
     stack = lambda items: [torch.from_numpy(np.stack([item[i] for item in items])) for i in range(3)]
     return stack(train), stack(valid)
 
@@ -92,7 +98,8 @@ def scores_on(model, data):
     """The model's change score for every validation pixel, and the labels."""
     model.eval()
     with torch.no_grad():
-        out = [torch.sigmoid(model(data[0][i:i + 16].float(), data[1][i:i + 16].float())) for i in range(0, len(data[0]), 16)]
+        out = [torch.sigmoid(model(data[0][i:i + 16].float().to(DEVICE), data[1][i:i + 16].float().to(DEVICE))).cpu()
+               for i in range(0, len(data[0]), 16)]
     return torch.cat(out), data[2]
 
 
@@ -107,29 +114,29 @@ def best_threshold(probability, label):
     return best
 
 
-def main(track, size="tiny"):
+def main(track, size="tiny", source=pictures, folder="models"):
     torch.manual_seed(0)
     torch.set_num_threads(4)
-    train, valid = load(track)
-    model = ChangeNet(size)
+    train, valid = load(track, source)
+    model = ChangeNet(size).to(DEVICE)
     optimiser = torch.optim.AdamW([{"params": model.decoder.parameters(), "lr": 1e-3},
                                    {"params": model.encoder.parameters(), "lr": 1e-4}], weight_decay=0.01)
     seen = train[2] != IGNORE
     share = float((train[2][seen] == 1).float().mean())
     # Changed pixels are the minority, so each counts for more, up to five times.
-    loss_of = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor(min((1 - share) / share, 5.0)), reduction="none")
-    log = {"track": track, "size": size, "training_chips": len(train[0]), "validation_chips": len(valid[0]),
+    loss_of = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor(min((1 - share) / share, 5.0)), reduction="none").to(DEVICE)
+    log = {"track": track, "size": size, "device": DEVICE, "training_chips": len(train[0]), "validation_chips": len(valid[0]),
            "changed_share_of_training_pixels": round(share, 3),
            "weights": sum(p.numel() for p in model.parameters()), "epochs": []}
     print(log, flush=True)
-    path = Path("models") / f"prithvi_{size}_{track}.pt"
+    path = Path(folder) / f"prithvi_{size}_{track}.pt"
     best, started = -1.0, time.time()
     for epoch in range(1, EPOCHS + 1):
         model.train()
         order, total = torch.randperm(len(train[0])), 0.0
         for start in range(0, len(order), BATCH):
             pick = order[start:start + BATCH]
-            before, after, label = turned(train[0][pick].float(), train[1][pick].float(), train[2][pick])
+            before, after, label = (x.to(DEVICE) for x in turned(train[0][pick].float(), train[1][pick].float(), train[2][pick]))
             keep = label != IGNORE
             loss = loss_of(model(before, after), (label == 1).float())[keep].mean()
             optimiser.zero_grad()
@@ -146,6 +153,7 @@ def main(track, size="tiny"):
             log.update(kept_epoch=epoch, validation_f1=round(f1, 3), threshold=threshold)
         log["training_seconds"] = round(time.time() - started)
         path.with_suffix(".json").write_text(json.dumps(log, indent=1))
+    return log
 
 
 if __name__ == "__main__":

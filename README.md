@@ -224,4 +224,12 @@ Everything is in `RESULTS.md`.
 
 The Prithvi model and its weights are downloaded from Hugging Face into
 `data/prithvi/` on first use. The fine-tuned weights are not in the
-repository. Their fingerprints are in `models/prithvi_tiny_*.json`.
+repository. Their fingerprints are in `models/prithvi_*.json`.
+
+The 100M version was run next under the protocol's escalation rule (0.906
+on the farms, 0.470 on the cities). The 300M version needs a graphics card:
+
+    python colab_bundle.py      # packs the finished pictures and the code it needs into one zip
+
+`notebooks/prithvi_300M_colab.ipynb` then runs `colab_v5.py` on that zip in
+Google Colab, with the same training loop.
