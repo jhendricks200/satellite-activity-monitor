@@ -181,8 +181,8 @@ def main():
             "cities": json.loads(Path("out/m4/track_b.json").read_text()),
             "guard": json.loads(Path("out/m4/guard.json").read_text()),
             "speed": json.loads(Path("out/m4/speed.json").read_text()),
-            "training": {track: {k: v for k, v in json.loads(Path(f"models/prithvi_tiny_{track}.json").read_text()).items()
-                                 if k != "epochs"} for track in ("solar", "oscd")},
+            "training": {size: {track: {k: v for k, v in json.loads(Path(f"models/prithvi_{size}_{track}.json").read_text()).items()
+                                        if k != "epochs"} for track in ("solar", "oscd")} for size in ("tiny", "100M")},
         },
         "comparison_a": json.loads(Path("out/m2/comparison_a.json").read_text()),
         "comparison_b": json.loads(Path("out/m2/comparison_b.json").read_text()),

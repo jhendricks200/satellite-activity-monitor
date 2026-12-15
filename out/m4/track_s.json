@@ -16,7 +16,7 @@
      "hit_hectares": 0.3,
      "false_alarm_hectares": 1.9,
      "missed_hectares": 1104.2,
-     "seconds": 14.0,
+     "seconds": 13.4,
      "hits_dated_2022_to_2024": 0.0
     },
     "V1, cropland filter off": {
@@ -27,7 +27,7 @@
      "hit_hectares": 193.1,
      "false_alarm_hectares": 225.8,
      "missed_hectares": 911.4,
-     "seconds": 13.6,
+     "seconds": 14.2,
      "hits_dated_2022_to_2024": 0.035
     },
     "V2": {
@@ -38,7 +38,7 @@
      "hit_hectares": 39.8,
      "false_alarm_hectares": 31.9,
      "missed_hectares": 1064.7,
-     "seconds": 11.5,
+     "seconds": 11.7,
      "hits_dated_2022_to_2024": 0.69
     },
     "V3 Prithvi tiny": {
@@ -49,7 +49,7 @@
      "hit_hectares": 947.4,
      "false_alarm_hectares": 91.1,
      "missed_hectares": 157.1,
-     "seconds": 1.7
+     "seconds": 2.2
     },
     "V3 Prithvi tiny (OSCD weights, cross check)": {
      "precision": 0.01,
@@ -59,7 +59,27 @@
      "hit_hectares": 0.2,
      "false_alarm_hectares": 23.4,
      "missed_hectares": 1104.3,
-     "seconds": 1.7
+     "seconds": 2.1
+    },
+    "V4 Prithvi 100M": {
+     "precision": 0.92,
+     "recall": 0.921,
+     "f1": 0.92,
+     "false_positive_rate": 0.0082,
+     "hit_hectares": 1017.5,
+     "false_alarm_hectares": 88.8,
+     "missed_hectares": 87.0,
+     "seconds": 18.7
+    },
+    "V4 Prithvi 100M (OSCD weights, cross check)": {
+     "precision": 0.015,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0015,
+     "hit_hectares": 0.3,
+     "false_alarm_hectares": 16.7,
+     "missed_hectares": 1104.3,
+     "seconds": 17.2
     }
    }
   },
@@ -79,7 +99,7 @@
      "hit_hectares": 0.0,
      "false_alarm_hectares": 2.4,
      "missed_hectares": 961.8,
-     "seconds": 7.7,
+     "seconds": 7.9,
      "hits_dated_2022_to_2024": null
     },
     "V1, cropland filter off": {
@@ -90,7 +110,7 @@
      "hit_hectares": 13.5,
      "false_alarm_hectares": 43.7,
      "missed_hectares": 948.3,
-     "seconds": 7.6,
+     "seconds": 8.8,
      "hits_dated_2022_to_2024": 0.085
     },
     "V2": {
@@ -112,7 +132,7 @@
      "hit_hectares": 712.6,
      "false_alarm_hectares": 93.9,
      "missed_hectares": 249.3,
-     "seconds": 0.9
+     "seconds": 1.0
     },
     "V3 Prithvi tiny (OSCD weights, cross check)": {
      "precision": 0.0,
@@ -122,7 +142,27 @@
      "hit_hectares": 0.0,
      "false_alarm_hectares": 12.8,
      "missed_hectares": 961.8,
-     "seconds": 0.9
+     "seconds": 1.1
+    },
+    "V4 Prithvi 100M": {
+     "precision": 0.948,
+     "recall": 0.921,
+     "f1": 0.934,
+     "false_positive_rate": 0.0075,
+     "hit_hectares": 885.4,
+     "false_alarm_hectares": 48.6,
+     "missed_hectares": 76.5,
+     "seconds": 10.8
+    },
+    "V4 Prithvi 100M (OSCD weights, cross check)": {
+     "precision": 0.002,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0027,
+     "hit_hectares": 0.0,
+     "false_alarm_hectares": 17.3,
+     "missed_hectares": 961.8,
+     "seconds": 9.3
     }
    }
   },
@@ -153,7 +193,7 @@
      "hit_hectares": 235.2,
      "false_alarm_hectares": 188.2,
      "missed_hectares": 827.3,
-     "seconds": 5.6,
+     "seconds": 5.5,
      "hits_dated_2022_to_2024": 0.441
     },
     "V2": {
@@ -164,7 +204,7 @@
      "hit_hectares": 820.3,
      "false_alarm_hectares": 753.1,
      "missed_hectares": 242.1,
-     "seconds": 4.6,
+     "seconds": 5.4,
      "hits_dated_2022_to_2024": 0.832
     },
     "V3 Prithvi tiny": {
@@ -185,7 +225,27 @@
      "hit_hectares": 0.0,
      "false_alarm_hectares": 44.1,
      "missed_hectares": 1062.4,
-     "seconds": 0.5
+     "seconds": 0.6
+    },
+    "V4 Prithvi 100M": {
+     "precision": 0.73,
+     "recall": 0.969,
+     "f1": 0.832,
+     "false_positive_rate": 0.1246,
+     "hit_hectares": 1029.3,
+     "false_alarm_hectares": 381.6,
+     "missed_hectares": 33.1,
+     "seconds": 5.7
+    },
+    "V4 Prithvi 100M (OSCD weights, cross check)": {
+     "precision": 0.781,
+     "recall": 0.043,
+     "f1": 0.082,
+     "false_positive_rate": 0.0042,
+     "hit_hectares": 46.1,
+     "false_alarm_hectares": 12.9,
+     "missed_hectares": 1016.3,
+     "seconds": 5.6
     }
    }
   },
@@ -205,7 +265,7 @@
      "hit_hectares": 14.9,
      "false_alarm_hectares": 42.3,
      "missed_hectares": 1000.4,
-     "seconds": 5.9,
+     "seconds": 6.8,
      "hits_dated_2022_to_2024": 0.018
     },
     "V1, cropland filter off": {
@@ -216,7 +276,7 @@
      "hit_hectares": 234.2,
      "false_alarm_hectares": 912.9,
      "missed_hectares": 781.1,
-     "seconds": 5.8,
+     "seconds": 5.7,
      "hits_dated_2022_to_2024": 0.027
     },
     "V2": {
@@ -238,7 +298,7 @@
      "hit_hectares": 961.1,
      "false_alarm_hectares": 97.2,
      "missed_hectares": 54.2,
-     "seconds": 0.7
+     "seconds": 0.8
     },
     "V3 Prithvi tiny (OSCD weights, cross check)": {
      "precision": 0.003,
@@ -248,7 +308,27 @@
      "hit_hectares": 0.0,
      "false_alarm_hectares": 6.8,
      "missed_hectares": 1015.3,
-     "seconds": 0.7
+     "seconds": 0.6
+    },
+    "V4 Prithvi 100M": {
+     "precision": 0.931,
+     "recall": 0.977,
+     "f1": 0.953,
+     "false_positive_rate": 0.0167,
+     "hit_hectares": 991.7,
+     "false_alarm_hectares": 73.4,
+     "missed_hectares": 23.6,
+     "seconds": 7.5
+    },
+    "V4 Prithvi 100M (OSCD weights, cross check)": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0014,
+     "hit_hectares": 0.0,
+     "false_alarm_hectares": 6.1,
+     "missed_hectares": 1015.3,
+     "seconds": 6.4
     }
    }
   }
@@ -298,11 +378,31 @@
    "hit_hectares": 0.2,
    "false_alarm_hectares": 87.2,
    "missed_hectares": 4143.8
+  },
+  "V4 Prithvi 100M": {
+   "precision": 0.869,
+   "recall": 0.947,
+   "f1": 0.906,
+   "false_positive_rate": 0.0239,
+   "hit_hectares": 3923.9,
+   "false_alarm_hectares": 592.4,
+   "missed_hectares": 220.2
+  },
+  "V4 Prithvi 100M (OSCD weights, cross check)": {
+   "precision": 0.467,
+   "recall": 0.011,
+   "f1": 0.022,
+   "false_positive_rate": 0.0021,
+   "hit_hectares": 46.4,
+   "false_alarm_hectares": 53.1,
+   "missed_hectares": 4097.6
   }
  },
  "weights_fingerprints": {
   "V3 Prithvi tiny": "1a93c47e266d5d0f",
-  "V3 Prithvi tiny (OSCD weights, cross check)": "7769dc99a687d4c4"
+  "V3 Prithvi tiny (OSCD weights, cross check)": "7769dc99a687d4c4",
+  "V4 Prithvi 100M": "d5614dc8d446da55",
+  "V4 Prithvi 100M (OSCD weights, cross check)": "73bcc4a308850606"
  },
- "peak_memory_gb": 3.3
+ "peak_memory_gb": 4.0
 }

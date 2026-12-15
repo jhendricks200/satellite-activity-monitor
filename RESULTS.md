@@ -586,9 +586,56 @@ and 8.1 at Shahroud (V1: 0). None of those has ground truth.
 - The Prithvi weights are not in the repository (26 MB each). Their
   SHA-256 fingerprints, kept pass and threshold were committed in
   `models/prithvi_tiny_*.json` before the test farms were read.
-- The escalation rule's condition for Prithvi 100M is met on both tracks.
-  It is being fine-tuned on the same machine with the same recipe and will
-  be added here when it finishes.
+- The escalation rule's condition for Prithvi 100M was met on both tracks.
+  Its results are in the next section.
 - The limits in the protocol stand. Four farms and ten cities are small
   tests. A network trained on solar outlines learns solar farms. Neither
   track is a score for a monitored site.
+
+## V4: Prithvi 100M
+
+Run because the escalation rule's condition was met (V3 was well above the
+mathematical detectors on both tracks). Same data, labels and recipe as V3,
+on the same machine. Its weights' fingerprints, kept pass and threshold were
+committed (ad2e620, 98393dc) before it was scored. The test farms had been
+scored once already by V1 to V3, and nothing was adjusted in between. The
+first run's files are kept in `out/m4/first_run/`, and the rerun reproduces
+every earlier number exactly.
+
+| | V3, Prithvi tiny | V4, Prithvi 100M |
+|---|---|---|
+| Weights | 6.4 million | 89.0 million |
+| Training, Track S | 634 s | 5,558 s (93 minutes) |
+| Training, Track B | 577 s | 5,593 s (93 minutes) |
+| Validation F1, Track S (8 farms) | 0.892 | 0.907 |
+| Validation F1, Track B (2 cities) | 0.510 | 0.550 |
+| **Track S headline, four unseen farms** | 0.830 | **0.906** |
+| Orion III, Mockingbird, Scarlet, Hecate Frye | 0.884, 0.806, 0.729, 0.927 | 0.920, 0.934, 0.832, 0.953 |
+| Track S precision and recall | 0.791 and 0.873 | 0.869 and 0.947 |
+| Track S false alarms | 3.85% | 2.39% |
+| **Track B headline, 10 test cities** | 0.399 | **0.470** |
+| Track B precision and recall | 0.707 and 0.278 | 0.684 and 0.358 |
+| Eaton Fire, solar weights | 0.002 | 0.148 |
+| Palisades Fire, solar weights | 0.012 | 0.273 |
+| Control flagged, solar weights | 0.01% | 0.00% |
+| Cross check: solar weights on the cities | 0.329 | 0.086 |
+| Cross check: city weights on the farms | 0.000 | 0.022 |
+| Scoring one test farm | 0.6 to 2.2 s | 5.7 to 18.7 s |
+| Fine-tuned weights file | 26 MB | 357 MB |
+
+What this shows:
+
+- Fourteen times the weights and nine times the training time bought 0.076
+  F1 on solar farms and 0.071 on city building change. It is better at
+  every one of the four farms, and it halves the flags outside the outline
+  at Scarlet (382 hectares against 672).
+- It is still a specialist. Trained on solar farms it scores 0.148 and
+  0.273 at the fires, far below the mathematical detectors, so it fails the
+  guard as V3 did. The larger model is also more narrowly tuned: its solar
+  weights score 0.086 on the cities, where the small model's scored 0.329.
+- Track B remains short of the 0.579 the benchmark's authors report.
+
+Escalation: V4 beats V3 by more than 0.05 on both tracks, which is the
+written condition for V5 (Prithvi 300M). That run needs a graphics card.
+John approved it on 15 December 2026 on the condition that the rule was
+met. No money has been spent so far.
