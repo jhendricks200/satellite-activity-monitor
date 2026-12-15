@@ -231,5 +231,6 @@ on the farms, 0.470 on the cities). The 300M version needs a graphics card:
 
     python colab_bundle.py      # packs the finished pictures and the code it needs into two zips
 
-`notebooks/prithvi_300M_colab.ipynb` then runs `colab_v5.py` on them in
-Google Colab, with the same training loop.
+`docs/V5_RUN.md` gives the steps to run `colab_v5.py` on them from the
+command line, with the same training loop. `notebooks/prithvi_300M_colab.ipynb`
+does the same in Google Colab.

@@ -21,7 +21,8 @@ import torch
 from monitor.prithvi import CHIP, ChangeNet, tile_starts
 
 EPOCHS, BATCH = 20, 8
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"   # a graphics card if the machine has one
+# A graphics card if the machine has one: an NVIDIA card, or the graphics chip in an Apple computer.
+DEVICE = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 IGNORE = 255
 THRESHOLDS = [round(0.1 * i, 1) for i in range(1, 10)]
 

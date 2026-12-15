@@ -6,3 +6,4 @@ out/construction/*.npy
 models/prithvi_*.pt
 out/m4/*.npy
 out/colab/
+out/v5*/

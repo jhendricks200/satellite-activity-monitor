@@ -3,7 +3,7 @@
     python colab_v5.py <bundle folder> <output folder> [size]
 
 Written for V5 of docs/M4_COMPARISON_PROTOCOL.md: Prithvi-EO-2.0 300M on a
-graphics card in Google Colab. Same data, labels and recipe as the smaller
+graphics card, from the command line (docs/V5_RUN.md) or in Google Colab. Same data, labels and recipe as the smaller
 versions: the training loop is train_prithvi.main and the pictures are the
 ones colab_bundle.py packed. Writes both sets of weights, their training
 logs, the flag maps and v5_results.json into the output folder. A track
@@ -102,7 +102,8 @@ def score_all(bundle, out, size):
 def main(bundle, out, size="300M"):
     bundle, out = Path(bundle), Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    result = {"size": size, "device": torch.cuda.get_device_name(0) if DEVICE == "cuda" else "processors only",
+    machine = {"cuda": lambda: torch.cuda.get_device_name(0), "mps": lambda: "Apple graphics chip", "cpu": lambda: "processors only"}
+    result = {"size": size, "device": machine[DEVICE](),
               "torch": torch.__version__, "bundle_commit": json.loads((bundle / "manifest.json").read_text())["commit"]}
     result["training"] = {track: train(bundle, out, track, size) for track in ("solar", "oscd")}
     result.update(score_all(bundle, out, size))

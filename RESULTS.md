@@ -645,8 +645,9 @@ met. No money has been spent so far.
 The 300M model has 307.5 million weights. On this project's four processors
 one training step of eight chips takes 20 seconds (5.7 for the 100M model)
 and peaks at 11.2 GB of memory, so a track would take more than five hours.
-The protocol sends this size to a graphics card. John runs it in Google
-Colab with `notebooks/prithvi_300M_colab.ipynb`. No score exists yet.
+The protocol sends this size to a graphics card. John runs it from the
+command line with `docs/V5_RUN.md` (a Colab notebook that does the same is
+in `notebooks/`). No score exists yet.
 
 Changes made to the code after V4 was scored, so that it can run there:
 
@@ -659,6 +660,9 @@ Changes made to the code after V4 was scored, so that it can run there:
   fingerprint) and the few code files into two zips, because the repository
   is private and the pictures are not in git. `colab_v5.py` trains and
   scores from them and refuses an array whose fingerprint differs.
+- The same code uses the graphics chip in an Apple computer when there is
+  no NVIDIA card. This path was added without a machine to try it on, so
+  the run sheet starts with the small model as a check.
 - The model download is written in pieces under a temporary name and waits
   when Hugging Face turns a request away.
 
