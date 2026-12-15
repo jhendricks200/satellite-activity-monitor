@@ -234,3 +234,11 @@ on the farms, 0.470 on the cities). The 300M version needs a graphics card:
 `docs/V5_RUN.md` gives the steps to run `colab_v5.py` on them from the
 command line, with the same training loop. `notebooks/prithvi_300M_colab.ipynb`
 does the same in Google Colab.
+
+It was run on 15 December on a rented NVIDIA L4 and scored 0.848 on the
+farms and 0.330 on the cities, below the 100M version on both. The tiny
+version, trained again on the same card with the same data and seed, scored
+0.901 and 0.259 against 0.830 and 0.399 on processors, so one training run
+moves the score about as much as model size does. `RESULTS.md` has both runs
+and what can and cannot be concluded. The returned files are in `out/m4/v5/`
+and `out/m4/v5_tiny_on_card/`.

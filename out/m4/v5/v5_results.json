@@ -1,0 +1,712 @@
+{
+ "size": "300M",
+ "device": "NVIDIA L4",
+ "torch": "2.14.1+cu130",
+ "shortened_arithmetic_tf32": false,
+ "bundle_commit": "366f0155ab4710645a0596d56f576f325b839a78",
+ "training": {
+  "solar": {
+   "track": "solar",
+   "size": "300M",
+   "device": "cuda",
+   "training_chips": 393,
+   "validation_chips": 114,
+   "changed_share_of_training_pixels": 0.149,
+   "weights": 307518139,
+   "epochs": [
+    {
+     "epoch": 1,
+     "loss": 0.9868,
+     "validation_f1": 0.428,
+     "threshold": 0.4,
+     "seconds_so_far": 44
+    },
+    {
+     "epoch": 2,
+     "loss": 1.0326,
+     "validation_f1": 0.257,
+     "threshold": 0.5,
+     "seconds_so_far": 90
+    },
+    {
+     "epoch": 3,
+     "loss": 1.085,
+     "validation_f1": 0.683,
+     "threshold": 0.6,
+     "seconds_so_far": 135
+    },
+    {
+     "epoch": 4,
+     "loss": 0.8308,
+     "validation_f1": 0.786,
+     "threshold": 0.6,
+     "seconds_so_far": 186
+    },
+    {
+     "epoch": 5,
+     "loss": 0.726,
+     "validation_f1": 0.802,
+     "threshold": 0.7,
+     "seconds_so_far": 236
+    },
+    {
+     "epoch": 6,
+     "loss": 0.6586,
+     "validation_f1": 0.845,
+     "threshold": 0.8,
+     "seconds_so_far": 288
+    },
+    {
+     "epoch": 7,
+     "loss": 0.618,
+     "validation_f1": 0.845,
+     "threshold": 0.7,
+     "seconds_so_far": 342
+    },
+    {
+     "epoch": 8,
+     "loss": 0.4684,
+     "validation_f1": 0.824,
+     "threshold": 0.4,
+     "seconds_so_far": 395
+    },
+    {
+     "epoch": 9,
+     "loss": 0.9597,
+     "validation_f1": 0.339,
+     "threshold": 0.4,
+     "seconds_so_far": 440
+    },
+    {
+     "epoch": 10,
+     "loss": 0.858,
+     "validation_f1": 0.819,
+     "threshold": 0.7,
+     "seconds_so_far": 486
+    },
+    {
+     "epoch": 11,
+     "loss": 0.4877,
+     "validation_f1": 0.768,
+     "threshold": 0.4,
+     "seconds_so_far": 532
+    },
+    {
+     "epoch": 12,
+     "loss": 0.4231,
+     "validation_f1": 0.843,
+     "threshold": 0.7,
+     "seconds_so_far": 578
+    },
+    {
+     "epoch": 13,
+     "loss": 0.3242,
+     "validation_f1": 0.839,
+     "threshold": 0.8,
+     "seconds_so_far": 623
+    },
+    {
+     "epoch": 14,
+     "loss": 0.2801,
+     "validation_f1": 0.841,
+     "threshold": 0.8,
+     "seconds_so_far": 669
+    },
+    {
+     "epoch": 15,
+     "loss": 0.2779,
+     "validation_f1": 0.835,
+     "threshold": 0.6,
+     "seconds_so_far": 715
+    },
+    {
+     "epoch": 16,
+     "loss": 0.2333,
+     "validation_f1": 0.845,
+     "threshold": 0.8,
+     "seconds_so_far": 760
+    },
+    {
+     "epoch": 17,
+     "loss": 0.2202,
+     "validation_f1": 0.846,
+     "threshold": 0.7,
+     "seconds_so_far": 806
+    },
+    {
+     "epoch": 18,
+     "loss": 0.2123,
+     "validation_f1": 0.857,
+     "threshold": 0.6,
+     "seconds_so_far": 860
+    },
+    {
+     "epoch": 19,
+     "loss": 0.1888,
+     "validation_f1": 0.847,
+     "threshold": 0.6,
+     "seconds_so_far": 912
+    },
+    {
+     "epoch": 20,
+     "loss": 0.1782,
+     "validation_f1": 0.85,
+     "threshold": 0.8,
+     "seconds_so_far": 957
+    }
+   ],
+   "kept_epoch": 18,
+   "validation_f1": 0.857,
+   "threshold": 0.6,
+   "training_seconds": 957
+  },
+  "oscd": {
+   "track": "oscd",
+   "size": "300M",
+   "device": "cuda",
+   "training_chips": 409,
+   "validation_chips": 21,
+   "changed_share_of_training_pixels": 0.025,
+   "weights": 307518139,
+   "epochs": [
+    {
+     "epoch": 1,
+     "loss": 0.4585,
+     "validation_f1": 0.181,
+     "threshold": 0.2,
+     "seconds_so_far": 44
+    },
+    {
+     "epoch": 2,
+     "loss": 0.3716,
+     "validation_f1": 0.033,
+     "threshold": 0.1,
+     "seconds_so_far": 94
+    },
+    {
+     "epoch": 3,
+     "loss": 0.4162,
+     "validation_f1": 0.064,
+     "threshold": 0.1,
+     "seconds_so_far": 138
+    },
+    {
+     "epoch": 4,
+     "loss": 0.3857,
+     "validation_f1": 0.195,
+     "threshold": 0.1,
+     "seconds_so_far": 181
+    },
+    {
+     "epoch": 5,
+     "loss": 0.3698,
+     "validation_f1": 0.258,
+     "threshold": 0.2,
+     "seconds_so_far": 232
+    },
+    {
+     "epoch": 6,
+     "loss": 0.3516,
+     "validation_f1": 0.236,
+     "threshold": 0.3,
+     "seconds_so_far": 283
+    },
+    {
+     "epoch": 7,
+     "loss": 0.3321,
+     "validation_f1": 0.235,
+     "threshold": 0.3,
+     "seconds_so_far": 326
+    },
+    {
+     "epoch": 8,
+     "loss": 0.3107,
+     "validation_f1": 0.316,
+     "threshold": 0.3,
+     "seconds_so_far": 369
+    },
+    {
+     "epoch": 9,
+     "loss": 0.2921,
+     "validation_f1": 0.32,
+     "threshold": 0.4,
+     "seconds_so_far": 420
+    },
+    {
+     "epoch": 10,
+     "loss": 0.2836,
+     "validation_f1": 0.222,
+     "threshold": 0.4,
+     "seconds_so_far": 470
+    },
+    {
+     "epoch": 11,
+     "loss": 0.2573,
+     "validation_f1": 0.258,
+     "threshold": 0.4,
+     "seconds_so_far": 514
+    },
+    {
+     "epoch": 12,
+     "loss": 0.2464,
+     "validation_f1": 0.431,
+     "threshold": 0.5,
+     "seconds_so_far": 557
+    },
+    {
+     "epoch": 13,
+     "loss": 0.2197,
+     "validation_f1": 0.499,
+     "threshold": 0.6,
+     "seconds_so_far": 608
+    },
+    {
+     "epoch": 14,
+     "loss": 0.2048,
+     "validation_f1": 0.374,
+     "threshold": 0.9,
+     "seconds_so_far": 659
+    },
+    {
+     "epoch": 15,
+     "loss": 0.1898,
+     "validation_f1": 0.474,
+     "threshold": 0.7,
+     "seconds_so_far": 702
+    },
+    {
+     "epoch": 16,
+     "loss": 0.168,
+     "validation_f1": 0.46,
+     "threshold": 0.7,
+     "seconds_so_far": 746
+    },
+    {
+     "epoch": 17,
+     "loss": 0.1579,
+     "validation_f1": 0.391,
+     "threshold": 0.9,
+     "seconds_so_far": 789
+    },
+    {
+     "epoch": 18,
+     "loss": 0.1767,
+     "validation_f1": 0.443,
+     "threshold": 0.8,
+     "seconds_so_far": 833
+    },
+    {
+     "epoch": 19,
+     "loss": 0.141,
+     "validation_f1": 0.489,
+     "threshold": 0.7,
+     "seconds_so_far": 876
+    },
+    {
+     "epoch": 20,
+     "loss": 0.1331,
+     "validation_f1": 0.465,
+     "threshold": 0.8,
+     "seconds_so_far": 920
+    }
+   ],
+   "kept_epoch": 13,
+   "validation_f1": 0.499,
+   "threshold": 0.6,
+   "training_seconds": 920
+  }
+ },
+ "weights_sha256": {
+  "solar": "430772b86ece8349af4b4d682920d4a705f8e04b5088833c1df811870161a2e7",
+  "oscd": "67866d02472042adfc822c4b2776b03602ee68e8b9d692970f6ec44869a50183"
+ },
+ "track_s": {
+  "farms": {
+   "solar_test_east_1": {
+    "name": "Orion III Solar Project, Milam County, TX",
+    "own weights": {
+     "precision": 0.868,
+     "recall": 0.882,
+     "f1": 0.875,
+     "false_positive_rate": 0.0137,
+     "hit_hectares": 974.1,
+     "false_alarm_hectares": 147.9,
+     "missed_hectares": 130.4,
+     "seconds": 3.3
+    },
+    "other track's weights, cross check": {
+     "precision": 0.095,
+     "recall": 0.002,
+     "f1": 0.004,
+     "false_positive_rate": 0.0022,
+     "hit_hectares": 2.4,
+     "false_alarm_hectares": 23.3,
+     "missed_hectares": 1102.1,
+     "seconds": 3.4
+    }
+   },
+   "solar_test_east_2": {
+    "name": "Mockingbird Solar Center, Lamar County, TX",
+    "own weights": {
+     "precision": 0.944,
+     "recall": 0.796,
+     "f1": 0.864,
+     "false_positive_rate": 0.007,
+     "hit_hectares": 765.9,
+     "false_alarm_hectares": 45.5,
+     "missed_hectares": 195.9,
+     "seconds": 1.8
+    },
+    "other track's weights, cross check": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0016,
+     "hit_hectares": 0.0,
+     "false_alarm_hectares": 10.2,
+     "missed_hectares": 961.8,
+     "seconds": 1.8
+    }
+   },
+   "solar_test_west_1": {
+    "name": "Scarlet Solar (CA), Fresno County, CA",
+    "own weights": {
+     "precision": 0.694,
+     "recall": 0.932,
+     "f1": 0.796,
+     "false_positive_rate": 0.1425,
+     "hit_hectares": 990.0,
+     "false_alarm_hectares": 436.4,
+     "missed_hectares": 72.4,
+     "seconds": 1.0
+    },
+    "other track's weights, cross check": {
+     "precision": 0.426,
+     "recall": 0.143,
+     "f1": 0.214,
+     "false_positive_rate": 0.0669,
+     "hit_hectares": 151.9,
+     "false_alarm_hectares": 204.8,
+     "missed_hectares": 910.6,
+     "seconds": 1.1
+    }
+   },
+   "solar_test_west_2": {
+    "name": "Hecate Energy Frye Solar, LLC, Swisher County, TX",
+    "own weights": {
+     "precision": 0.864,
+     "recall": 0.876,
+     "f1": 0.87,
+     "false_positive_rate": 0.0318,
+     "hit_hectares": 889.6,
+     "false_alarm_hectares": 140.0,
+     "missed_hectares": 125.7,
+     "seconds": 1.3
+    },
+    "other track's weights, cross check": {
+     "precision": 0.135,
+     "recall": 0.002,
+     "f1": 0.003,
+     "false_positive_rate": 0.0026,
+     "hit_hectares": 1.8,
+     "false_alarm_hectares": 11.5,
+     "missed_hectares": 1013.5,
+     "seconds": 1.3
+    }
+   }
+  },
+  "all_test_pixels": {
+   "own weights": {
+    "precision": 0.825,
+    "recall": 0.873,
+    "f1": 0.848,
+    "false_positive_rate": 0.0311,
+    "hit_hectares": 3619.7,
+    "false_alarm_hectares": 769.8,
+    "missed_hectares": 524.4
+   },
+   "other track's weights, cross check": {
+    "precision": 0.385,
+    "recall": 0.038,
+    "f1": 0.069,
+    "false_positive_rate": 0.0101,
+    "hit_hectares": 156.1,
+    "false_alarm_hectares": 249.9,
+    "missed_hectares": 3988.0
+   }
+  }
+ },
+ "track_b": {
+  "cities": {
+   "brasilia": {
+    "other track's weights, cross check": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0023,
+     "hit_hectares": 0.0,
+     "false_alarm_hectares": 4.6,
+     "missed_hectares": 52.4,
+     "seconds": 0.4
+    },
+    "own weights": {
+     "precision": 0.847,
+     "recall": 0.275,
+     "f1": 0.415,
+     "false_positive_rate": 0.0013,
+     "hit_hectares": 14.4,
+     "false_alarm_hectares": 2.6,
+     "missed_hectares": 38.0,
+     "seconds": 0.4
+    }
+   },
+   "montpellier": {
+    "other track's weights, cross check": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.005,
+     "hit_hectares": 0.0,
+     "false_alarm_hectares": 9.0,
+     "missed_hectares": 130.5,
+     "seconds": 0.4
+    },
+    "own weights": {
+     "precision": 0.926,
+     "recall": 0.144,
+     "f1": 0.249,
+     "false_positive_rate": 0.0008,
+     "hit_hectares": 18.8,
+     "false_alarm_hectares": 1.5,
+     "missed_hectares": 111.7,
+     "seconds": 0.4
+    }
+   },
+   "norcia": {
+    "other track's weights, cross check": {
+     "precision": 0.005,
+     "recall": 0.033,
+     "f1": 0.008,
+     "false_positive_rate": 0.0948,
+     "hit_hectares": 0.4,
+     "false_alarm_hectares": 86.8,
+     "missed_hectares": 11.9,
+     "seconds": 0.2
+    },
+    "own weights": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0,
+     "hit_hectares": 0.0,
+     "false_alarm_hectares": 0.0,
+     "missed_hectares": 12.3,
+     "seconds": 0.2
+    }
+   },
+   "rio": {
+    "other track's weights, cross check": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0012,
+     "hit_hectares": 0.0,
+     "false_alarm_hectares": 1.8,
+     "missed_hectares": 85.5,
+     "seconds": 0.3
+    },
+    "own weights": {
+     "precision": 0.987,
+     "recall": 0.063,
+     "f1": 0.119,
+     "false_positive_rate": 0.0,
+     "hit_hectares": 5.4,
+     "false_alarm_hectares": 0.1,
+     "missed_hectares": 80.1,
+     "seconds": 0.3
+    }
+   },
+   "saclay_w": {
+    "other track's weights, cross check": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0237,
+     "hit_hectares": 0.0,
+     "false_alarm_hectares": 103.2,
+     "missed_hectares": 50.2,
+     "seconds": 1.1
+    },
+    "own weights": {
+     "precision": 0.302,
+     "recall": 0.225,
+     "f1": 0.258,
+     "false_positive_rate": 0.006,
+     "hit_hectares": 11.3,
+     "false_alarm_hectares": 26.1,
+     "missed_hectares": 38.9,
+     "seconds": 1.1
+    }
+   },
+   "valencia": {
+    "other track's weights, cross check": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0004,
+     "hit_hectares": 0.0,
+     "false_alarm_hectares": 1.0,
+     "missed_hectares": 9.7,
+     "seconds": 0.6
+    },
+    "own weights": {
+     "precision": 0.143,
+     "recall": 0.024,
+     "f1": 0.041,
+     "false_positive_rate": 0.0006,
+     "hit_hectares": 0.2,
+     "false_alarm_hectares": 1.4,
+     "missed_hectares": 9.5,
+     "seconds": 0.6
+    }
+   },
+   "dubai": {
+    "other track's weights, cross check": {
+     "precision": 0.596,
+     "recall": 0.02,
+     "f1": 0.039,
+     "false_positive_rate": 0.0015,
+     "hit_hectares": 9.7,
+     "false_alarm_hectares": 6.6,
+     "missed_hectares": 477.2,
+     "seconds": 1.1
+    },
+    "own weights": {
+     "precision": 0.531,
+     "recall": 0.184,
+     "f1": 0.274,
+     "false_positive_rate": 0.0179,
+     "hit_hectares": 89.8,
+     "false_alarm_hectares": 79.2,
+     "missed_hectares": 397.1,
+     "seconds": 1.1
+    }
+   },
+   "lasvegas": {
+    "other track's weights, cross check": {
+     "precision": 0.672,
+     "recall": 0.07,
+     "f1": 0.127,
+     "false_positive_rate": 0.0028,
+     "hit_hectares": 31.7,
+     "false_alarm_hectares": 15.5,
+     "missed_hectares": 421.0,
+     "seconds": 1.6
+    },
+    "own weights": {
+     "precision": 0.678,
+     "recall": 0.369,
+     "f1": 0.478,
+     "false_positive_rate": 0.0145,
+     "hit_hectares": 167.0,
+     "false_alarm_hectares": 79.2,
+     "missed_hectares": 285.7,
+     "seconds": 1.6
+    }
+   },
+   "milano": {
+    "other track's weights, cross check": {
+     "precision": 0.04,
+     "recall": 0.021,
+     "f1": 0.028,
+     "false_positive_rate": 0.0041,
+     "hit_hectares": 0.5,
+     "false_alarm_hectares": 12.4,
+     "missed_hectares": 23.7,
+     "seconds": 0.6
+    },
+    "own weights": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0,
+     "hit_hectares": 0.0,
+     "false_alarm_hectares": 0.0,
+     "missed_hectares": 24.2,
+     "seconds": 0.6
+    }
+   },
+   "chongqing": {
+    "other track's weights, cross check": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0,
+     "hit_hectares": 0.0,
+     "false_alarm_hectares": 0.0,
+     "missed_hectares": 286.4,
+     "seconds": 0.9
+    },
+    "own weights": {
+     "precision": 0.863,
+     "recall": 0.163,
+     "f1": 0.274,
+     "false_positive_rate": 0.002,
+     "hit_hectares": 46.6,
+     "false_alarm_hectares": 7.4,
+     "missed_hectares": 239.8,
+     "seconds": 0.9
+    }
+   }
+  },
+  "all_test_pixels": {
+   "other track's weights, cross check": {
+    "precision": 0.15,
+    "recall": 0.027,
+    "f1": 0.045,
+    "false_positive_rate": 0.0082,
+    "hit_hectares": 42.3,
+    "false_alarm_hectares": 240.7,
+    "missed_hectares": 1548.5
+   },
+   "own weights": {
+    "precision": 0.642,
+    "recall": 0.222,
+    "f1": 0.33,
+    "false_positive_rate": 0.0068,
+    "hit_hectares": 353.6,
+    "false_alarm_hectares": 197.5,
+    "missed_hectares": 1237.2
+   }
+  }
+ },
+ "guard": {
+  "yelabuga_control": {
+   "flagged_percent": 0.32,
+   "seconds": 0.4
+  },
+  "eaton_fire": {
+   "flagged_percent": 0.01,
+   "seconds": 9.7,
+   "precision": 1.0,
+   "recall": 0.001,
+   "f1": 0.002,
+   "false_positive_rate": 0.0,
+   "hit_hectares": 4.5,
+   "false_alarm_hectares": 0.0,
+   "missed_hectares": 5666.1
+  },
+  "palisades_fire": {
+   "flagged_percent": 0.03,
+   "seconds": 10.1,
+   "precision": 0.786,
+   "recall": 0.001,
+   "f1": 0.002,
+   "false_positive_rate": 0.0001,
+   "hit_hectares": 8.2,
+   "false_alarm_hectares": 2.2,
+   "missed_hectares": 9478.7
+  }
+ },
+ "peak_graphics_memory_gb": 10.3
+}

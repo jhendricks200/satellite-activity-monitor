@@ -1,0 +1,39 @@
+TF32 flags -> cudnn: False matmul: False
+Loaded solar: sha256=f0838d9ed3426538... threshold=0.8
+Loaded oscd: sha256=9eb1f87be5700755... threshold=0.5
+
+Running GPU (L4) inference...
+GPU inference done in 6.1s
+Running CPU inference...
+CPU inference done in 36.4s
+
+=== PIXEL-LEVEL DIFF (GPU vs CPU, exact same weights) ===
+Max probability abs diff across all sites & tracks: 1.752e-05
+Flagged pixel mismatches: 0 / 18835571 (0.000000%)
+
+=== SCORE COMPARISON ===
+track_s [own weights] GPU: {'precision': 0.908, 'recall': 0.894, 'f1': 0.901, 'false_positive_rate': 0.0151, 'hit_hectares': 3702.8, 'false_alarm_hectares': 374.4, 'missed_hectares': 441.2}
+track_s [own weights] CPU: {'precision': 0.908, 'recall': 0.894, 'f1': 0.901, 'false_positive_rate': 0.0151, 'hit_hectares': 3702.8, 'false_alarm_hectares': 374.4, 'missed_hectares': 441.2}
+  EXACT MATCH: True
+track_s [other track's weights, cross check] GPU: {'precision': 0.178, 'recall': 0.004, 'f1': 0.008, 'false_positive_rate': 0.0034, 'hit_hectares': 18.0, 'false_alarm_hectares': 83.1, 'missed_hectares': 4126.1}
+track_s [other track's weights, cross check] CPU: {'precision': 0.178, 'recall': 0.004, 'f1': 0.008, 'false_positive_rate': 0.0034, 'hit_hectares': 18.0, 'false_alarm_hectares': 83.1, 'missed_hectares': 4126.1}
+  EXACT MATCH: True
+track_b [own weights] GPU: {'precision': 0.636, 'recall': 0.163, 'f1': 0.259, 'false_positive_rate': 0.0051, 'hit_hectares': 258.6, 'false_alarm_hectares': 147.8, 'missed_hectares': 1332.2}
+track_b [own weights] CPU: {'precision': 0.636, 'recall': 0.163, 'f1': 0.259, 'false_positive_rate': 0.0051, 'hit_hectares': 258.6, 'false_alarm_hectares': 147.8, 'missed_hectares': 1332.2}
+  EXACT MATCH: True
+track_b [other track's weights, cross check] GPU: {'precision': 0.373, 'recall': 0.157, 'f1': 0.221, 'false_positive_rate': 0.0144, 'hit_hectares': 249.3, 'false_alarm_hectares': 419.5, 'missed_hectares': 1341.5}
+track_b [other track's weights, cross check] CPU: {'precision': 0.373, 'recall': 0.157, 'f1': 0.221, 'false_positive_rate': 0.0144, 'hit_hectares': 249.3, 'false_alarm_hectares': 419.5, 'missed_hectares': 1341.5}
+  EXACT MATCH: True
+guard [yelabuga_control] GPU: {'flagged_percent': 0.0}
+guard [yelabuga_control] CPU: {'flagged_percent': 0.0}
+  EXACT MATCH: True
+guard [eaton_fire] GPU: {'flagged_percent': 0.0, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'false_positive_rate': 0.0, 'hit_hectares': 0.0, 'false_alarm_hectares': 0.0, 'missed_hectares': 5670.6}
+guard [eaton_fire] CPU: {'flagged_percent': 0.0, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'false_positive_rate': 0.0, 'hit_hectares': 0.0, 'false_alarm_hectares': 0.0, 'missed_hectares': 5670.6}
+  EXACT MATCH: True
+guard [palisades_fire] GPU: {'flagged_percent': 0.0, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'false_positive_rate': 0.0, 'hit_hectares': 0.0, 'false_alarm_hectares': 0.0, 'missed_hectares': 9487.0}
+guard [palisades_fire] CPU: {'flagged_percent': 0.0, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'false_positive_rate': 0.0, 'hit_hectares': 0.0, 'false_alarm_hectares': 0.0, 'missed_hectares': 9487.0}
+  EXACT MATCH: True
+
+Matches saved smoke v5_results.json:
+  track_s own: True
+  track_b own: True

@@ -640,14 +640,14 @@ written condition for V5 (Prithvi 300M). That run needs a graphics card.
 John approved it on 15 December 2026 on the condition that the rule was
 met. No money has been spent so far.
 
-## V5: Prithvi 300M (prepared, not yet run)
+## V5: Prithvi 300M, how it was prepared
 
 The 300M model has 307.5 million weights. On this project's four processors
 one training step of eight chips takes 20 seconds (5.7 for the 100M model)
 and peaks at 11.2 GB of memory, so a track would take more than five hours.
 The protocol sends this size to a graphics card. John runs it from the
 command line with `docs/V5_RUN.md` (a Colab notebook that does the same is
-in `notebooks/`). No score exists yet.
+in `notebooks/`).
 
 Changes made to the code after V4 was scored, so that it can run there:
 
@@ -681,4 +681,80 @@ What a graphics card changes: its arithmetic differs in the last digits
 from a processor's, so a V5 run cannot be reproduced bit for bit the way
 the processor runs can. The results file records the card, the library
 version, the seconds, the peak memory and the weights' fingerprints.
+
+## V5: Prithvi 300M, the result
+
+Run once on 15 December 2026 on a rented NVIDIA L4 graphics card in Google
+Colab, by a coding agent on John's computer following `docs/V5_RUN.md`,
+with the code at commit b048c66 and the bundled pictures. TF32 was off.
+Peak card memory was 10.3 GB. The run used 2.05 compute units of an
+existing subscription and no new money. The files that came back are in
+`out/m4/v5/`. The weights (1.2 GB each) stay on John's computer, with
+their fingerprints in the results file.
+
+| | V3, tiny | V4, 100M | V5, 300M |
+|---|---|---|---|
+| Weights | 6.4 million | 89.0 million | 307.5 million |
+| Machine | 4 processors | 4 processors | NVIDIA L4 |
+| Training, Track S and Track B | 634 s, 577 s | 5,558 s, 5,593 s | 957 s, 920 s |
+| Kept pass and validation F1, Track S | 20, 0.892 | 20, 0.907 | 18, 0.857 |
+| Kept pass and validation F1, Track B | 19, 0.510 | 17, 0.550 | 13, 0.499 |
+| **Track S headline, four unseen farms** | 0.830 | 0.906 | **0.848** |
+| Orion III, Mockingbird, Scarlet, Hecate Frye | 0.884, 0.806, 0.729, 0.927 | 0.920, 0.934, 0.832, 0.953 | 0.875, 0.864, 0.796, 0.870 |
+| Track S precision and recall | 0.791 and 0.873 | 0.869 and 0.947 | 0.825 and 0.873 |
+| **Track B headline, 10 test cities** | 0.399 | 0.470 | **0.330** |
+| Track B precision and recall | 0.707 and 0.278 | 0.684 and 0.358 | 0.642 and 0.222 |
+| Eaton Fire, solar weights | 0.002 | 0.148 | 0.002 |
+| Palisades Fire, solar weights | 0.012 | 0.273 | 0.002 |
+| Control flagged, solar weights | 0.01% | 0.00% | 0.32% |
+| Cross check: solar weights on the cities | 0.329 | 0.086 | 0.045 |
+| Cross check: city weights on the farms | 0.000 | 0.022 | 0.069 |
+
+By the written rule V5 is a specialist like the others: it fails the fire
+guard. It scored below V4 on both tracks. Its validation F1 fell to 0.339
+at pass 9 on Track S and recovered, so its training was less steady than
+the smaller sizes'.
+
+## How much one training run varies
+
+Before the 300M run, the run sheet had the tiny model trained on the same
+card as a check of the path. Same code, same pictures, same starting seed
+as V3. The files are in `out/m4/v5_tiny_on_card/`.
+
+| Tiny model | On 4 processors (V3) | On the L4 card |
+|---|---|---|
+| Track S, four unseen farms | 0.830 | 0.901 |
+| Track B, 10 test cities | 0.399 | 0.259 |
+| Kept pass, Track S and Track B | 20 and 19 | 20 and 6 |
+| Eaton Fire, Palisades Fire | 0.002, 0.012 | 0.000, 0.000 |
+
+The agent's checks, kept in that folder, locate the difference in
+training. One forward pass differs by 3e-08 between the two machines. The
+first pass's training loss differs by 8e-05. The same saved weights give
+the same flag for every one of 18.8 million pixels on either machine.
+Small differences in arithmetic order grow over 20 passes into a different
+set of weights. On Track B the choice of pass also rests on 21 validation
+chips: pass 6 was kept over pass 19 by 0.004 of validation F1.
+
+What this means for the comparison:
+
+- One training run moves the headline by about 0.07 on Track S and 0.14 on
+  Track B with nothing changed but the machine. The gaps between sizes
+  (0.076 and 0.071 from V3 to V4, and V5 below V4) are no larger than
+  that. The escalation rule's bar of 0.05 was met as written, but with one
+  run per size it could not tell a better model from a luckier run. No
+  size is shown to be better than another, and V5's lower score is not
+  shown to be caused by its size.
+- What holds in all four Prithvi runs: 0.83 to 0.91 on the unseen solar
+  farms against 0.218 and 0.330 for the two detectors, and almost nothing
+  found at either fire.
+- On Track B the four Prithvi runs span 0.259 to 0.470 around the
+  Milestone 2 network's 0.380. Prithvi is not shown to beat it.
+- The protocol should have fixed several seeds per version. It did not,
+  and no further training is planned for now.
+
+Checked here after the files came back: the code on John's computer had
+the same SHA-256 as the repository's, and rescoring the returned flag maps
+against the truth arrays in the bundle reproduces every Track S, Track B
+and guard figure in both results files.
 

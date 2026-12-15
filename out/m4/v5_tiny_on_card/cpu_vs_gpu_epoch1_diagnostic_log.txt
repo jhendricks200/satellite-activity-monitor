@@ -1,0 +1,7 @@
+timm: 1.0.31 torch: 2.14.1+cu130 numpy: 2.4.6
+cudnn.allow_tf32: False matmul.allow_tf32: False
+missing_keys: ['encoder.pos_embed', 'decoder.decoder_pos_embed']
+unexpected_keys: []
+Forward max abs diff (CPU vs L4): 2.9802322387695312e-08
+Epoch 1 (cpu): loss=0.57076
+Epoch 1 (cuda): loss=0.570838

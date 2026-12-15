@@ -73,28 +73,30 @@
 
 <section id="model" class="band paper">
   <div class="section-head">
-    <h2>When a bigger model earns its place</h2>
+    <h2>Does a bigger model earn its place?</h2>
     <p>Two experiments, each with its rules written down first. A small network trained from
       scratch lost to the simple detector and was left out. A pretrained model from NASA and
       IBM, fine-tuned for ten minutes, found solar farms the simple detector could not, and
-      could barely see a burn scar. A version fourteen times its size did better again, at
-      nine times the training time.</p>
+      could barely see a burn scar. Two larger sizes of it followed. They did not clearly do
+      better, because one training run moves the score about as much as size does.</p>
   </div>
   <div class="rejected">
-    <h3>Three versions, scored on sites none of them had seen</h3>
+    <h3>Three versions and three sizes, scored on sites none of them had seen</h3>
     <p>After the detector missed two solar farms, three versions were fixed and committed
       before the test sites were opened: the detector as it stood, a revised detector that
       is still a per-pixel rule with no training, and Prithvi-EO-2.0, a model pretrained on
       4.2 million satellite samples, in its smallest size and fine-tuned on 24 other solar
       farms. The mid size was added afterwards, because a rule written beforehand said to
-      try a larger model only if the smaller one was competitive. Solar farms and city
-      building change are separate tests.</p>
+      try a larger model only if the smaller one was competitive. The largest size followed
+      on a rented graphics card under the same rule. Solar farms and city building change
+      are separate tests.</p>
     <div id="score-versions"></div>
     <p class="note" id="score-versions-note"></p>
+    <p id="score-sizes-note"></p>
     <p>Prithvi wins the solar test by a wide margin, and the smallest size is the cheapest
       version to run once trained, because it needs two summer pictures where the detectors
       need six years of them. Its cost is labelled data: official outlines of 24 farms.
-      Trained on solar farms it finds almost none of a burn scar at either size, so under
+      Trained on solar farms it finds almost none of a burn scar at any size, so under
       the rule written beforehand it is a specialist and is not used at the monitored sites. The revised detector meets the rule to replace
       the original there, but most of its gain came from one of the four farms (0.62 there,
       under 0.2 at the other three), while Prithvi was consistent across all four. The
@@ -183,7 +185,7 @@
 
     <article class="card measured wide">
       <p class="card-tag">Measured</p>
-      <h3>Solar farm construction, three versions on four unseen farms</h3>
+      <h3>Solar farm construction, every version on four unseen farms</h3>
       <p>The second and third largest solar farms of 2024 on each side of the country,
         picked by rule. Each version's code, settings and weights were committed before
         the farms' imagery was read.</p>

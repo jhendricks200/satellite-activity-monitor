@@ -183,6 +183,11 @@ def main():
             "speed": json.loads(Path("out/m4/speed.json").read_text()),
             "training": {size: {track: {k: v for k, v in json.loads(Path(f"models/prithvi_{size}_{track}.json").read_text()).items()
                                         if k != "epochs"} for track in ("solar", "oscd")} for size in ("tiny", "100M")},
+            # Written by colab_v5.py on a rented graphics card: the largest size, and the smallest trained again there.
+            "on_card": {name: {k: v for k, v in json.loads(Path(f"out/m4/{folder}/v5_results.json").read_text()).items() if k != "training"}
+                        | {"training_seconds": {t: log["training_seconds"] for t, log in
+                                                json.loads(Path(f"out/m4/{folder}/v5_results.json").read_text())["training"].items()}}
+                        for name, folder in (("300M", "v5"), ("tiny", "v5_tiny_on_card"))},
         },
         "comparison_a": json.loads(Path("out/m2/comparison_a.json").read_text()),
         "comparison_b": json.loads(Path("out/m2/comparison_b.json").read_text()),

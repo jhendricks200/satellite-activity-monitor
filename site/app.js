@@ -81,13 +81,15 @@ function renderTiles(data) {
   const network = data.comparison_b.eaton_fire.network;
   const orion = data.construction.solar_orion.headline_filter_on;
   const farms = data.versions.solar.all_four_farms;
+  const solarRuns = [farms["V3 Prithvi tiny"].f1, farms["V4 Prithvi 100M"].f1,
+    ...Object.values(data.versions.on_card).map((run) => run.track_s.all_test_pixels["own weights"].f1)];
   const tiles = [
     [`${number(site.flagged_hectares)} ha`, `of lasting change detected at Alabuga since ${site.before.month.slice(0, 4)}, from ${number(site.scenes_used)} satellite scenes`],
     [number(eaton.truth_check.f1, 2), "F1 at a blind wildfire test, scored against the official perimeter"],
     [`${number(control.flagged_percent, 2)}%`, "of the control area flagged as changed"],
     ["Rejected", `A trained neural network scored F1 ${number(network.f1, 2)} at the same blind test, so it was left out`],
     [`${number(desert.flagged_hectares)} ha`, "flagged at a desert site where the pictures show new buildings. A known miss, kept on the page"],
-    [number(farms["V4 Prithvi 100M"].f1, 2), `F1 on four unseen solar farms for a fine-tuned NASA and IBM model. The simple detector found ${percent(orion.recall, 1)} of the first farm tested and scored ${number(farms["V1, cropland filter off"].f1, 2)} here`],
+    [`${number(Math.min(...solarRuns), 2)} to ${number(Math.max(...solarRuns), 2)}`, `F1 on four unseen solar farms across ${solarRuns.length} training runs of a fine-tuned NASA and IBM model. The simple detector found ${percent(orion.recall, 1)} of the first farm tested and scored ${number(farms["V1, cropland filter off"].f1, 2)} here`],
   ];
   $("tiles").replaceChildren(...tiles.map(([big, what, extra]) =>
     el("div", { class: `tile ${extra || ""}` }, el("span", { class: "big" }, big), el("span", { class: "what" }, what))));
@@ -290,6 +292,11 @@ function renderVersions(v) {
   const prithviRow = (label, size, name, wins) => [label, `${number(v.speed[size].weights / 1e6, 1)} million`,
     `${minutes(v.training[size].solar.training_seconds)} a test`, best(f1(farms[name]), wins), best(f1(cities[name].all_test_pixels), wins),
     f1(guard.eaton_fire[`${name} (solar weights)`]), `${number(guard.yelabuga_control[`${name} (solar weights)`].flagged_percent, 2)}%`];
+  // Runs on the rented graphics card come from one results file each.
+  const own = "own weights", card = v.on_card;
+  const cardRow = (label, run, weights) => [label, `${number(weights / 1e6, 1)} million`,
+    `${minutes(run.training_seconds.solar)} a test, on a graphics card`, f1(run.track_s.all_test_pixels[own]), f1(run.track_b.all_test_pixels[own]),
+    f1(run.guard.eaton_fire), `${number(run.guard.yelabuga_control.flagged_percent, 2)}%`];
   // The summary table: one row per version, both tracks and the guard sites side by side.
   $("score-versions").replaceChildren(table(
     ["Version", "Weights", "Training", "Solar farms, F1", "City building change, F1", "Eaton Fire, F1", "Control flagged"],
@@ -299,14 +306,26 @@ function renderVersions(v) {
       ["Revised detector", "none", "none", f1(farms[names.v2]), f1(cities["V2 pair mode"].all_test_pixels),
         f1(guard.eaton_fire.V2), `${number(guard.yelabuga_control.V2.flagged_percent, 2)}%`],
       prithviRow("Prithvi, smallest size, fine-tuned", "tiny", names.v3, false),
-      prithviRow("Prithvi, mid size, fine-tuned", "100M", names.v4, true),
+      prithviRow("Prithvi, mid size, fine-tuned", "100M", names.v4, false),
+      cardRow("Prithvi, largest size, fine-tuned", card["300M"], 307518139),
+      cardRow("Prithvi, smallest size, trained a second time", card.tiny, v.speed.tiny.weights),
     ]));
+  const gap = (a, b) => number(Math.abs(a - b), 2);
+  const runs = [farms[names.v3].f1, farms[names.v4].f1, card["300M"].track_s.all_test_pixels[own].f1, card.tiny.track_s.all_test_pixels[own].f1];
+  $("score-sizes-note").textContent =
+    `Size did not settle it. The mid size beat the smallest by ${number(farms[names.v4].f1 - farms[names.v3].f1, 3)} on solar farms, which met the bar of 0.05 written beforehand for trying the largest. `
+    + `The largest then scored ${f1(card["300M"].track_s.all_test_pixels[own])}, below the mid size, on a rented ${card["300M"].device} card. `
+    + `To check that card, the smallest size was trained again on it with the same code, pictures and starting seed. It scored ${f1(card.tiny.track_s.all_test_pixels[own])} on solar farms and ${f1(card.tiny.track_b.all_test_pixels[own])} on cities, `
+    + `against ${f1(farms[names.v3])} and ${f1(cities[names.v3].all_test_pixels)} on processors. One training run therefore moves by about ${gap(card.tiny.track_s.all_test_pixels[own].f1, farms[names.v3].f1)} on solar farms `
+    + `and ${gap(card.tiny.track_b.all_test_pixels[own].f1, cities[names.v3].all_test_pixels.f1)} on cities for reasons that have nothing to do with size, and the differences between sizes sit inside that spread. `
+    + `What holds in every run: Prithvi scores between ${number(Math.min(...runs), 2)} and ${number(Math.max(...runs), 2)} on solar farms, far above both detectors, and finds almost none of a burn scar. `
+    + `On city building change its runs span the small network's score, so no size is shown to beat it.`;
   $("score-versions-note").textContent =
     `Solar farms: all pixels of four unseen farms. The detector as it stood is shown with its better setting; as it runs at the monitored sites it scored ${f1(farms[names.v1on])}. `
     + `City building change: the 10 test cities of the OSCD benchmark, where the detectors are cut down to two pictures and Prithvi was fine-tuned on the benchmark's training cities. `
     + `The small network of the earlier experiment scored ${f1(cities["Small network (Milestone 2)"].all_test_pixels)} there. `
-    + `At the fire and the control, Prithvi is the version trained on solar farms. Training ran on four processor cores with no graphics card and cost nothing. `
-    + `The mid size has ${number(v.speed["100M"].weights / v.speed.tiny.weights)} times the weights of the smallest and took ${number(v.training["100M"].solar.training_seconds / v.training.tiny.solar.training_seconds)} times as long to train.`;
+    + `At the fire and the control, Prithvi is the version trained on solar farms. The smallest and mid sizes were trained on four processor cores. `
+    + `The last two rows were trained on a rented ${card["300M"].device} graphics card, which used about two compute units of an existing subscription and no new money.`;
 
   const row = (label, s) => [label, number(s.precision, 3), number(s.recall, 3), f1(s), percent(s.false_positive_rate, 2),
     `${number(s.hit_hectares)} ha`];
@@ -316,7 +335,9 @@ function renderVersions(v) {
      row("Detector as it stood, crop field filter off", farms[names.v1]),
      row("Revised detector", farms[names.v2]),
      row("Prithvi, smallest size, fine-tuned", farms[names.v3]),
-     row("Prithvi, mid size, fine-tuned", farms[names.v4]).map((cell, i) => i === 3 ? win(cell) : cell)]));
+     row("Prithvi, mid size, fine-tuned", farms[names.v4]),
+     row("Prithvi, largest size, fine-tuned", card["300M"].track_s.all_test_pixels[own]),
+     row("Prithvi, smallest size, trained a second time", card.tiny.track_s.all_test_pixels[own])]));
   const scarlet = v.solar.farms.solar_test_west_1.versions;
   $("score-farms-note").textContent =
     `Four farms in Texas and California, ${number(Object.values(v.solar.farms).reduce((sum, farm) => sum + farm.outline_hectares, 0))} hectares of panels in all. `
