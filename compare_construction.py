@@ -28,7 +28,8 @@ from train_prithvi import summer_picture
 
 OUT = Path("out/m4")
 FULL = ("2019-01-01", "2025-10-31")
-PRITHVI = ["tiny"]            # sizes that have been trained; larger ones are added only by the escalation rule
+# Sizes that have been trained, and what the protocol calls them. Larger ones are added only by the escalation rule.
+PRITHVI = {"tiny": "V3 Prithvi tiny", "100M": "V4 Prithvi 100M"}
 
 
 def timed(function):
@@ -52,7 +53,7 @@ def reference_months(site, months):
 def guard():
     """Fires and control. Prithvi is given the before and after median pictures, as the network was in Milestone 2."""
     sites = json.loads(Path("sites.json").read_text())
-    models = {f"V3 Prithvi {size} (solar weights)": prithvi(size, "solar") for size in PRITHVI}
+    models = {f"{PRITHVI[size]} (solar weights)": prithvi(size, "solar") for size in PRITHVI}
     result = {}
     for key, window in GUARD_SITES.items():
         site = sites[key]
@@ -81,7 +82,7 @@ def track_b():
     methods = {"V2 pair mode": lambda b, a: pair_mode2(b, a, settings["threshold"], settings["min_pixels"])}
     fingerprints = {}
     for size in PRITHVI:
-        for track, label in (("oscd", f"V3 Prithvi {size}"), ("solar", f"V3 Prithvi {size} (solar weights, cross check)")):
+        for track, label in (("oscd", PRITHVI[size]), ("solar", f"{PRITHVI[size]} (solar weights, cross check)")):
             model, threshold, fingerprints[label] = prithvi(size, track)
             methods[label] = lambda b, a, model=model, threshold=threshold: probability_map(model, b, a) > threshold
     maps, truths, seconds = {name: [] for name in methods}, [], {name: 0.0 for name in methods}
@@ -110,7 +111,7 @@ def track_s():
     sites = {k: s for k, s in json.loads(Path("comparison_sites.json").read_text()).items() if s["role"] == "test"}
     models, fingerprints = {}, {}
     for size in PRITHVI:
-        for track, label in (("solar", f"V3 Prithvi {size}"), ("oscd", f"V3 Prithvi {size} (OSCD weights, cross check)")):
+        for track, label in (("solar", PRITHVI[size]), ("oscd", f"{PRITHVI[size]} (OSCD weights, cross check)")):
             models[label] = prithvi(size, track)
             fingerprints[label] = models[label][2]
     result, pool = {"farms": {}}, {}
