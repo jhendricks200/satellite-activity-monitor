@@ -95,22 +95,63 @@ function renderTiles(data) {
     el("div", { class: "fact" }, el("dt", {}, big), el("dd", {}, what))));
 }
 
-// The first screen leads with the proof: the first monitored site, its reference picture
-// against the latest picture from the same month of the year.
+// The first screen is the first monitored site played year by year: the reference picture,
+// then the picture from the same month of each later year with the detected change drawn on.
+// It plays through once and stops on the latest year. The year buttons jump to any year.
 function renderCover(site) {
   const sameMonth = site.frames.filter((frame) => frame.month.slice(5) === site.before.month.slice(5));
-  const frame = sameMonth[sameMonth.length - 1] || site.frames[site.frames.length - 1];
-  const viewer = makeViewer($("cover-viewer"), site.size, ["change"]);
-  viewer.show({
-    beforeImage: site.before.image, beforeLabel: monthName(site.before.month),
-    afterImage: frame.image, afterLabel: monthName(frame.month),
-    layerImages: { change: frame.overlay },
-    alt: `Satellite pictures of ${site.name}: ${monthName(site.before.month)} and ${monthName(frame.month)}`,
+  const steps = [{ month: site.before.month, image: site.before.image }, ...sameMonth];
+  const pictures = steps.map((step, i) => {
+    const alt = i ? "" : `Satellite pictures of ${site.name}, every ${monthName(step.month).split(" ")[0]} from ${steps[0].month.slice(0, 4)} to ${steps[steps.length - 1].month.slice(0, 4)}`;
+    const layer = el("div", { class: "cover-frame" }, el("img", { src: step.image, alt }));
+    if (step.overlay) layer.append(el("img", { src: step.overlay, alt: "" }));
+    return layer;
   });
-  const previous = site.frames[site.frames.indexOf(frame) - 1];
-  if (previous) $("cover-new").textContent = `Began since ${monthName(previous.month)}`;
-  $("cover-readout").replaceChildren(el("strong", {}, `${number(frame.hectares_so_far, 1)} hectares`),
-    ` changed at ${site.name.split(",")[0]} by ${monthName(frame.month)} (estimated)`);
+  $("cover-picture").prepend(...pictures);
+  $("cover-place").textContent = site.name;
+  $("cover-credit").textContent = "Sentinel-2 imagery, 10 metres a pixel";
+
+  let shown = 0;
+  let timer = null;
+  const playButton = el("button", { type: "button", class: "cover-play" }, "Play");
+  const yearButtons = steps.map((step, i) => {
+    const button = el("button", { type: "button", "aria-pressed": "false" }, step.month.slice(0, 4));
+    button.addEventListener("click", () => { stop(); show(i); });
+    return button;
+  });
+  $("cover-years").replaceChildren(playButton, ...yearButtons);
+
+  function show(index) {
+    shown = index;
+    const step = steps[index];
+    // Every picture up to the one on show stays visible, so the next one fades in over the last
+    pictures.forEach((picture, i) => picture.classList.toggle("on", i <= index));
+    yearButtons.forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+    $("cover-year").textContent = step.month.slice(0, 4);
+    $("cover-readout").textContent = index
+      ? `${number(step.hectares_so_far, 1)} hectares changed since ${monthName(steps[0].month)} (estimated)`
+      : "The reference picture. Change is measured from here.";
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    playButton.textContent = "Play";
+  }
+  function play() {
+    if (shown === steps.length - 1) show(0);
+    playButton.textContent = "Pause";
+    timer = setInterval(() => {
+      show(shown + 1);
+      if (shown === steps.length - 1) stop();
+    }, 1500);
+  }
+  playButton.addEventListener("click", () => (timer ? stop() : play()));
+
+  // People who ask their device for less motion get the latest year, still, with the buttons
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { show(steps.length - 1); return; }
+  show(0);
+  const loading = [...$("cover-picture").querySelectorAll("img")].map((image) => image.decode().catch(() => {}));
+  Promise.all(loading).then(play);
 }
 
 // ---- Monitored sites -----------------------------------------------------

@@ -24,21 +24,30 @@
 <main id="top">
 
 <section class="cover">
-  <div class="cover-top">
-    <div class="cover-text">
+  <div class="cover-stage">
+    <div class="cover-picture" id="cover-picture">
+      <div class="cover-count">
+        <p class="cover-place" id="cover-place"></p>
+        <p class="cover-year" id="cover-year"></p>
+        <p class="cover-readout" id="cover-readout"></p>
+      </div>
+      <p class="cover-credit" id="cover-credit"></p>
+      <div class="cover-controls">
+        <ul class="legend">
+          <li><span class="swatch new"></span>Began since the previous July</li>
+          <li><span class="swatch earlier"></span>Began earlier</li>
+        </ul>
+        <div class="cover-years" id="cover-years" role="group" aria-label="Year shown"></div>
+      </div>
+    </div>
+    <div class="cover-plate">
       <h1>Satellite Change Detection</h1>
       <p class="lede">Detecting physical changes in satellite imagery, estimating when they
         occurred and tracing each finding back to its original source.</p>
       <p class="caveat"><mark>Imagery shows change on the ground. It does not show intent.</mark> What a
         facility is comes from the published reporting cited beside it.</p>
-      <p class="cover-readout" id="cover-readout"></p>
-      <ul class="legend">
-        <li><span class="swatch new"></span><span id="cover-new">Began since the previous picture</span></li>
-        <li><span class="swatch earlier"></span>Began earlier</li>
-      </ul>
-      <p class="cover-next"><a href="#monitor">Step through the years and the other sites</a></p>
+      <p class="cover-next"><a href="#monitor">Compare the pictures yourself, at three sites</a></p>
     </div>
-    <figure class="viewer cover-viewer" id="cover-viewer"></figure>
   </div>
   <dl class="facts" id="tiles"></dl>
 </section>
