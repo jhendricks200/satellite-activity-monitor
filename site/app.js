@@ -1,0 +1,273 @@
+// Facility Change Monitor. Reads data.json (written by build_site.py) and fills the page.
+// No libraries. Each function below fills one part of the page.
+
+const $ = (id) => document.getElementById(id);
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+  "August", "September", "October", "November", "December"];
+
+// "2023-07" -> "July 2023"
+function monthName(month) {
+  const [year, number] = month.split("-");
+  return `${MONTHS[Number(number) - 1]} ${year}`;
+}
+const number = (value, digits = 0) =>
+  value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const percent = (share, digits = 0) => `${number(share * 100, digits)}%`;
+
+// Small helper to build an element: el("p", {class: "note"}, "text")
+function el(tag, attributes = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+}
+
+function table(headers, rows) {
+  const head = el("thead", {}, el("tr", {}, ...headers.map((h) => el("th", {}, h))));
+  const body = el("tbody", {}, ...rows.map((row) => el("tr", {}, ...row.map((cell) =>
+    cell instanceof Node ? cell : el("td", {}, String(cell))))));
+  return el("div", { class: "table-wrap" }, el("table", {}, head, body));
+}
+const win = (text) => el("td", { class: "win" }, text);
+
+// ---- The before/after viewer ---------------------------------------------
+// One picture on the left of a divider, another on the right, with see-through
+// layers on top of the right one. Dragging anywhere on the picture moves the divider.
+function makeViewer(figure, size, layerNames) {
+  const stage = el("div", { class: "stage" });
+  stage.style.setProperty("--ratio", size[0] / size[1]);
+  stage.style.aspectRatio = `${size[0]} / ${size[1]}`;
+  stage.style.width = `min(100%, calc((100vh - var(--mast-h) - 80px) * ${size[0] / size[1]}))`;
+
+  const before = el("img", { alt: "", draggable: "false" });
+  const after = el("img", { alt: "", draggable: "false" });
+  const layers = Object.fromEntries(layerNames.map((name) => [name, el("img", { alt: "", draggable: "false" })]));
+  const afterSide = el("div", { class: "after-side" }, after, ...Object.values(layers));
+  const leftTag = el("span", { class: "tag left" });
+  const rightTag = el("span", { class: "tag right" });
+  const slider = el("input", { type: "range", min: "0", max: "100", value: "50", step: "0.5",
+    "aria-label": "Move the divider between the earlier and the later picture" });
+  slider.addEventListener("input", () => stage.style.setProperty("--split", `${slider.value}%`));
+
+  stage.append(before, afterSide, el("div", { class: "divider" }), leftTag, rightTag, slider);
+  const caption = el("figcaption", {}, "Drag across the picture to compare. Sentinel-2 imagery, 10 metres a pixel.");
+  figure.replaceChildren(stage, caption);
+
+  return {
+    show({ beforeImage, beforeLabel, afterImage, afterLabel, layerImages = {}, alt }) {
+      before.src = beforeImage;
+      after.src = afterImage;
+      before.alt = alt || "";
+      leftTag.textContent = beforeLabel;
+      rightTag.textContent = afterLabel;
+      for (const [name, image] of Object.entries(layers)) {
+        if (layerImages[name]) image.src = layerImages[name];
+        image.classList.toggle("hidden", !layerImages[name]);
+      }
+    },
+    setLayerVisible(name, visible) { layers[name].style.display = visible ? "" : "none"; },
+  };
+}
+
+// ---- Cover tiles ---------------------------------------------------------
+function renderTiles(data) {
+  const site = data.monitored[0];
+  const eaton = data.checked.find((s) => s.key === "eaton_fire");
+  const control = data.checked.find((s) => s.key === "yelabuga_control");
+  const tiles = [
+    [`${number(site.flagged_hectares)} ha`, `of lasting change detected at Alabuga since ${site.before.month.slice(0, 4)}, from ${number(site.passes_used)} clear satellite passes`],
+    [number(eaton.truth_check.f1, 2), "F1 at a blind wildfire test, scored against the official perimeter"],
+    [`${number(control.flagged_percent, 2)}%`, "of a no-change control town flagged by mistake"],
+    ["No number yet", "for construction accuracy. The scorecard says what is and is not measured.", "open"],
+  ];
+  $("tiles").replaceChildren(...tiles.map(([big, what, extra]) =>
+    el("div", { class: `tile ${extra || ""}` }, el("span", { class: "big" }, big), el("span", { class: "what" }, what))));
+}
+
+// ---- Monitored site ------------------------------------------------------
+function renderMonitor(site) {
+  $("monitor-name").textContent = site.name;
+  $("monitor-what").textContent = site.what;
+  const viewer = makeViewer($("monitor-viewer"), site.size, ["change"]);
+  // Start on the last picture taken in the same month of the year as the earlier one,
+  // so the two sides show the same season.
+  const sameSeason = site.frames.map((frame) => frame.month.slice(5)).lastIndexOf(site.before.month.slice(5));
+  let current = sameSeason >= 0 ? sameSeason : site.frames.length - 1;
+
+  function showFrame(index) {
+    current = index;
+    const frame = site.frames[index];
+    viewer.show({
+      beforeImage: site.before.image, beforeLabel: monthName(site.before.month),
+      afterImage: frame.image, afterLabel: monthName(frame.month),
+      layerImages: { change: frame.overlay },
+      alt: `Satellite pictures of ${site.name}: ${monthName(site.before.month)} and ${monthName(frame.month)}`,
+    });
+    $("monitor-readout").textContent =
+      `${number(frame.hectares_so_far, 1)} hectares changed by ${monthName(frame.month)} (estimated)`;
+    [...$("monitor-frames").children].forEach((button, i) => button.setAttribute("aria-pressed", i === index));
+    $("monitor-scenes").replaceChildren(...frame.scenes.map((id) => el("li", {}, id)));
+    renderTimeline(site, frame.month);
+  }
+
+  $("monitor-frames").replaceChildren(...site.frames.map((frame, index) => {
+    const label = index === site.frames.length - 1 ? "Latest" : frame.month.slice(0, 4);
+    const button = el("button", { type: "button", title: monthName(frame.month) }, label);
+    button.addEventListener("click", () => showFrame(index));
+    return button;
+  }));
+  $("monitor-toggle").addEventListener("change", (event) => viewer.setLayerVisible("change", event.target.checked));
+  $("monitor-sources").replaceChildren(...site.sources.map((source) =>
+    el("li", {}, el("a", { href: source.url, rel: "noopener" }, source.title), `. ${source.by}, ${source.date}.`)));
+  $("monitor-table").replaceChildren(table(["Estimated month", "Hectares"],
+    site.timeline.filter((row) => row.hectares > 0).map((row) => [monthName(row.month), number(row.hectares, 1)])));
+  showFrame(current);
+}
+
+// ---- Timeline: one bar per observed month --------------------------------
+// Bars up to the chosen picture are dark; later months are pale.
+function renderTimeline(site, uptoMonth) {
+  const rows = site.timeline;
+  const width = 520, height = 190, left = 30, bottom = 34, top = 14;
+  const barSpace = (width - left) / rows.length;
+  const barWidth = Math.max(3, barSpace - 2);
+  const peak = Math.max(...rows.map((row) => row.hectares));
+  const step = peak > 100 ? 50 : peak > 40 ? 20 : 10;
+  const topValue = Math.ceil(peak / step) * step;
+  const y = (value) => top + (height - top - bottom) * (1 - value / topValue);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Bar chart of hectares of change by estimated month. The same numbers are in the table below.");
+  const add = (tag, attributes, text) => {
+    const node = document.createElementNS(ns, tag);
+    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+    if (text !== undefined) node.textContent = text;
+    svg.append(node);
+    return node;
+  };
+
+  for (let value = 0; value <= topValue; value += step) {
+    add("line", { class: "grid", x1: left, x2: width, y1: y(value), y2: y(value) });
+    add("text", { x: left - 6, y: y(value) + 4, "text-anchor": "end" }, value);
+  }
+  rows.forEach((row, index) => {
+    const x = left + index * barSpace + 1;
+    const barTop = y(row.hectares);
+    // A full-height invisible strip catches the pointer, so thin bars are easy to hit.
+    const hit = add("rect", { class: "hit", x: x - 1, y: top, width: barSpace, height: height - top - bottom, tabindex: "0",
+      "aria-label": `${monthName(row.month)}: ${number(row.hectares, 1)} hectares` });
+    hit.addEventListener("pointermove", (event) => showTip(event.clientX, event.clientY, `${monthName(row.month)}: ${number(row.hectares, 1)} ha`));
+    hit.addEventListener("pointerleave", hideTip);
+    hit.addEventListener("focus", () => { const box = hit.getBoundingClientRect(); showTip(box.x + box.width / 2, box.y + 20, `${monthName(row.month)}: ${number(row.hectares, 1)} ha`); });
+    hit.addEventListener("blur", hideTip);
+    add("rect", { class: row.month <= uptoMonth ? "bar" : "bar later", x, y: barTop, width: barWidth,
+      height: Math.max(0, height - bottom - barTop), rx: Math.min(2, barWidth / 2), "pointer-events": "none" });
+    if (row.hectares === peak) add("text", { class: "value", x: x + barWidth / 2, y: barTop - 4, "text-anchor": "middle" }, `${number(row.hectares)} ha`);
+    // Year label under the first observed month of each year.
+    if (index === 0 || rows[index - 1].month.slice(0, 4) !== row.month.slice(0, 4)) {
+      add("line", { class: "grid", x1: x - 1, x2: x - 1, y1: height - bottom, y2: height - bottom + 6 });
+      add("text", { x: x + 1, y: height - bottom + 18 }, row.month.slice(0, 4));
+    }
+  });
+  $("monitor-chart").replaceChildren(svg);
+}
+
+function showTip(x, y, text) {
+  const tip = $("tip");
+  tip.textContent = text;
+  tip.style.left = `${x}px`;
+  tip.style.top = `${y}px`;
+  tip.hidden = false;
+}
+function hideTip() { $("tip").hidden = true; }
+
+// ---- Scorecard -----------------------------------------------------------
+function renderScorecard(data) {
+  const site = (key) => data.checked.find((s) => s.key === key);
+  const eaton = site("eaton_fire"), palisades = site("palisades_fire"), control = site("yelabuga_control");
+  const withinOneMonth = (check) => {
+    const [year, month] = check.truth_month.split("-").map(Number);
+    const next = `${month === 12 ? year + 1 : year}-${String(month === 12 ? 1 : month + 1).padStart(2, "0")}`;
+    const total = Object.values(check.hits_by_month).reduce((a, b) => a + b, 0);
+    return ((check.hits_by_month[check.truth_month] || 0) + (check.hits_by_month[next] || 0)) / total;
+  };
+  const fireRow = (label, check) => [label, number(check.precision, 3), number(check.recall, 3),
+    win(number(check.f1, 3)), percent(check.false_positive_rate, 2), percent(withinOneMonth(check))];
+  $("score-fire").replaceChildren(table(
+    ["Site", "Precision", "Recall", "F1", "False alarms", "Dated within a month"],
+    [fireRow("Eaton, blind", eaton.truth_check), fireRow("Palisades", palisades.truth_check)]));
+
+  $("score-control").replaceChildren(
+    el("span", { class: "figure" }, `${number(control.flagged_percent, 2)}%`),
+    el("p", {}, `of the town was flagged as changed: ${number(control.flagged_hectares, 1)} of ${number(control.site_hectares)} hectares, over ${control.months_used} monthly pictures. The bar set beforehand was 1%.`));
+
+  const a = data.comparison_a, b = data.comparison_b;
+  const f1 = (scores) => number(scores.f1, 3);
+  $("score-network").replaceChildren(table(
+    ["Test", "Simpler detector", "Neural network"],
+    [
+      ["Its own benchmark: 10 OSCD test pairs, F1", f1(a.baseline_pair_mode.all_test_pixels), win(f1(a.network.all_test_pixels))],
+      ["Eaton Fire, blind, F1", win(f1(b.eaton_fire.baseline_full)), f1(b.eaton_fire.network)],
+      ["Palisades Fire, F1", win(f1(b.palisades_fire.baseline_full)), f1(b.palisades_fire.network)],
+      ["No-change control, area flagged (lower is better)", win(`${number(b.yelabuga_control.baseline_full.flagged_percent, 2)}%`), `${number(b.yelabuga_control.network.flagged_percent, 2)}%`],
+    ]));
+
+  const gap = data.reflectance_gap;
+  $("score-gap").replaceChildren(table(
+    ["Site", "Network F1 on top-of-atmosphere", "Network F1 on surface reflectance"],
+    [["Palisades Fire", f1(gap.palisades_fire.scores.network_l1c), f1(gap.palisades_fire.scores.network_l2a)],
+     ["Eaton Fire", f1(gap.eaton_fire.scores.network_l1c), f1(gap.eaton_fire.scores.network_l2a)]]),
+    el("p", { class: "note" }, "The network's score roughly halves on the imagery the monitor uses. It is weak either way, so the mismatch does not change the decision. Two sites and one kind of change: this is a measurement, not a general rule."));
+}
+
+// ---- Validation sites ----------------------------------------------------
+function renderChecked(sites) {
+  const viewers = {};   // one viewer per picture size is rebuilt when the tab changes
+  function showSite(index) {
+    const site = sites[index];
+    const viewer = makeViewer($("check-viewer"), site.size, ["flagged", "perimeter"]);
+    viewer.show({
+      beforeImage: site.before.image, beforeLabel: monthName(site.before.month),
+      afterImage: site.after.image, afterLabel: monthName(site.after.month),
+      layerImages: { flagged: site.flagged, perimeter: site.perimeter },
+      alt: `Satellite pictures of ${site.name}: ${monthName(site.before.month)} and ${monthName(site.after.month)}`,
+    });
+    viewers.current = viewer;
+    $("check-name").textContent = site.name.split(" (")[0];
+    $("check-what").textContent = site.what;
+    $("check-flagged").checked = true;
+    $("check-perimeter").checked = true;
+    $("check-perimeter-label").style.display = site.perimeter ? "" : "none";
+    const check = site.truth_check;
+    const facts = [["Area flagged", `${number(site.flagged_hectares, 1)} ha (${number(site.flagged_percent, 2)}% of the site)`],
+      ["Monthly pictures", `${site.months_used}, from ${number(site.passes_used)} clear passes`]];
+    if (check) {
+      facts.push(["Official perimeter", `${number(check.truth_hectares_official, 1)} ha`],
+        ["Precision", number(check.precision, 3)], ["Recall", number(check.recall, 3)], ["F1", number(check.f1, 3)],
+        ["Confirmed event month", monthName(check.truth_month)],
+        ["Correctly flagged pixels dated to that month", percent(check.hits_dated_to_truth_month)]);
+    }
+    $("check-facts").replaceChildren(table(["", ""], facts));
+    $("check-sources").replaceChildren(...site.sources.map((source) =>
+      el("li", {}, el("a", { href: source.url, rel: "noopener" }, source.title), `. ${source.by}.`)));
+    [...$("check-tabs").children].forEach((tab, i) => tab.setAttribute("aria-selected", i === index));
+  }
+  const short = { eaton_fire: "Eaton Fire (blind test)", palisades_fire: "Palisades Fire", yelabuga_control: "No-change control" };
+  $("check-tabs").replaceChildren(...sites.map((site, index) => {
+    const tab = el("button", { type: "button", role: "tab" }, short[site.key] || site.name);
+    tab.addEventListener("click", () => showSite(index));
+    return tab;
+  }));
+  $("check-flagged").addEventListener("change", (event) => viewers.current.setLayerVisible("flagged", event.target.checked));
+  $("check-perimeter").addEventListener("change", (event) => viewers.current.setLayerVisible("perimeter", event.target.checked));
+  showSite(0);
+}
+
+fetch("data.json").then((response) => response.json()).then((data) => {
+  renderTiles(data);
+  renderMonitor(data.monitored[0]);
+  renderScorecard(data);
+  renderChecked(data.checked);
+});

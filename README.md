@@ -160,4 +160,17 @@ including the measured cost of the top-of-atmosphere gap, are in
     python compare_sites.py      # comparison B
     python reflectance_gap.py    # reflectance gap test
 
-Next: more monitored sites and the website.
+Milestone 3 is in progress: the website. `build_site.py` reruns the detector
+on the cached monthly pictures and writes the pictures and `site/data.json`.
+The page itself is three plain files with no libraries: `site/index.html`
+(the text), `site/style.css` (the look) and `site/app.js` (fills the page
+from `data.json`).
+
+    python build_site.py                       # after the run.py commands above
+    python -m http.server 8000 --directory site
+
+The page puts the scorecard up front and keeps two things apart: wildfire
+validation, which has numbers, and construction detection at the monitored
+site, which does not yet.
+
+Next: more monitored sites.

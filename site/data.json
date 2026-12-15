@@ -1,0 +1,920 @@
+{
+ "monitored": [
+  {
+   "key": "alabuga",
+   "name": "Alabuga Special Economic Zone, Tatarstan, Russia",
+   "what": "Russia's main plant for Shahed-type (Geran) attack drones, in the south-east corner of the zone.",
+   "sources": [
+    {
+     "title": "A Closer Look at the Yelabuga UAV Factory",
+     "by": "Bermudez, Cha and Jun, CSIS Beyond Parallel",
+     "date": "2026-03-09",
+     "url": "https://beyondparallel.csis.org/a-closer-look-at-the-yelabuga-uav-factory/"
+    },
+    {
+     "title": "New Workshops and Warehouses Built at Alabuga Shahed Production Site",
+     "by": "Militarnyi",
+     "date": "2026-09-02",
+     "url": "https://militarnyi.com/en/news/new-workshops-and-warehouses-built-at-alabuga-shahed-production-site-satellite-imagery/"
+    }
+   ],
+   "site_hectares": 8037,
+   "flagged_hectares": 436.6,
+   "flagged_percent": 5.43,
+   "months_used": 54,
+   "passes_used": 282,
+   "first_month": "2019-04",
+   "last_month": "2026-10",
+   "size": [
+    890,
+    903
+   ],
+   "before": {
+    "month": "2020-07",
+    "image": "img/alabuga/before.jpg"
+   },
+   "frames": [
+    {
+     "month": "2021-07",
+     "image": "img/alabuga/2021-07.jpg",
+     "overlay": "img/alabuga/2021-07_change.png",
+     "hectares_so_far": 22.0,
+     "scenes": [
+      "S2B_39UWB_20210702_0_L2A",
+      "S2B_39UWB_20210705_1_L2A",
+      "S2A_39UWB_20210707_1_L2A",
+      "S2B_39UWB_20210712_1_L2A",
+      "S2B_39UWB_20210715_1_L2A",
+      "S2A_39UWB_20210717_1_L2A",
+      "S2A_39UWB_20210720_1_L2A",
+      "S2B_39UWB_20210725_1_L2A",
+      "S2A_39UWB_20210727_1_L2A"
+     ]
+    },
+    {
+     "month": "2022-07",
+     "image": "img/alabuga/2022-07.jpg",
+     "overlay": "img/alabuga/2022-07_change.png",
+     "hectares_so_far": 47.2,
+     "scenes": [
+      "S2A_39UWB_20220702_0_L2A",
+      "S2B_39UWB_20220707_0_L2A",
+      "S2B_39UWB_20220710_0_L2A",
+      "S2A_39UWB_20220712_0_L2A",
+      "S2B_39UWB_20220720_0_L2A",
+      "S2A_39UWB_20220722_0_L2A",
+      "S2A_39UWB_20220725_0_L2A",
+      "S2B_39UWB_20220727_0_L2A"
+     ]
+    },
+    {
+     "month": "2023-07",
+     "image": "img/alabuga/2023-07.jpg",
+     "overlay": "img/alabuga/2023-07_change.png",
+     "hectares_so_far": 74.9,
+     "scenes": [
+      "S2B_39UWB_20230705_0_L2A",
+      "S2A_39UWB_20230707_0_L2A",
+      "S2A_39UWB_20230727_0_L2A"
+     ]
+    },
+    {
+     "month": "2024-07",
+     "image": "img/alabuga/2024-07.jpg",
+     "overlay": "img/alabuga/2024-07_change.png",
+     "hectares_so_far": 86.3,
+     "scenes": [
+      "S2A_39UWB_20240701_0_L2A",
+      "S2A_39UWB_20240704_0_L2A",
+      "S2B_39UWB_20240706_0_L2A",
+      "S2A_39UWB_20240711_0_L2A",
+      "S2A_39UWB_20240714_0_L2A",
+      "S2B_39UWB_20240719_0_L2A",
+      "S2A_39UWB_20240724_0_L2A"
+     ]
+    },
+    {
+     "month": "2025-07",
+     "image": "img/alabuga/2025-07.jpg",
+     "overlay": "img/alabuga/2025-07_change.png",
+     "hectares_so_far": 213.3,
+     "scenes": [
+      "S2C_39UWB_20250706_0_L2A",
+      "S2A_39UWB_20250708_0_L2A",
+      "S2B_39UWB_20250711_1_L2A",
+      "S2B_39UWB_20250714_0_L2A",
+      "S2C_39UWB_20250716_0_L2A",
+      "S2C_39UWB_20250719_0_L2A",
+      "S2A_39UWB_20250728_0_L2A",
+      "S2C_39UWB_20250729_0_L2A"
+     ]
+    },
+    {
+     "month": "2026-07",
+     "image": "img/alabuga/2026-07.jpg",
+     "overlay": "img/alabuga/2026-07_change.png",
+     "hectares_so_far": 435.4,
+     "scenes": [
+      "S2A_39UWB_20260703_0_L2A",
+      "S2C_39UWB_20260704_0_L2A",
+      "S2B_39UWB_20260716_0_L2A",
+      "S2C_39UWB_20260721_0_L2A",
+      "S2A_39UWB_20260723_0_L2A",
+      "S2B_39UWB_20260726_0_L2A",
+      "S2B_39UWB_20260729_0_L2A"
+     ]
+    },
+    {
+     "month": "2026-10",
+     "image": "img/alabuga/2026-10.jpg",
+     "overlay": "img/alabuga/2026-10_change.png",
+     "hectares_so_far": 436.6,
+     "scenes": [
+      "S2A_39UWB_20261011_0_L2A",
+      "S2C_39UWB_20261012_0_L2A",
+      "S2B_39UWB_20261014_0_L2A",
+      "S2C_39UWB_20261019_0_L2A",
+      "S2C_39UWB_20261022_0_L2A",
+      "S2B_39UWB_20261027_0_L2A",
+      "S2C_39UWB_20261029_0_L2A",
+      "S2A_39UWB_20261031_0_L2A"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "month": "2021-04",
+     "hectares": 18.8
+    },
+    {
+     "month": "2021-05",
+     "hectares": 0.1
+    },
+    {
+     "month": "2021-06",
+     "hectares": 0.2
+    },
+    {
+     "month": "2021-07",
+     "hectares": 2.9
+    },
+    {
+     "month": "2021-08",
+     "hectares": 1.2
+    },
+    {
+     "month": "2021-09",
+     "hectares": 1.0
+    },
+    {
+     "month": "2021-10",
+     "hectares": 1.6
+    },
+    {
+     "month": "2022-04",
+     "hectares": 20.7
+    },
+    {
+     "month": "2022-05",
+     "hectares": 0.3
+    },
+    {
+     "month": "2022-06",
+     "hectares": 0.1
+    },
+    {
+     "month": "2022-07",
+     "hectares": 0.4
+    },
+    {
+     "month": "2022-08",
+     "hectares": 1.8
+    },
+    {
+     "month": "2022-09",
+     "hectares": 0.0
+    },
+    {
+     "month": "2022-10",
+     "hectares": 0.6
+    },
+    {
+     "month": "2023-04",
+     "hectares": 24.7
+    },
+    {
+     "month": "2023-05",
+     "hectares": 0.3
+    },
+    {
+     "month": "2023-06",
+     "hectares": 0.0
+    },
+    {
+     "month": "2023-07",
+     "hectares": 0.3
+    },
+    {
+     "month": "2023-08",
+     "hectares": 0.9
+    },
+    {
+     "month": "2023-09",
+     "hectares": 1.1
+    },
+    {
+     "month": "2024-04",
+     "hectares": 8.5
+    },
+    {
+     "month": "2024-05",
+     "hectares": 0.2
+    },
+    {
+     "month": "2024-06",
+     "hectares": 0.2
+    },
+    {
+     "month": "2024-07",
+     "hectares": 0.6
+    },
+    {
+     "month": "2024-08",
+     "hectares": 6.0
+    },
+    {
+     "month": "2024-09",
+     "hectares": 3.3
+    },
+    {
+     "month": "2024-10",
+     "hectares": 3.8
+    },
+    {
+     "month": "2025-04",
+     "hectares": 100.4
+    },
+    {
+     "month": "2025-05",
+     "hectares": 2.0
+    },
+    {
+     "month": "2025-06",
+     "hectares": 1.3
+    },
+    {
+     "month": "2025-07",
+     "hectares": 10.0
+    },
+    {
+     "month": "2025-08",
+     "hectares": 10.0
+    },
+    {
+     "month": "2025-09",
+     "hectares": 43.0
+    },
+    {
+     "month": "2025-10",
+     "hectares": 50.9
+    },
+    {
+     "month": "2026-04",
+     "hectares": 112.0
+    },
+    {
+     "month": "2026-05",
+     "hectares": 1.2
+    },
+    {
+     "month": "2026-06",
+     "hectares": 3.3
+    },
+    {
+     "month": "2026-07",
+     "hectares": 1.8
+    },
+    {
+     "month": "2026-08",
+     "hectares": 0.1
+    },
+    {
+     "month": "2026-09",
+     "hectares": 1.0
+    },
+    {
+     "month": "2026-10",
+     "hectares": 0.1
+    }
+   ]
+  }
+ ],
+ "checked": [
+  {
+   "key": "eaton_fire",
+   "name": "Eaton Fire, Altadena, California (blind civilian check with ground truth)",
+   "what": "Blind validation site. A wildfire with an official mapped perimeter and a known start date (7 January 2025 local time). Chosen and frozen before any detector was run on it. Settings are copied from the Palisades site without change.",
+   "sources": [
+    {
+     "title": "WFIGS Interagency Fire Perimeters, incident 2025-CALAC-009087 (14,021 acres = 5,674.1 hectares, discovered 2025-01-08 02:18 UTC)",
+     "by": "National Interagency Fire Center",
+     "date": "2025-01",
+     "url": "https://data-nifc.opendata.arcgis.com/datasets/nifc::wfigs-interagency-fire-perimeters/about"
+    }
+   ],
+   "site_hectares": 32157,
+   "flagged_hectares": 4002.5,
+   "flagged_percent": 12.45,
+   "months_used": 43,
+   "passes_used": 532,
+   "first_month": "2022-01",
+   "last_month": "2025-07",
+   "size": [
+    1400,
+    1079
+   ],
+   "before": {
+    "month": "2024-12",
+    "image": "img/eaton_fire/before.jpg"
+   },
+   "after": {
+    "month": "2025-07",
+    "image": "img/eaton_fire/after.jpg"
+   },
+   "flagged": "img/eaton_fire/flagged.png",
+   "perimeter": "img/eaton_fire/perimeter.png",
+   "truth_check": {
+    "precision": 0.992,
+    "recall": 0.7,
+    "f1": 0.821,
+    "false_positive_rate": 0.0012,
+    "hit_hectares": 3970.0,
+    "false_alarm_hectares": 32.5,
+    "missed_hectares": 1700.6,
+    "truth_hectares_on_grid": 5670.6,
+    "truth_hectares_official": 5674.1,
+    "truth_month": "2025-01",
+    "hits_dated_to_truth_month": 0.715,
+    "hits_by_month": {
+     "2025-01": 2839.1,
+     "2025-02": 692.4,
+     "2025-03": 10.3,
+     "2025-04": 20.1,
+     "2025-05": 24.2,
+     "2025-06": 308.2,
+     "2025-07": 75.6
+    }
+   }
+  },
+  {
+   "key": "palisades_fire",
+   "name": "Palisades Fire, Los Angeles, California (civilian check with ground truth)",
+   "what": "Validation site. A wildfire with an official mapped perimeter and a known start date (7 January 2025), used to score the detector's flagged area and change month against ground truth.",
+   "sources": [
+    {
+     "title": "WFIGS Interagency Fire Perimeters, incident 2025-CALFD-000738 (23,448 acres = 9,489.1 hectares, discovered 2025-01-07 18:30 UTC, perimeter current 2025-01-21)",
+     "by": "National Interagency Fire Center",
+     "date": "2025-01-21",
+     "url": "https://data-nifc.opendata.arcgis.com/datasets/nifc::wfigs-interagency-fire-perimeters/about"
+    }
+   ],
+   "site_hectares": 34014,
+   "flagged_hectares": 6890.6,
+   "flagged_percent": 20.26,
+   "months_used": 43,
+   "passes_used": 168,
+   "first_month": "2022-01",
+   "last_month": "2025-07",
+   "size": [
+    1400,
+    1034
+   ],
+   "before": {
+    "month": "2024-12",
+    "image": "img/palisades_fire/before.jpg"
+   },
+   "after": {
+    "month": "2025-07",
+    "image": "img/palisades_fire/after.jpg"
+   },
+   "flagged": "img/palisades_fire/flagged.png",
+   "perimeter": "img/palisades_fire/perimeter.png",
+   "truth_check": {
+    "precision": 0.96,
+    "recall": 0.697,
+    "f1": 0.807,
+    "false_positive_rate": 0.0114,
+    "hit_hectares": 6611.8,
+    "false_alarm_hectares": 278.8,
+    "missed_hectares": 2875.2,
+    "truth_hectares_on_grid": 9487.0,
+    "truth_hectares_official": 9489.1,
+    "truth_month": "2025-01",
+    "hits_dated_to_truth_month": 0.569,
+    "hits_by_month": {
+     "2025-01": 3760.1,
+     "2025-02": 915.1,
+     "2025-03": 2.1,
+     "2025-04": 4.4,
+     "2025-05": 11.7,
+     "2025-06": 1533.2,
+     "2025-07": 385.0
+    }
+   }
+  },
+  {
+   "key": "yelabuga_control",
+   "name": "Yelabuga town, Tatarstan, Russia (no-change control)",
+   "what": "Negative control. A settled town 8 km south of the Alabuga zone, including its protected historic centre. It is seen on the same satellite passes as Alabuga, so season, snow and cloud conditions are identical. No large construction is expected here.",
+   "sources": [],
+   "site_hectares": 1729,
+   "flagged_hectares": 1.7,
+   "flagged_percent": 0.1,
+   "months_used": 54,
+   "passes_used": 274,
+   "first_month": "2019-04",
+   "last_month": "2026-10",
+   "size": [
+    507,
+    341
+   ],
+   "before": {
+    "month": "2020-10",
+    "image": "img/yelabuga_control/before.jpg"
+   },
+   "after": {
+    "month": "2026-10",
+    "image": "img/yelabuga_control/after.jpg"
+   },
+   "flagged": "img/yelabuga_control/flagged.png"
+  }
+ ],
+ "comparison_a": {
+  "baseline_pair_mode": {
+   "settings": {
+    "f1": 0.094,
+    "threshold": 0.35,
+    "min_pixels": 0
+   },
+   "cities": {
+    "brasilia": {
+     "precision": 0.143,
+     "recall": 0.029,
+     "f1": 0.049,
+     "false_positive_rate": 0.0046,
+     "hit_hectares": 1.5,
+     "false_alarm_hectares": 9.1,
+     "missed_hectares": 50.9
+    },
+    "montpellier": {
+     "precision": 0.203,
+     "recall": 0.038,
+     "f1": 0.064,
+     "false_positive_rate": 0.0109,
+     "hit_hectares": 5.0,
+     "false_alarm_hectares": 19.4,
+     "missed_hectares": 125.6
+    },
+    "norcia": {
+     "precision": 0.008,
+     "recall": 0.083,
+     "f1": 0.014,
+     "false_positive_rate": 0.1425,
+     "hit_hectares": 1.0,
+     "false_alarm_hectares": 130.5,
+     "missed_hectares": 11.2
+    },
+    "rio": {
+     "precision": 0.273,
+     "recall": 0.148,
+     "f1": 0.192,
+     "false_positive_rate": 0.0238,
+     "hit_hectares": 12.6,
+     "false_alarm_hectares": 33.7,
+     "missed_hectares": 72.9
+    },
+    "saclay_w": {
+     "precision": 0.006,
+     "recall": 0.16,
+     "f1": 0.012,
+     "false_positive_rate": 0.2947,
+     "hit_hectares": 8.0,
+     "false_alarm_hectares": 1280.6,
+     "missed_hectares": 42.2
+    },
+    "valencia": {
+     "precision": 0.005,
+     "recall": 0.067,
+     "f1": 0.01,
+     "false_positive_rate": 0.0559,
+     "hit_hectares": 0.7,
+     "false_alarm_hectares": 121.4,
+     "missed_hectares": 9.0
+    },
+    "dubai": {
+     "precision": 0.687,
+     "recall": 0.008,
+     "f1": 0.016,
+     "false_positive_rate": 0.0004,
+     "hit_hectares": 4.0,
+     "false_alarm_hectares": 1.8,
+     "missed_hectares": 482.9
+    },
+    "lasvegas": {
+     "precision": 0.842,
+     "recall": 0.032,
+     "f1": 0.062,
+     "false_positive_rate": 0.0005,
+     "hit_hectares": 14.7,
+     "false_alarm_hectares": 2.8,
+     "missed_hectares": 438.0
+    },
+    "milano": {
+     "precision": 0.182,
+     "recall": 0.137,
+     "f1": 0.156,
+     "false_positive_rate": 0.0049,
+     "hit_hectares": 3.3,
+     "false_alarm_hectares": 14.9,
+     "missed_hectares": 20.9
+    },
+    "chongqing": {
+     "precision": 0.684,
+     "recall": 0.174,
+     "f1": 0.277,
+     "false_positive_rate": 0.0063,
+     "hit_hectares": 49.8,
+     "false_alarm_hectares": 23.1,
+     "missed_hectares": 236.6
+    }
+   },
+   "all_test_pixels": {
+    "precision": 0.058,
+    "recall": 0.063,
+    "f1": 0.06,
+    "false_positive_rate": 0.0561,
+    "hit_hectares": 100.6,
+    "false_alarm_hectares": 1637.3,
+    "missed_hectares": 1490.2
+   }
+  },
+  "network": {
+   "settings": {
+    "f1": 0.48,
+    "epoch": 4,
+    "threshold": 0.9,
+    "trained_on": [
+     "aguasclaras",
+     "bercy",
+     "bordeaux",
+     "paris",
+     "rennes",
+     "saclay_e",
+     "abudhabi",
+     "cupertino",
+     "pisa",
+     "beihai",
+     "beirut",
+     "mumbai"
+    ],
+    "held_back": [
+     "nantes",
+     "hongkong"
+    ]
+   },
+   "cities": {
+    "brasilia": {
+     "precision": 0.518,
+     "recall": 0.383,
+     "f1": 0.441,
+     "false_positive_rate": 0.0094,
+     "hit_hectares": 20.1,
+     "false_alarm_hectares": 18.7,
+     "missed_hectares": 32.3
+    },
+    "montpellier": {
+     "precision": 0.714,
+     "recall": 0.809,
+     "f1": 0.758,
+     "false_positive_rate": 0.0236,
+     "hit_hectares": 105.6,
+     "false_alarm_hectares": 42.4,
+     "missed_hectares": 25.0
+    },
+    "norcia": {
+     "precision": 0.061,
+     "recall": 0.406,
+     "f1": 0.106,
+     "false_positive_rate": 0.084,
+     "hit_hectares": 5.0,
+     "false_alarm_hectares": 76.9,
+     "missed_hectares": 7.3
+    },
+    "rio": {
+     "precision": 0.54,
+     "recall": 0.315,
+     "f1": 0.398,
+     "false_positive_rate": 0.0162,
+     "hit_hectares": 27.0,
+     "false_alarm_hectares": 23.0,
+     "missed_hectares": 58.6
+    },
+    "saclay_w": {
+     "precision": 0.033,
+     "recall": 0.489,
+     "f1": 0.062,
+     "false_positive_rate": 0.1644,
+     "hit_hectares": 24.6,
+     "false_alarm_hectares": 714.4,
+     "missed_hectares": 25.6
+    },
+    "valencia": {
+     "precision": 0.028,
+     "recall": 0.201,
+     "f1": 0.05,
+     "false_positive_rate": 0.0307,
+     "hit_hectares": 1.9,
+     "false_alarm_hectares": 66.7,
+     "missed_hectares": 7.7
+    },
+    "dubai": {
+     "precision": 0.598,
+     "recall": 0.231,
+     "f1": 0.334,
+     "false_positive_rate": 0.0171,
+     "hit_hectares": 112.6,
+     "false_alarm_hectares": 75.6,
+     "missed_hectares": 374.3
+    },
+    "lasvegas": {
+     "precision": 0.713,
+     "recall": 0.611,
+     "f1": 0.658,
+     "false_positive_rate": 0.0204,
+     "hit_hectares": 276.8,
+     "false_alarm_hectares": 111.3,
+     "missed_hectares": 175.9
+    },
+    "milano": {
+     "precision": 0.539,
+     "recall": 0.425,
+     "f1": 0.475,
+     "false_positive_rate": 0.0029,
+     "hit_hectares": 10.3,
+     "false_alarm_hectares": 8.8,
+     "missed_hectares": 13.9
+    },
+    "chongqing": {
+     "precision": 0.602,
+     "recall": 0.23,
+     "f1": 0.333,
+     "false_positive_rate": 0.0118,
+     "hit_hectares": 65.8,
+     "false_alarm_hectares": 43.5,
+     "missed_hectares": 220.6
+    }
+   },
+   "all_test_pixels": {
+    "precision": 0.355,
+    "recall": 0.408,
+    "f1": 0.38,
+    "false_positive_rate": 0.0405,
+    "hit_hectares": 649.6,
+    "false_alarm_hectares": 1181.2,
+    "missed_hectares": 941.2
+   }
+  }
+ },
+ "comparison_b": {
+  "yelabuga_control": {
+   "baseline_full": {
+    "flagged_percent": 0.1
+   },
+   "network": {
+    "flagged_percent": 0.65
+   }
+  },
+  "eaton_fire": {
+   "baseline_full": {
+    "flagged_percent": 12.45,
+    "precision": 0.992,
+    "recall": 0.7,
+    "f1": 0.821,
+    "false_positive_rate": 0.0012,
+    "hit_hectares": 3970.0,
+    "false_alarm_hectares": 32.5,
+    "missed_hectares": 1700.6
+   },
+   "network": {
+    "flagged_percent": 1.85,
+    "precision": 0.849,
+    "recall": 0.089,
+    "f1": 0.161,
+    "false_positive_rate": 0.0034,
+    "hit_hectares": 505.6,
+    "false_alarm_hectares": 90.1,
+    "missed_hectares": 5165.1
+   }
+  },
+  "palisades_fire": {
+   "baseline_full": {
+    "flagged_percent": 20.26,
+    "precision": 0.96,
+    "recall": 0.697,
+    "f1": 0.807,
+    "false_positive_rate": 0.0114,
+    "hit_hectares": 6611.8,
+    "false_alarm_hectares": 278.8,
+    "missed_hectares": 2875.2
+   },
+   "network": {
+    "flagged_percent": 3.09,
+    "precision": 0.851,
+    "recall": 0.094,
+    "f1": 0.17,
+    "false_positive_rate": 0.0064,
+    "hit_hectares": 894.4,
+    "false_alarm_hectares": 156.9,
+    "missed_hectares": 8592.5
+   }
+  }
+ },
+ "reflectance_gap": {
+  "palisades_fire": {
+   "passes": {
+    "before": {
+     "scene": "S2A_11SLT_20250102_0_L2A",
+     "clear_share": 1.0
+    },
+    "after": {
+     "scene": "S2B_11SLT_20250308_0_L2A",
+     "clear_share": 1.0
+    }
+   },
+   "band_medians": {
+    "l1c": {
+     "before": {
+      "blue": 0.0992,
+      "green": 0.0745,
+      "red": 0.0604,
+      "nir": 0.1355,
+      "swir16": 0.1256,
+      "swir22": 0.077
+     },
+     "after": {
+      "blue": 0.0976,
+      "green": 0.0806,
+      "red": 0.0716,
+      "nir": 0.1492,
+      "swir16": 0.1588,
+      "swir22": 0.1141
+     }
+    },
+    "l2a": {
+     "before": {
+      "blue": 0.0237,
+      "green": 0.0361,
+      "red": 0.0395,
+      "nir": 0.1488,
+      "swir16": 0.1406,
+      "swir22": 0.0898
+     },
+     "after": {
+      "blue": 0.0403,
+      "green": 0.0521,
+      "red": 0.0587,
+      "nir": 0.1685,
+      "swir16": 0.181,
+      "swir22": 0.1387
+     }
+    }
+   },
+   "scores": {
+    "network_l1c": {
+     "precision": 0.563,
+     "recall": 0.12,
+     "f1": 0.198,
+     "false_positive_rate": 0.036,
+     "hit_hectares": 1136.5,
+     "false_alarm_hectares": 882.8,
+     "missed_hectares": 8349.1
+    },
+    "baseline_pair_mode_l1c": {
+     "precision": 0.91,
+     "recall": 0.736,
+     "f1": 0.814,
+     "false_positive_rate": 0.0281,
+     "hit_hectares": 6978.4,
+     "false_alarm_hectares": 689.1,
+     "missed_hectares": 2507.2
+    },
+    "network_l2a": {
+     "precision": 0.422,
+     "recall": 0.06,
+     "f1": 0.106,
+     "false_positive_rate": 0.0321,
+     "hit_hectares": 573.4,
+     "false_alarm_hectares": 786.2,
+     "missed_hectares": 8912.2
+    },
+    "baseline_pair_mode_l2a": {
+     "precision": 0.656,
+     "recall": 0.753,
+     "f1": 0.701,
+     "false_positive_rate": 0.1528,
+     "hit_hectares": 7140.5,
+     "false_alarm_hectares": 3745.4,
+     "missed_hectares": 2345.1
+    }
+   }
+  },
+  "eaton_fire": {
+   "passes": {
+    "before": {
+     "scene": "S2B_11SLT_20241218_0_L2A",
+     "clear_share": 1.0
+    },
+    "after": {
+     "scene": "S2C_11SLT_20250303_0_L2A",
+     "clear_share": 1.0
+    }
+   },
+   "band_medians": {
+    "l1c": {
+     "before": {
+      "blue": 0.1019,
+      "green": 0.0859,
+      "red": 0.0778,
+      "nir": 0.1698,
+      "swir16": 0.1392,
+      "swir22": 0.0932
+     },
+     "after": {
+      "blue": 0.1029,
+      "green": 0.0898,
+      "red": 0.0851,
+      "nir": 0.1862,
+      "swir16": 0.1617,
+      "swir22": 0.114
+     }
+    },
+    "l2a": {
+     "before": {
+      "blue": 0.0309,
+      "green": 0.0463,
+      "red": 0.0535,
+      "nir": 0.1746,
+      "swir16": 0.1433,
+      "swir22": 0.1027
+     },
+     "after": {
+      "blue": 0.0412,
+      "green": 0.0635,
+      "red": 0.0711,
+      "nir": 0.2061,
+      "swir16": 0.1752,
+      "swir22": 0.1287
+     }
+    }
+   },
+   "scores": {
+    "network_l1c": {
+     "precision": 0.612,
+     "recall": 0.14,
+     "f1": 0.228,
+     "false_positive_rate": 0.019,
+     "hit_hectares": 794.2,
+     "false_alarm_hectares": 503.9,
+     "missed_hectares": 4876.4
+    },
+    "baseline_pair_mode_l1c": {
+     "precision": 0.721,
+     "recall": 0.545,
+     "f1": 0.621,
+     "false_positive_rate": 0.045,
+     "hit_hectares": 3089.2,
+     "false_alarm_hectares": 1192.5,
+     "missed_hectares": 2581.4
+    },
+    "network_l2a": {
+     "precision": 0.552,
+     "recall": 0.062,
+     "f1": 0.111,
+     "false_positive_rate": 0.0107,
+     "hit_hectares": 350.1,
+     "false_alarm_hectares": 283.8,
+     "missed_hectares": 5320.5
+    },
+    "baseline_pair_mode_l2a": {
+     "precision": 0.934,
+     "recall": 0.551,
+     "f1": 0.693,
+     "false_positive_rate": 0.0083,
+     "hit_hectares": 3125.0,
+     "false_alarm_hectares": 220.7,
+     "missed_hectares": 2545.6
+    }
+   }
+  }
+ }
+}

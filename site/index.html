@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facility Change Monitor</title>
+<meta name="description" content="Dated change at strategic facilities, detected on free Sentinel-2 satellite imagery and scored against ground truth.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="mast">
+  <a class="mast-name" href="#top">Facility Change Monitor</a>
+  <nav aria-label="Sections">
+    <a href="#monitor">Monitor</a>
+    <a href="#scorecard">Scorecard</a>
+    <a href="#validation">Validation</a>
+    <a href="#method">Method</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="cover">
+  <p class="kicker">Change detection on free Sentinel-2 satellite imagery</p>
+  <h1>What changed at the facility, and in which month.</h1>
+  <p class="lede">This monitor reads every clear Sentinel-2 pass over a site, compares each
+    10 metre pixel with its own history, and reports where the ground changed for good and
+    the month it began. Every result names the satellite scenes behind it.</p>
+  <p class="caveat">Imagery shows change on the ground. It does not show intent. What a
+    facility is comes from the published reporting cited beside it.</p>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<section id="monitor" class="band">
+  <div class="section-head">
+    <h2>Monitored site</h2>
+    <p>One strategic site so far. Step through the years to see where the ground changed
+      and the month the detector estimates it began.</p>
+  </div>
+  <div class="desk">
+    <figure class="viewer" id="monitor-viewer"></figure>
+    <aside class="panel">
+      <h3 id="monitor-name"></h3>
+      <p id="monitor-what"></p>
+      <div class="frames" id="monitor-frames" role="group" aria-label="Choose the picture on the right"></div>
+      <label class="check"><input type="checkbox" id="monitor-toggle" checked> Show detected change</label>
+      <p class="readout" id="monitor-readout"></p>
+      <ul class="legend">
+        <li><span class="swatch new"></span>Began since the previous picture</li>
+        <li><span class="swatch earlier"></span>Began earlier</li>
+      </ul>
+      <h4>Change by estimated month it began</h4>
+      <div class="chart" id="monitor-chart"></div>
+      <p class="note">Hectares of lasting change, by the month the detector estimates it began.
+        These are estimates from imagery, not confirmed dates. Snow hides the ground from
+        November to March, so change over winter is dated to April.</p>
+      <details>
+        <summary>Table of the same numbers</summary>
+        <div id="monitor-table"></div>
+      </details>
+      <details>
+        <summary>Satellite scenes behind the picture on the right</summary>
+        <p class="note">Each ID is a Sentinel-2 scene that can be looked up in the Copernicus Browser.</p>
+        <ul class="scenes" id="monitor-scenes"></ul>
+      </details>
+      <h4>What the site is</h4>
+      <ul class="sources" id="monitor-sources"></ul>
+    </aside>
+  </div>
+</section>
+
+<section id="scorecard" class="band paper">
+  <div class="section-head">
+    <h2>Scorecard</h2>
+    <p>What has been measured, against what, and what has not been measured yet. Scores were
+      produced under an evaluation protocol that was committed before the final runs.</p>
+  </div>
+
+  <div class="cards">
+    <article class="card measured">
+      <p class="card-tag">Measured</p>
+      <h3>Wildfire burn scars</h3>
+      <p>The detector's flagged area, scored pixel by pixel against official fire perimeters
+        from the National Interagency Fire Center.</p>
+      <div id="score-fire"></div>
+      <p class="note">False alarms are the share of ground outside the perimeter that was
+        flagged. The last column is the share of correct pixels the detector dated to the
+        month of the fire or the month after. The Eaton Fire was a blind test: its settings
+        were fixed before the detector was run there. The Palisades Fire is not blind, because one setting was chosen there after
+        a first run scored recall 0.26. A fire perimeter contains unburned patches, so recall
+        cannot reach 1.0.</p>
+    </article>
+
+    <article class="card measured">
+      <p class="card-tag">Measured</p>
+      <h3>A place where nothing happened</h3>
+      <div id="score-control"></div>
+      <p class="note">Yelabuga town sits 8 km from the monitored site and is seen on the same
+        satellite passes, so season, snow and cloud are identical. One control in one climate.</p>
+    </article>
+
+    <article class="card unmeasured">
+      <p class="card-tag">Not yet measured</p>
+      <h3>Construction</h3>
+      <p>Construction is what the monitor is for, and its accuracy there has no number yet.
+        Nobody publishes ground truth for a site like Alabuga. The wildfire scores show the
+        method finds and dates one kind of change. They do not carry over to construction.</p>
+      <p>What exists so far: the flagged area at Alabuga matches the expansion that published
+        reporting describes, and the detector misses part of one large building site where
+        the land was already bare. A facility by facility check of estimated months against
+        published construction dates is still open.</p>
+    </article>
+  </div>
+
+  <div class="rejected">
+    <h3>A neural network was trained, tested and rejected</h3>
+    <p>A small Siamese network was trained on OSCD, a public benchmark of Sentinel-2 image
+      pairs labelled for urban change. The rule for using it was written down first: it had
+      to beat the simpler detector at the blind site and flag no more of the control. It
+      failed both, so the simpler detector is the one this site uses.</p>
+    <div id="score-network"></div>
+    <p class="note">On its own benchmark the network is compared with the simpler detector cut
+      down to two pictures, which is what the benchmark provides. OSCD is 24 image pairs
+      labelled mostly for urban growth, so a score on it says little about other kinds of
+      change. The network also scored below the 0.579 its designers report with all 13 bands.</p>
+    <h4>Cost of the imagery mismatch</h4>
+    <p>The benchmark's pictures are top-of-atmosphere and the monitor reads surface
+      reflectance. Reading the same passes both ways measured what that costs the network.</p>
+    <div id="score-gap"></div>
+  </div>
+
+  <div class="record">
+    <h3>Record of corrections</h3>
+    <ul>
+      <li>The first wildfire run used settings tuned on Alabuga and found only 26% of the
+        burn. A filter that removes crop fields also removed hillsides that regrow. Both
+        results are published.</li>
+      <li>An independent review found that the downloaded Palisades perimeter counted two
+        unburned islands as burned, 9,609 hectares against 9,489 reported. The outline was
+        repaired, the scores were recomputed, and the scorer now refuses an outline whose
+        area is more than 1% off the official figure.</li>
+      <li>On fire scars, about 29% of correctly flagged pixels at Palisades are dated late,
+        because spring regrowth briefly undoes the change the dating rule looks for.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="validation" class="band">
+  <div class="section-head">
+    <h2>Validation sites</h2>
+    <p>Civilian sites with ground truth. They are here to test the detector, and they are
+      kept apart from the monitored site.</p>
+  </div>
+  <div class="tabs" id="check-tabs" role="tablist"></div>
+  <div class="desk">
+    <figure class="viewer" id="check-viewer"></figure>
+    <aside class="panel">
+      <h3 id="check-name"></h3>
+      <p id="check-what"></p>
+      <label class="check"><input type="checkbox" id="check-flagged" checked> Show what the detector flagged</label>
+      <label class="check" id="check-perimeter-label"><input type="checkbox" id="check-perimeter" checked> Show the official perimeter</label>
+      <div id="check-facts"></div>
+      <ul class="sources" id="check-sources"></ul>
+    </aside>
+  </div>
+</section>
+
+<section id="method" class="band paper">
+  <div class="section-head">
+    <h2>Method and limits</h2>
+  </div>
+  <div class="columns">
+    <ol class="steps">
+      <li><strong>Find every pass.</strong> Every Sentinel-2 pass over the site is listed
+        from a free public catalogue. A satellite passes about every five days.</li>
+      <li><strong>Keep only clear pixels.</strong> Cloud, cloud shadow, haze, snow and missing
+        data are removed pixel by pixel. A scene's overall cloud figure is not trusted.</li>
+      <li><strong>One picture per month.</strong> The clear views in each month are combined
+        into a median picture.</li>
+      <li><strong>Compare each pixel with its own past.</strong> Four spectral indices
+        (vegetation, built-up, bare soil, burn) are compared between a reference period and
+        the most recent months. A pixel has changed when the shift is large and larger than
+        that pixel's normal swing.</li>
+      <li><strong>Date it.</strong> The estimated month is when the pixel moved to its new
+        state and stayed there.</li>
+    </ol>
+    <div>
+      <h4>What the imagery can and cannot resolve</h4>
+      <p>Visible and near-infrared bands are 10 metres a pixel. The shortwave infrared bands
+        and the cloud layer are 20 metres, and resampling them adds no detail. The smallest
+        change reported is 0.3 hectares. Large buildings, earthworks and burn scars are
+        visible. Vehicles, equipment and small structures are not.</p>
+      <h4>Estimated months and confirmed dates</h4>
+      <p>A month shown for a monitored site is an estimate from imagery. A confirmed date
+        comes from an official record and exists only for the validation sites.</p>
+      <h4>Imagery</h4>
+      <p>Contains modified Copernicus Sentinel data, 2019 to 2026, read from the Earth Search
+        catalogue. Fire perimeters are from the National Interagency Fire Center.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>Facility Change Monitor. Built by John Hendricks. Draft, not yet public.</p>
+</footer>
+
+<div class="tip" id="tip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

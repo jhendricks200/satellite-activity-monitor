@@ -79,7 +79,7 @@
   },
   "eaton_fire": {
     "name": "Eaton Fire, Altadena, California (blind civilian check with ground truth)",
-    "what": "Blind validation site for milestone 2. A wildfire with an official mapped perimeter and a known start date (7 January 2025 local time). Chosen and frozen before any detector was run on it. Settings are copied from the Palisades site without change.",
+    "what": "Blind validation site. A wildfire with an official mapped perimeter and a known start date (7 January 2025 local time). Chosen and frozen before any detector was run on it. Settings are copied from the Palisades site without change.",
     "validation": true,
     "lon": -118.09,
     "lat": 34.2,
