@@ -104,7 +104,7 @@ def main(bundle, out, size="300M"):
     out.mkdir(parents=True, exist_ok=True)
     machine = {"cuda": lambda: torch.cuda.get_device_name(0), "mps": lambda: "Apple graphics chip", "cpu": lambda: "processors only"}
     result = {"size": size, "device": machine[DEVICE](),
-              "torch": torch.__version__, "bundle_commit": json.loads((bundle / "manifest.json").read_text())["commit"]}
+              "torch": torch.__version__, "shortened_arithmetic_tf32": torch.backends.cudnn.allow_tf32 or torch.backends.cuda.matmul.allow_tf32, "bundle_commit": json.loads((bundle / "manifest.json").read_text())["commit"]}
     result["training"] = {track: train(bundle, out, track, size) for track in ("solar", "oscd")}
     result.update(score_all(bundle, out, size))
     if DEVICE == "cuda":

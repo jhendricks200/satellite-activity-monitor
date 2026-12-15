@@ -663,6 +663,11 @@ Changes made to the code after V4 was scored, so that it can run there:
 - The same code uses the graphics chip in an Apple computer when there is
   no NVIDIA card. This path was added without a machine to try it on, so
   the run sheet starts with the small model as a check.
+- TF32 is switched off in `train_prithvi.py`. Newer NVIDIA cards use it by
+  default in convolutions, which shortens the arithmetic. With it off every
+  machine works in plain 32-bit numbers, as the processors did for V3 and
+  V4. On processors and on older cards the line does nothing. The results
+  file records the setting.
 - The model download is written in pieces under a temporary name and waits
   when Hugging Face turns a request away.
 

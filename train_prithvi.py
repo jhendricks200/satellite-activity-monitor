@@ -23,6 +23,10 @@ from monitor.prithvi import CHIP, ChangeNet, tile_starts
 EPOCHS, BATCH = 20, 8
 # A graphics card if the machine has one: an NVIDIA card, or the graphics chip in an Apple computer.
 DEVICE = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+# Newer NVIDIA cards would otherwise shorten the arithmetic in convolutions (TF32). Off, so every machine
+# works in plain 32-bit numbers as the processors did for the smaller versions.
+torch.backends.cudnn.allow_tf32 = False
+torch.backends.cuda.matmul.allow_tf32 = False
 IGNORE = 255
 THRESHOLDS = [round(0.1 * i, 1) for i in range(1, 10)]
 
