@@ -212,8 +212,9 @@ fine-tuned for about ten minutes on four processor cores
 (`monitor/prithvi.py`). F1 over the four farms: 0.218, 0.330 and 0.830. On
 the OSCD city benchmark: 0.060, 0.061 and 0.399. Prithvi trained on solar
 farms finds no burn scars, so it is a specialist. The revised detector
-meets the written rule to replace the original at the monitored sites. That
-switch has not been made. Everything is in `RESULTS.md`.
+meets the written rule to replace the original at the monitored sites, but
+its gain came mostly from one farm, so the original stays there for now.
+Everything is in `RESULTS.md`.
 
     python -m truth.pick_comparison <uspvdb.geojson>   # test, training and validation farms by rule
     python comparison_data.py training                 # then: validation

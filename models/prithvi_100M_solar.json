@@ -1,0 +1,21 @@
+{
+ "track": "solar",
+ "size": "100M",
+ "training_chips": 393,
+ "validation_chips": 114,
+ "changed_share_of_training_pixels": 0.149,
+ "weights": 88984251,
+ "epochs": [
+  {
+   "epoch": 1,
+   "loss": 0.8035,
+   "validation_f1": 0.784,
+   "threshold": 0.7,
+   "seconds_so_far": 423
+  }
+ ],
+ "kept_epoch": 1,
+ "validation_f1": 0.784,
+ "threshold": 0.7,
+ "training_seconds": 423
+}

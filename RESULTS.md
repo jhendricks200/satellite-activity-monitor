@@ -527,8 +527,12 @@ does not see burn scars at all.
   as V1.
 - **Prithvi tiny wins Track S and fails the guard**, so under the rule it
   is a specialist for solar farms and is not used at the monitored sites.
-- Whether to switch the monitored sites to V2 is John's decision. Until
-  then the page shows them as V1 measured them.
+- **Decision, 15 December 2026: V1 stays at the monitored sites for now.**
+  V2 met the rule on the pooled number, but its gain depends on one farm
+  (Scarlet 0.622; the other three 0.068, 0.192 and 0.072), while Prithvi
+  was consistent (0.729 to 0.927). The rule allowed the switch and did not
+  require it. The comparison is published as measured and the decision
+  waits for the Prithvi 100M result.
 
 ## Cost
 
