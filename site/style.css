@@ -130,6 +130,8 @@ td.win { font-weight: 700; }
 .card.unmeasured { border: 2px dashed var(--ink); background: var(--cover-bg); }
 .card.unmeasured .card-tag { background: var(--ink); color: #fff; }
 .card.missed .card-tag { background: #f7e1dd; color: var(--bad); }
+.card.wide { grid-column: 1 / -1; }
+.card.wide > p { max-width: 86ch; }
 .empty { border: 1px dashed var(--line); border-radius: 4px; padding: 14px 16px; color: var(--muted); }
 .figure { font: 600 44px/1 var(--serif); display: block; margin: 6px 0 8px; }
 .record { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }

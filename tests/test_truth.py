@@ -72,3 +72,39 @@ def test_eaton_outline_is_valid_and_matches_official_area():
         assert shape(feature["geometry"]).is_valid
     mask = score.truth_mask(ROOT / site["truth"], imagery.site_grid(site))
     assert mask.sum() * 0.01 == pytest.approx(site["truth_hectares"], rel=0.005)
+
+
+def test_other_mapped_change_is_left_out_and_window_dating(tmp_path):
+    """A second outline is left out of the score, and hits are checked against a date window."""
+    import json
+    import rasterio
+    from monitor import score
+
+    grid = {"crs": "EPSG:32614", "transform": rasterio.transform.from_origin(500000, 3400100, 10, 10),
+            "width": 10, "height": 10}
+
+    def square(left, bottom, right, top):   # in grid metres, written as longitude and latitude
+        from rasterio.warp import transform
+        xs, ys = transform(grid["crs"], "EPSG:4326",
+                           [left, right, right, left, left], [bottom, bottom, top, top, bottom])
+        return {"type": "Feature", "properties": {},
+                "geometry": {"type": "Polygon", "coordinates": [list(map(list, zip(xs, ys)))]}}
+
+    def save(name, feature):
+        path = tmp_path / name
+        path.write_text(json.dumps({"type": "FeatureCollection", "features": [feature]}))
+        return str(path)
+
+    # Truth is the left half (50 pixels). Another mapped change fills the right three columns.
+    site = {"truth": save("truth.geojson", square(500000, 3400000, 500050, 3400100)),
+            "truth_exclude": save("other.geojson", square(500070, 3400000, 500100, 3400100)),
+            "truth_hectares": 0.5, "truth_window": ["2022-01", "2022-12"]}
+    months = ["2021-06", "2022-06", "2023-06"]
+    first = np.full((10, 10), -1)
+    first[:, :3] = 1      # 30 hits dated inside the window
+    first[:, 3:5] = 2     # 20 hits dated after it
+    first[:, 7:] = 2      # flagged inside the other outline: must not count as false alarms
+    result = score.against_truth(first, months, grid, site)
+    assert result["precision"] == 1.0 and result["recall"] == 1.0
+    assert result["left_out_hectares"] == 0.3
+    assert result["hits_dated_in_truth_window"] == 0.6

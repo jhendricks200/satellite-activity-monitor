@@ -55,16 +55,32 @@ def check_area(truth, official_hectares, tolerance=0.01):
 
 
 def against_truth(first, months, grid, site):
-    """Score the change map for a site that has a truth outline and a truth month."""
+    """Score the change map for a site that has a truth outline.
+
+    The site names when the change really happened in one of two ways:
+    truth_month (one month, as for a fire) or truth_window (first and last
+    month, as for construction known only by the year it finished).
+    """
     truth = truth_mask(site["truth"], grid)
     truth_hectares = check_area(truth, site["truth_hectares"])
-    result = scores(first >= 0, truth)
+    flagged = first >= 0
+    # Ground inside some other mapped change is real change that is not this
+    # site's, so it is left out of the score.
+    scored = ~truth_mask(site["truth_exclude"], grid) if "truth_exclude" in site else np.ones_like(truth)
+    result = scores(flagged[scored], truth[scored])
     result["truth_hectares_on_grid"] = round(truth_hectares, 1)
     result["truth_hectares_official"] = site["truth_hectares"]
+    result["left_out_hectares"] = round(float((~scored).sum()) * 0.01, 1)
     # Of the correctly flagged pixels, which month did the detector date them to?
-    dated = Counter(months[t] for t in first[(first >= 0) & truth])
+    dated = Counter(months[t] for t in first[flagged & truth & scored])
     total = sum(dated.values())
-    result["truth_month"] = site["truth_month"]
-    result["hits_dated_to_truth_month"] = round(dated[site["truth_month"]] / total, 3) if total else 0.0
+    if "truth_month" in site:
+        result["truth_month"] = site["truth_month"]
+        result["hits_dated_to_truth_month"] = round(dated[site["truth_month"]] / total, 3) if total else 0.0
+    if "truth_window" in site:
+        start, end = site["truth_window"]
+        inside = sum(n for month, n in dated.items() if start <= month <= end)
+        result["truth_window"] = site["truth_window"]
+        result["hits_dated_in_truth_window"] = round(inside / total, 3) if total else 0.0
     result["hits_by_month"] = {m: round(n * 0.01, 1) for m, n in sorted(dated.items())}
     return result

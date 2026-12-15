@@ -174,5 +174,67 @@
         "url": "https://data-nifc.opendata.arcgis.com/datasets/nifc::wfigs-interagency-fire-perimeters/about"
       }
     ]
+  },
+  "solar_orion": {
+    "name": "Orion II Solar Project, Milam County, Texas",
+    "what": "Construction validation site A, chosen by rule: the largest solar farm east of 100 degrees west that began operating in 2024.",
+    "validation": true,
+    "lon": -96.8843,
+    "lat": 31.0584,
+    "bbox": [
+      -96.9538,
+      31.0096,
+      -96.8148,
+      31.1072
+    ],
+    "reference": [
+      "2019-01",
+      "2020-12"
+    ],
+    "skip_months": [],
+    "truth": "truth/solar_a_outline.geojson",
+    "truth_hectares": 1148.3,
+    "truth_window": [
+      "2022-01",
+      "2024-12"
+    ],
+    "sources": [
+      {
+        "title": "U.S. Large-Scale Solar Photovoltaic Database, version 4.0 (14 April 2026), facility eia_id 66941 (1,148.3 hectares of panel arrays, began operating 2024)",
+        "by": "U.S. Geological Survey and Lawrence Berkeley National Laboratory",
+        "url": "https://energy.usgs.gov/uspvdb/"
+      }
+    ]
+  },
+  "solar_gemini": {
+    "name": "Gemini Solar, Clark County, Nevada",
+    "what": "Construction validation site B, chosen by rule: the largest solar farm at or west of 100 degrees west that began operating in 2024.",
+    "validation": true,
+    "lon": -114.7658,
+    "lat": 36.4487,
+    "bbox": [
+      -114.8065,
+      36.3981,
+      -114.725,
+      36.4992
+    ],
+    "reference": [
+      "2019-01",
+      "2020-12"
+    ],
+    "skip_months": [],
+    "truth": "truth/solar_b_outline.geojson",
+    "truth_hectares": 1880.2,
+    "truth_window": [
+      "2022-01",
+      "2024-12"
+    ],
+    "sources": [
+      {
+        "title": "U.S. Large-Scale Solar Photovoltaic Database, version 4.0 (14 April 2026), facility eia_id 63352 (1,880.2 hectares of panel arrays, began operating 2024)",
+        "by": "U.S. Geological Survey and Lawrence Berkeley National Laboratory",
+        "url": "https://energy.usgs.gov/uspvdb/"
+      }
+    ]
   }
 }

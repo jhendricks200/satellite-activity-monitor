@@ -99,7 +99,8 @@
   <div class="section-head">
     <h2>Scorecard</h2>
     <p>What has been measured, against what, and what has not been measured yet. Scores were
-      produced under an evaluation protocol that was committed before the final runs.</p>
+      produced under evaluation protocols that were committed before the final runs. Wildfire
+      scores and construction scores are separate tests and are kept apart here.</p>
   </div>
 
   <div class="cards">
@@ -128,19 +129,19 @@
         be real change. One control in one climate.</p>
     </article>
 
-    <article class="card unmeasured">
-      <p class="card-tag">Not yet measured</p>
-      <h3>Construction and strike damage</h3>
-      <p>These are what the monitor is for, and its accuracy on them has no number yet.
-        Nobody publishes ground truth for sites like Alabuga or Tuapse. The wildfire scores
-        show the method finds and dates one kind of change. They do not carry over.</p>
-      <p>What exists so far. At Alabuga the flagged area matches the expansion that published
-        reporting describes, the detector misses part of one large building site where the
-        land was already bare, and a facility by facility check of estimated months against
-        published construction dates is still open. At Tuapse the largest flagged patch is
-        a tank farm that turns from white tanks to black ground, and its estimated month,
-        April 2026, is the month of the reported strikes. That is one agreement at one site,
-        and the patch covers only part of the ground that looks burned.</p>
+    <article class="card missed">
+      <p class="card-tag">Measured: a miss</p>
+      <h3>Construction, tested on two solar farms</h3>
+      <p>The detector's flagged area, scored pixel by pixel against the outlines of two solar
+        farms that began operating in 2024, from the U.S. Large-Scale Solar Photovoltaic
+        Database. The sites were picked by a written rule, and the rule and the scoring were
+        committed before any imagery was read.</p>
+      <div id="score-construction"></div>
+      <p>The detector missed almost all of both. In Texas the land was fields and pasture,
+        whose colour swings with the seasons by about as much as the panels changed it, and
+        the detector only flags a shift three times larger than a pixel's normal swing. In
+        Nevada the panels went onto bare desert and the four colour ratios barely moved.</p>
+      <p class="note" id="score-construction-note"></p>
     </article>
 
     <article class="card missed">
@@ -154,6 +155,27 @@
         test and all were smaller than the 0.3 hectare minimum.</p>
       <p class="note">The site stays on this page as a known miss. No setting was changed to
         rescue it.</p>
+    </article>
+
+    <article class="card unmeasured wide">
+      <p class="card-tag">Not yet measured</p>
+      <h3>Construction and strike damage at the monitored sites</h3>
+      <p>These are what the monitor is for, and nobody publishes ground truth for sites like
+        Alabuga or Tuapse. The wildfire scores show the method finds and dates one kind of
+        change. The solar farm test shows it misses another. Neither is a score for a
+        monitored site.</p>
+      <p>What the two tests mean for reading the monitor. The detector rarely flags ground
+        that did not change, and it misses construction that leaves the colour ratios close
+        to where they were. An area flagged at a monitored site is therefore more likely to
+        understate the change than to overstate it, and ground that is not flagged has not
+        been shown to be unchanged. That reading is an inference from the validation sites.</p>
+      <p>What exists so far. At Alabuga the flagged area matches the expansion that published
+        reporting describes, the detector misses part of one large building site where the
+        land was already bare, and a facility by facility check of estimated months against
+        published construction dates is still open. At Tuapse the largest flagged patch is
+        a tank farm that turns from white tanks to black ground, and its estimated month,
+        April 2026, is the month of the reported strikes. That is one agreement at one site,
+        and the patch covers only part of the ground that looks burned.</p>
     </article>
   </div>
 
@@ -176,8 +198,9 @@
 <section id="validation" class="band paper">
   <div class="section-head">
     <h2>Validation sites</h2>
-    <p>Civilian sites with ground truth. They are here to test the detector, and they are
-      kept apart from the monitored site.</p>
+    <p>Civilian sites with ground truth: two wildfires, a town with no known change and two
+      solar farms. They are here to test the detector, and they are kept apart from the
+      monitored sites.</p>
   </div>
   <div class="tabs" id="check-tabs" role="tablist"></div>
   <div class="desk">
@@ -186,7 +209,7 @@
       <h3 id="check-name"></h3>
       <p id="check-what"></p>
       <label class="check"><input type="checkbox" id="check-flagged" checked> Show what the detector flagged</label>
-      <label class="check" id="check-perimeter-label"><input type="checkbox" id="check-perimeter" checked> Show the official perimeter</label>
+      <label class="check" id="check-perimeter-label"><input type="checkbox" id="check-perimeter" checked> <span id="check-perimeter-text">Show the official perimeter</span></label>
       <div id="check-facts"></div>
       <ul class="sources" id="check-sources"></ul>
     </aside>
@@ -226,7 +249,9 @@
         comes from an official record and exists only for the validation sites.</p>
       <h4>Imagery</h4>
       <p>Contains modified Copernicus Sentinel data, 2019 to 2026, read from the Earth Search
-        catalogue. Fire perimeters are from the National Interagency Fire Center.</p>
+        catalogue. Fire perimeters are from the National Interagency Fire Center. Solar farm
+        outlines are from the U.S. Large-Scale Solar Photovoltaic Database, version 4.0
+        (U.S. Geological Survey and Lawrence Berkeley National Laboratory).</p>
     </div>
   </div>
 </section>

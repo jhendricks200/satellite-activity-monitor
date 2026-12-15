@@ -31,6 +31,15 @@ WINDOWS = {  # site -> the run window used for it
     "eaton_fire": ("2022-01-01", "2025-07-31"),
     "tuapse_refinery": ("2022-04-01", "2026-11-30"),
     "shahroud_missile": ("2022-01-01", "2026-11-30"),
+    "solar_orion": ("2019-01-01", "2025-10-31"),
+    "solar_gemini": ("2019-01-01", "2025-10-31"),
+}
+# Validation sites, in the order of their tabs.
+CHECKED = ["eaton_fire", "palisades_fire", "yelabuga_control", "solar_orion", "solar_gemini"]
+# Validation sites whose two pictures are chosen by hand: the same summer month before and after.
+CHECK_PICTURES = {
+    "solar_orion": {"before": "2020-07", "after": "2025-07"},
+    "solar_gemini": {"before": "2020-07", "after": "2025-07", "gain": 2.3},
 }
 # Monitored sites: the earlier picture, and the later pictures to step through.
 MONITORED = {
@@ -141,10 +150,15 @@ def build_checked(key, sites):
     """A validation or control site: one before picture, one after, what was flagged, and the truth."""
     site, months, stack, scenes, grid, first = load(key, sites)
     folder = SITE / "img" / key
-    before_month = site["reference"][1] if site["reference"][1] in months else [m for m in months if m <= site["reference"][1]][-1]
+    pictures = CHECK_PICTURES.get(key, {})
+    last_reference = site["reference"][1] if site["reference"][1] in months else [m for m in months if m <= site["reference"][1]][-1]
+    before_month, after_month = pictures.get("before", last_reference), pictures.get("after", months[-1])
+    gain = pictures.get("gain", 3.5)
     entry = base_entry(key, site, months, scenes, first)
-    entry["before"] = {"month": before_month, "image": save_picture(stack[months.index(before_month)], folder / "before.jpg")}
-    entry["after"] = {"month": months[-1], "image": save_picture(stack[-1], folder / "after.jpg")}
+    entry["before"] = {"month": before_month,
+                       "image": save_picture(stack[months.index(before_month)], folder / "before.jpg", gain)}
+    entry["after"] = {"month": after_month,
+                      "image": save_picture(stack[months.index(after_month)], folder / "after.jpg", gain)}
     entry["flagged"] = save_overlay([(first >= 0, NEW)], first.shape, folder / "flagged.png")
     if "truth" in site:
         truth = score.truth_mask(site["truth"], grid)
@@ -158,7 +172,9 @@ def main():
     sites = json.loads(Path("sites.json").read_text())
     data = {
         "monitored": [build_monitored(key, sites) for key in MONITORED],
-        "checked": [build_checked(k, sites) for k in ("eaton_fire", "palisades_fire", "yelabuga_control")],
+        "checked": [build_checked(k, sites) for k in CHECKED],
+        # Written by construction_check.py: both solar sites, with the cropland filter on and off.
+        "construction": json.loads(Path("out/construction/results.json").read_text()),
         "comparison_a": json.loads(Path("out/m2/comparison_a.json").read_text()),
         "comparison_b": json.loads(Path("out/m2/comparison_b.json").read_text()),
         "reflectance_gap": json.loads(Path("out/m2/reflectance_gap.json").read_text()),

@@ -79,13 +79,14 @@ function renderTiles(data) {
   const control = data.checked.find((s) => s.key === "yelabuga_control");
   const desert = data.monitored.find((s) => s.key === "shahroud_missile");
   const network = data.comparison_b.eaton_fire.network;
+  const orion = data.construction.solar_orion.headline_filter_on;
   const tiles = [
     [`${number(site.flagged_hectares)} ha`, `of lasting change detected at Alabuga since ${site.before.month.slice(0, 4)}, from ${number(site.scenes_used)} satellite scenes`],
     [number(eaton.truth_check.f1, 2), "F1 at a blind wildfire test, scored against the official perimeter"],
     [`${number(control.flagged_percent, 2)}%`, "of the control area flagged as changed"],
     ["Rejected", `A trained neural network scored F1 ${number(network.f1, 2)} at the same blind test, so it was left out`],
     [`${number(desert.flagged_hectares)} ha`, "flagged at a desert site where the pictures show new buildings. A known miss, kept on the page"],
-    ["No number yet", "for construction accuracy. The scorecard says what is and is not measured", "open"],
+    [percent(orion.recall, 1), "of a newly built Texas solar farm was found, and none of one in Nevada, in a construction test with rules fixed in advance. A measured miss"],
   ];
   $("tiles").replaceChildren(...tiles.map(([big, what, extra]) =>
     el("div", { class: `tile ${extra || ""}` }, el("span", { class: "big" }, big), el("span", { class: "what" }, what))));
@@ -241,6 +242,22 @@ function renderScorecard(data) {
     el("span", { class: "figure" }, `${number(desert.flagged_hectares)} ha`),
     el("p", {}, `flagged across ${number(desert.site_hectares)} hectares, over ${desert.months_used} monthly pictures from ${number(desert.scenes_used)} satellite scenes.`));
 
+  // Construction: the two solar farms, with the detector set as it runs at the monitored sites.
+  const solar = data.construction;
+  const solarRow = (label, scores) => [label, `${number(scores.truth_hectares_on_grid)} ha`, `${number(scores.hit_hectares, 1)} ha`,
+    percent(scores.recall, 1), `${number(scores.false_alarm_hectares, 1)} ha`];
+  $("score-construction").replaceChildren(table(
+    ["Site", "Built", "Found", "Share found", "Flagged outside"],
+    [solarRow("Orion II, Texas", solar.solar_orion.headline_filter_on),
+     solarRow("Gemini, Nevada", solar.solar_gemini.headline_filter_on)]));
+  const loose = solar.solar_orion.secondary_filter_off, strict = solar.solar_orion.headline_filter_on;
+  $("score-construction-note").textContent =
+    `Two farms of one kind of construction in one country. Of the ${number(strict.hit_hectares, 1)} hectares found in Texas, `
+    + `${percent(strict.hits_dated_in_truth_window)} were dated inside the three years ending with the farm's first year of operation, `
+    + `which is too little ground to call a dating result. A second setting was also fixed in advance, with the crop field filter off: `
+    + `it found ${number(loose.hit_hectares, 1)} hectares in Texas and flagged ${number(loose.false_alarm_hectares, 1)} outside the farm, `
+    + `and changed nothing in Nevada. No setting was changed after the scores were seen.`;
+
   const a = data.comparison_a, b = data.comparison_b;
   const f1 = (scores) => number(scores.f1, 3);
   $("score-network").replaceChildren(table(
@@ -278,21 +295,29 @@ function renderChecked(sites) {
     $("check-flagged").checked = true;
     $("check-perimeter").checked = true;
     $("check-perimeter-label").style.display = site.perimeter ? "" : "none";
+    const solarSite = site.key.startsWith("solar_");
+    $("check-perimeter-text").textContent = solarSite ? "Show the mapped solar farm" : "Show the official perimeter";
     const check = site.truth_check;
     const facts = [["Area flagged", `${number(site.flagged_hectares, 1)} ha (${number(site.flagged_percent, 2)}% of the site)`],
       ["Monthly pictures", `${site.months_used}, from ${scenesAndDates(site)}`]];
     if (check) {
-      facts.push(["Official perimeter", `${number(check.truth_hectares_official, 1)} ha`],
-        ["Precision", number(check.precision, 3)], ["Recall", number(check.recall, 3)], ["F1", number(check.f1, 3)],
-        ["Confirmed event month", monthName(check.truth_month)],
-        ["Correctly flagged pixels dated to that month", percent(check.hits_dated_to_truth_month)]);
+      facts.push([solarSite ? "Mapped solar farm" : "Official perimeter", `${number(check.truth_hectares_official, 1)} ha`],
+        ["Precision", number(check.precision, 3)], ["Recall", number(check.recall, 3)], ["F1", number(check.f1, 3)]);
+      if (check.truth_month) {
+        facts.push(["Confirmed event month", monthName(check.truth_month)],
+          ["Correctly flagged pixels dated to that month", percent(check.hits_dated_to_truth_month)]);
+      } else {
+        facts.push(["First year of operation", check.truth_window[1].slice(0, 4)],
+          ["Correctly flagged area", `${number(check.hit_hectares, 1)} ha`]);
+      }
     }
     $("check-facts").replaceChildren(table(["", ""], facts));
     $("check-sources").replaceChildren(...site.sources.map((source) =>
       el("li", {}, el("a", { href: source.url, rel: "noopener" }, source.title), `. ${source.by}.`)));
     [...$("check-tabs").children].forEach((tab, i) => tab.setAttribute("aria-selected", i === index));
   }
-  const short = { eaton_fire: "Eaton Fire (blind test)", palisades_fire: "Palisades Fire", yelabuga_control: "No-change control" };
+  const short = { eaton_fire: "Eaton Fire (blind test)", palisades_fire: "Palisades Fire", yelabuga_control: "No-change control",
+    solar_orion: "Solar farm, Texas", solar_gemini: "Solar farm, Nevada" };
   $("check-tabs").replaceChildren(...sites.map((site, index) => {
     const tab = el("button", { type: "button", role: "tab" }, short[site.key] || site.name);
     tab.addEventListener("click", () => showSite(index));

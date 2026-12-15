@@ -176,12 +176,13 @@ from `data.json`).
 
     python run.py tuapse_refinery 2022-04-01 2026-11-30
     python run.py shahroud_missile 2022-01-01 2026-11-30
-    python build_site.py                       # after the run.py commands above
+    python build_site.py                       # after every run.py command and construction_check.py
     python -m http.server 8000 --directory site
 
-The page puts the scorecard up front and keeps two things apart: wildfire
-validation, which has numbers, and construction detection at the monitored
-site, which does not yet.
+The page puts the scorecard up front and keeps three things apart: wildfire
+validation, which the detector passes; a construction test on two solar
+farms, which it fails; and construction and strike damage at the monitored
+sites, which has no number.
 
 A second monitored site, the Tuapse oil refinery, was added during this
 milestone. Its numbers and the one setting chosen after a first run are in
@@ -191,4 +192,15 @@ A third, the Shahroud missile production site in Iran, is a recorded miss:
 the detector flagged nothing on bare desert where the pictures show new
 buildings. It stays on the page as a known limit.
 
-Next: more monitored sites.
+Construction was then tested against independent ground truth: two solar
+farms from the U.S. Large-Scale Solar Photovoltaic Database, picked by a
+rule that was committed first (`docs/M3_CONSTRUCTION_PROTOCOL.md`). The
+detector found 0.4% of one and none of the other. The result is in
+`RESULTS.md` and on the scorecard, and no setting was changed.
+
+    python -m truth.pick_solar <uspvdb.geojson>   # applies the site rule
+    python run.py solar_orion 2019-01-01 2025-10-31
+    python run.py solar_gemini 2019-01-01 2025-10-31
+    python construction_check.py                  # scores both, filter on and off
+
+Next: decide whether to change the detector under a new frozen protocol.

@@ -2,3 +2,4 @@ data/
 __pycache__/
 .pytest_cache/
 out/m2/*.npy
+out/construction/*.npy

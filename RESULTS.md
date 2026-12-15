@@ -323,3 +323,95 @@ construction site (Alabuga) was farmland and forest before it was built on.
 No threshold was changed to rescue this site. A brightness measure would be
 a change to the detector and would need its own frozen protocol and a
 rescore of every site.
+
+## Construction validation: two solar farms (a miss)
+
+This is the first test of the detector against independent ground truth for
+construction. The protocol is `docs/M3_CONSTRUCTION_PROTOCOL.md`. It was
+committed (df0cdcc) before the truth data was downloaded and before any
+imagery for these sites was read.
+
+Ground truth is the U.S. Large-Scale Solar Photovoltaic Database, version
+4.0 (14 April 2026, U.S. Geological Survey and Lawrence Berkeley National
+Laboratory), which maps the panel arrays of each facility and gives the
+year it began operating. `truth/pick_solar.py` applies the protocol's rule:
+of 647 records that began operating in 2024, 590 facilities are greenfield,
+ground mounted and not agrivoltaic. The largest east of 100 degrees west is
+Orion II Solar Project in Milam County, Texas (1,148.3 hectares). The
+largest at or west of it is Gemini Solar in Clark County, Nevada (1,880.2
+hectares). No other mapped solar farm falls inside either bounding box.
+
+Settings, all from the protocol: imagery January 2019 to October 2025,
+before period January 2019 to December 2020, every month used (both sites
+are south of 40 degrees north), all other settings at their defaults. Each
+site was scored twice, as the protocol says: with the cropland filter on
+(the headline, the detector as it runs at the monitored sites) and with it
+off (secondary, as at the fire sites).
+
+| Site | Cropland filter | Precision | Recall | F1 | False alarms | Found | Flagged outside | Missed |
+|---|---|---|---|---|---|---|---|---|
+| Orion II, Texas | on (headline) | 0.614 | 0.004 | 0.007 | 0.02% | 4.1 ha | 2.6 ha | 1,144.3 ha |
+| Orion II, Texas | off | 0.121 | 0.007 | 0.014 | 0.44% | 8.5 ha | 61.2 ha | 1,139.9 ha |
+| Gemini, Nevada | on (headline) | 0 | 0 | 0 | 0.01% | 0.0 ha | 0.5 ha | 1,881.0 ha |
+| Gemini, Nevada | off | 0 | 0 | 0 | 0.01% | 0.0 ha | 0.5 ha | 1,881.0 ha |
+
+Orion II used 80 monthly pictures from 572 scenes. Gemini used 82 monthly
+pictures from 711 scenes.
+
+The detector missed almost all of both farms. It also flagged very little
+outside them, so the failure is a miss and the false alarm rate stays low.
+
+Dating consistency. The protocol counts a correct pixel as consistent when
+its estimated month falls between January 2022 and December 2024. At Orion
+II that is 96% of the 4.1 hectares found with the filter on (by year: 0.3 ha
+in 2022, 2.1 in 2023, 1.6 in 2024, 0.2 in 2025) and 78% of the 8.5 hectares
+found with it off. With under 1% of the farm found, this is too little
+ground to be a dating result. Gemini has no correct pixels to date.
+
+Protocol note. The Gemini outline as published has a ring that crosses
+itself, and the even-odd repair the protocol names refuses it. The
+protocol's test for an outline is its area on the grid against the official
+area, and Gemini passes that without repair: 1,881.0 hectares on the grid
+against 1,880.2 official (0.04% off). Orion II is 1,148.4 against 1,148.3.
+The facility was therefore kept and the next largest was not substituted.
+
+The outlines were checked by eye against the July 2025 pictures. They sit
+on the visible panel arrays at both sites, so the miss is not a
+misalignment.
+
+One diagnostic was run afterwards to explain the result. It changes no
+setting.
+
+| Inside the outline | Orion II, Texas | Gemini, Nevada |
+|---|---|---|
+| Median shift: NDVI, NDBI, BSI, NBR | 0.09, 0.19, 0.12, 0.12 | 0.03, 0.09, 0.06, 0.07 |
+| Pixels shifting more than 0.15 on NDBI | 62% | 0% |
+| Pixels passing the full pixel test on any index | 2.4% | 0% |
+| Median spread in the before period: NDVI, NDBI, BSI, NBR | 0.17, 0.15, 0.13, 0.19 | not needed |
+| Median change in brightness | 20% darker | 5% darker |
+| Pixels more than 20% darker | 52% | 0.4% |
+
+At Orion II the land was fields and pasture. Most pixels moved by more than
+the 0.15 minimum on at least one index, but the detector also requires the
+shift to be three times the pixel's own spread in the before period, and
+farmland swings through the seasons by about as much as the panels changed
+it. Of the few pixels that passed, the cropland filter then removed about
+three in five. At Gemini the panels went onto bare desert and no index
+moved by 0.15 anywhere inside the outline.
+
+What this shows. The baseline detector does not find solar farm
+construction, on farmland or on desert. Together with Shahroud, it has now
+missed construction at three sites. The rule that keeps false
+alarms low on farmland (a shift must be three times a pixel's seasonal
+swing) is the same rule that hides slow or moderate change there. At the
+monitored sites, a flagged area is more likely to understate change than to
+overstate it, and unflagged ground has not been shown to be unchanged. That
+last sentence is an inference from the validation sites and is labelled as
+one on the page.
+
+No threshold was changed after these scores were seen. Two farms, one kind
+of construction, one country: the result does not say how the detector does
+on buildings going up on vegetated land, which is what most of the flagged
+area at Alabuga looks like. A brightness measure or a seasonal model would
+be a change to the detector and would need its own frozen protocol, fresh
+blind sites (these two have now been seen) and a rescore of every site.

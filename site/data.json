@@ -935,6 +935,7 @@
     "missed_hectares": 1700.6,
     "truth_hectares_on_grid": 5670.6,
     "truth_hectares_official": 5674.1,
+    "left_out_hectares": 0.0,
     "truth_month": "2025-01",
     "hits_dated_to_truth_month": 0.715,
     "hits_by_month": {
@@ -993,6 +994,7 @@
     "missed_hectares": 2875.2,
     "truth_hectares_on_grid": 9487.0,
     "truth_hectares_official": 9489.1,
+    "left_out_hectares": 0.0,
     "truth_month": "2025-01",
     "hits_dated_to_truth_month": 0.569,
     "hits_by_month": {
@@ -1033,8 +1035,236 @@
     "image": "img/yelabuga_control/after.jpg"
    },
    "flagged": "img/yelabuga_control/flagged.png"
+  },
+  {
+   "key": "solar_orion",
+   "name": "Orion II Solar Project, Milam County, Texas",
+   "what": "Construction validation site A, chosen by rule: the largest solar farm east of 100 degrees west that began operating in 2024.",
+   "sources": [
+    {
+     "title": "U.S. Large-Scale Solar Photovoltaic Database, version 4.0 (14 April 2026), facility eia_id 66941 (1,148.3 hectares of panel arrays, began operating 2024)",
+     "by": "U.S. Geological Survey and Lawrence Berkeley National Laboratory",
+     "url": "https://energy.usgs.gov/uspvdb/"
+    }
+   ],
+   "site_hectares": 14911,
+   "flagged_hectares": 6.7,
+   "flagged_percent": 0.04,
+   "months_used": 80,
+   "scenes_used": 572,
+   "dates_used": 310,
+   "first_month": "2019-01",
+   "last_month": "2025-10",
+   "size": [
+    1347,
+    1107
+   ],
+   "skips_winter": false,
+   "before": {
+    "month": "2020-07",
+    "image": "img/solar_orion/before.jpg"
+   },
+   "after": {
+    "month": "2025-07",
+    "image": "img/solar_orion/after.jpg"
+   },
+   "flagged": "img/solar_orion/flagged.png",
+   "perimeter": "img/solar_orion/perimeter.png",
+   "truth_check": {
+    "precision": 0.614,
+    "recall": 0.004,
+    "f1": 0.007,
+    "false_positive_rate": 0.0002,
+    "hit_hectares": 4.1,
+    "false_alarm_hectares": 2.6,
+    "missed_hectares": 1144.3,
+    "truth_hectares_on_grid": 1148.4,
+    "truth_hectares_official": 1148.3,
+    "left_out_hectares": 0.0,
+    "truth_window": [
+     "2022-01",
+     "2024-12"
+    ],
+    "hits_dated_in_truth_window": 0.959,
+    "hits_by_month": {
+     "2021-12": 0.0,
+     "2022-06": 0.0,
+     "2022-07": 0.0,
+     "2022-08": 0.0,
+     "2022-09": 0.0,
+     "2022-11": 0.3,
+     "2022-12": 0.0,
+     "2023-01": 0.0,
+     "2023-08": 0.1,
+     "2023-09": 2.0,
+     "2023-12": 0.0,
+     "2024-02": 0.5,
+     "2024-04": 0.3,
+     "2024-05": 0.1,
+     "2024-06": 0.2,
+     "2024-08": 0.1,
+     "2024-09": 0.1,
+     "2024-10": 0.3,
+     "2024-11": 0.0,
+     "2025-05": 0.1,
+     "2025-06": 0.1
+    }
+   }
+  },
+  {
+   "key": "solar_gemini",
+   "name": "Gemini Solar, Clark County, Nevada",
+   "what": "Construction validation site B, chosen by rule: the largest solar farm at or west of 100 degrees west that began operating in 2024.",
+   "sources": [
+    {
+     "title": "U.S. Large-Scale Solar Photovoltaic Database, version 4.0 (14 April 2026), facility eia_id 63352 (1,880.2 hectares of panel arrays, began operating 2024)",
+     "by": "U.S. Geological Survey and Lawrence Berkeley National Laboratory",
+     "url": "https://energy.usgs.gov/uspvdb/"
+    }
+   ],
+   "site_hectares": 8603,
+   "flagged_hectares": 0.5,
+   "flagged_percent": 0.01,
+   "months_used": 82,
+   "scenes_used": 711,
+   "dates_used": 373,
+   "first_month": "2019-01",
+   "last_month": "2025-10",
+   "size": [
+    756,
+    1138
+   ],
+   "skips_winter": false,
+   "before": {
+    "month": "2020-07",
+    "image": "img/solar_gemini/before.jpg"
+   },
+   "after": {
+    "month": "2025-07",
+    "image": "img/solar_gemini/after.jpg"
+   },
+   "flagged": "img/solar_gemini/flagged.png",
+   "perimeter": "img/solar_gemini/perimeter.png",
+   "truth_check": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "false_positive_rate": 0.0001,
+    "hit_hectares": 0.0,
+    "false_alarm_hectares": 0.5,
+    "missed_hectares": 1881.0,
+    "truth_hectares_on_grid": 1881.0,
+    "truth_hectares_official": 1880.2,
+    "left_out_hectares": 0.0,
+    "truth_window": [
+     "2022-01",
+     "2024-12"
+    ],
+    "hits_dated_in_truth_window": 0.0,
+    "hits_by_month": {}
+   }
   }
  ],
+ "construction": {
+  "solar_orion": {
+   "months_used": 80,
+   "scenes_used": 572,
+   "site_hectares": 14911,
+   "headline_filter_on": {
+    "precision": 0.614,
+    "recall": 0.004,
+    "f1": 0.007,
+    "false_positive_rate": 0.0002,
+    "hit_hectares": 4.1,
+    "false_alarm_hectares": 2.6,
+    "missed_hectares": 1144.3,
+    "truth_hectares_on_grid": 1148.4,
+    "truth_hectares_official": 1148.3,
+    "left_out_hectares": 0.0,
+    "truth_window": [
+     "2022-01",
+     "2024-12"
+    ],
+    "hits_dated_in_truth_window": 0.959,
+    "flagged_hectares": 6.7,
+    "hits_by_year": {
+     "2021": 0.0,
+     "2022": 0.3,
+     "2023": 2.1,
+     "2024": 1.6,
+     "2025": 0.2
+    }
+   },
+   "secondary_filter_off": {
+    "precision": 0.121,
+    "recall": 0.007,
+    "f1": 0.014,
+    "false_positive_rate": 0.0044,
+    "hit_hectares": 8.5,
+    "false_alarm_hectares": 61.2,
+    "missed_hectares": 1139.9,
+    "truth_hectares_on_grid": 1148.4,
+    "truth_hectares_official": 1148.3,
+    "left_out_hectares": 0.0,
+    "truth_window": [
+     "2022-01",
+     "2024-12"
+    ],
+    "hits_dated_in_truth_window": 0.777,
+    "flagged_hectares": 69.7,
+    "hits_by_year": {
+     "2021": 0.0,
+     "2022": 0.4,
+     "2023": 2.6,
+     "2024": 3.6,
+     "2025": 1.9
+    }
+   }
+  },
+  "solar_gemini": {
+   "months_used": 82,
+   "scenes_used": 711,
+   "site_hectares": 8603,
+   "headline_filter_on": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "false_positive_rate": 0.0001,
+    "hit_hectares": 0.0,
+    "false_alarm_hectares": 0.5,
+    "missed_hectares": 1881.0,
+    "truth_hectares_on_grid": 1881.0,
+    "truth_hectares_official": 1880.2,
+    "left_out_hectares": 0.0,
+    "truth_window": [
+     "2022-01",
+     "2024-12"
+    ],
+    "hits_dated_in_truth_window": 0.0,
+    "flagged_hectares": 0.5,
+    "hits_by_year": {}
+   },
+   "secondary_filter_off": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "false_positive_rate": 0.0001,
+    "hit_hectares": 0.0,
+    "false_alarm_hectares": 0.5,
+    "missed_hectares": 1881.0,
+    "truth_hectares_on_grid": 1881.0,
+    "truth_hectares_official": 1880.2,
+    "left_out_hectares": 0.0,
+    "truth_window": [
+     "2022-01",
+     "2024-12"
+    ],
+    "hits_dated_in_truth_window": 0.0,
+    "flagged_hectares": 0.5,
+    "hits_by_year": {}
+   }
+  }
+ },
  "comparison_a": {
   "baseline_pair_mode": {
    "settings": {
