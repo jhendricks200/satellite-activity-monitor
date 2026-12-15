@@ -13,12 +13,18 @@ from rasterio.features import rasterize
 from rasterio.warp import transform_geom
 
 
-def truth_mask(path, grid):
-    """Burn the outline in a GeoJSON file onto the site grid as True and False."""
-    features = json.load(open(path))["features"]
+def mask_from_features(features, grid):
+    """Burn GeoJSON features onto the site grid as True and False."""
     shapes = [transform_geom("EPSG:4326", grid["crs"], f["geometry"]) for f in features]
+    if not shapes:
+        return np.zeros((grid["height"], grid["width"]), bool)
     return rasterize(shapes, out_shape=(grid["height"], grid["width"]),
                      transform=grid["transform"]).astype(bool)
+
+
+def truth_mask(path, grid):
+    """Burn the outline in a GeoJSON file onto the site grid as True and False."""
+    return mask_from_features(json.load(open(path))["features"], grid)
 
 
 def scores(flagged, truth):

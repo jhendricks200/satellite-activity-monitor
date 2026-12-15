@@ -6,3 +6,5 @@ pillow
 pytest
 torch
 shapely
+timm
+einops

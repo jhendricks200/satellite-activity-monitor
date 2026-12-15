@@ -1,0 +1,938 @@
+{
+ "solar_test_east_1": {
+  "name": "Orion III Solar Project, Milam County, TX",
+  "role": "test",
+  "eia_id": 66821,
+  "p_year": 2024,
+  "lon": -97.1441,
+  "lat": 30.9576,
+  "bbox": [
+   -97.2055,
+   30.9059,
+   -97.0987,
+   31.008
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_test_east_1.geojson",
+  "truth_hectares": 1104.3,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 1104.5
+ },
+ "solar_test_east_2": {
+  "name": "Mockingbird Solar Center, Lamar County, TX",
+  "role": "test",
+  "eia_id": 64347,
+  "p_year": 2024,
+  "lon": -95.7157,
+  "lat": 33.649,
+  "bbox": [
+   -95.7571,
+   33.5982,
+   -95.6766,
+   33.6837
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_test_east_2.geojson",
+  "truth_hectares": 961.4,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 961.8
+ },
+ "solar_test_west_1": {
+  "name": "Scarlet Solar (CA), Fresno County, CA",
+  "role": "test",
+  "eia_id": 64908,
+  "p_year": 2024,
+  "lon": -120.3571,
+  "lat": 36.6105,
+  "bbox": [
+   -120.3996,
+   36.5797,
+   -120.305,
+   36.6263
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_test_west_1.geojson",
+  "truth_hectares": 1062.2,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 1062.4
+ },
+ "solar_test_west_2": {
+  "name": "Hecate Energy Frye Solar, LLC, Swisher County, TX",
+  "role": "test",
+  "eia_id": 64233,
+  "p_year": 2024,
+  "lon": -101.596,
+  "lat": 34.4008,
+  "bbox": [
+   -101.6386,
+   34.3692,
+   -101.5525,
+   34.4278
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_test_west_2.geojson",
+  "truth_hectares": 1014.3,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 1015.3
+ },
+ "solar_train_east_01": {
+  "name": "Aktina Solar, Wharton County, TX",
+  "role": "training",
+  "eia_id": 64927,
+  "p_year": 2023,
+  "lon": -96.2717,
+  "lat": 29.0952,
+  "bbox": [
+   -96.3175,
+   28.9508,
+   -96.1341,
+   29.1126
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_01.geojson",
+  "truth_hectares": 1793.8,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 1793.1
+ },
+ "solar_train_east_02": {
+  "name": "Sun Valley Solar Project, McLennan County, TX",
+  "role": "training",
+  "eia_id": 65303,
+  "p_year": 2022,
+  "lon": -96.9561,
+  "lat": 31.874,
+  "bbox": [
+   -97.0407,
+   31.8221,
+   -96.9368,
+   31.9113
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_02.geojson",
+  "truth_hectares": 1231.0,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 1231.9
+ },
+ "solar_train_east_03": {
+  "name": "Fox Squirrel Solar, Madison County, OH",
+  "role": "training",
+  "eia_id": 67239,
+  "p_year": 2023,
+  "lon": -83.3424,
+  "lat": 39.7896,
+  "bbox": [
+   -83.4236,
+   39.759,
+   -83.3068,
+   39.823
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_03.geojson",
+  "truth_hectares": 949.3,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 949.2
+ },
+ "solar_valid_east_04": {
+  "name": "Waco Solar, Limestone County, TX",
+  "role": "validation",
+  "eia_id": 65762,
+  "p_year": 2024,
+  "lon": -96.8208,
+  "lat": 31.7071,
+  "bbox": [
+   -96.8572,
+   31.6691,
+   -96.7886,
+   31.7386
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_valid_east_04.geojson",
+  "truth_hectares": 867.3,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 867.8
+ },
+ "solar_train_east_05": {
+  "name": "Double Back Diamond, Morgan County, IL",
+  "role": "training",
+  "eia_id": 66624,
+  "p_year": 2024,
+  "lon": -89.8889,
+  "lat": 39.537,
+  "bbox": [
+   -89.9611,
+   39.5131,
+   -89.8562,
+   39.553
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_05.geojson",
+  "truth_hectares": 813.9,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 814.5
+ },
+ "solar_train_east_06": {
+  "name": "Old 300 Solar Center, LLC, Fort Bend County, TX",
+  "role": "training",
+  "eia_id": 64133,
+  "p_year": 2024,
+  "lon": -95.8354,
+  "lat": 29.3286,
+  "bbox": [
+   -95.8522,
+   29.3059,
+   -95.7917,
+   29.3625
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_06.geojson",
+  "truth_hectares": 795.8,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 796.9
+ },
+ "solar_train_east_07": {
+  "name": "Red Tailed Hawk Solar LLC, Wharton County, TX",
+  "role": "training",
+  "eia_id": 66157,
+  "p_year": 2024,
+  "lon": -96.1549,
+  "lat": 29.1805,
+  "bbox": [
+   -96.1795,
+   29.1505,
+   -96.1144,
+   29.2123
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_07.geojson",
+  "truth_hectares": 759.1,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 759.8
+ },
+ "solar_valid_east_08": {
+  "name": "Blue Bird Solar, LLC, Warren County, MO",
+  "role": "validation",
+  "eia_id": 66747,
+  "p_year": 2024,
+  "lon": -91.1423,
+  "lat": 38.926,
+  "bbox": [
+   -91.2281,
+   38.8517,
+   -91.1184,
+   38.9408
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_valid_east_08.geojson",
+  "truth_hectares": 752.5,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 752.4
+ },
+ "solar_train_east_09": {
+  "name": "IP Radian, LLC, Coleman County, TX",
+  "role": "training",
+  "eia_id": 64859,
+  "p_year": 2023,
+  "lon": -99.1921,
+  "lat": 31.5723,
+  "bbox": [
+   -99.2137,
+   31.5318,
+   -99.1699,
+   31.608
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_09.geojson",
+  "truth_hectares": 737.6,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 738.0
+ },
+ "solar_train_east_10": {
+  "name": "ANSON Solar Center, LLC, Jones County, TX",
+  "role": "training",
+  "eia_id": 64026,
+  "p_year": 2021,
+  "lon": -99.9244,
+  "lat": 32.7921,
+  "bbox": [
+   -99.9573,
+   32.7672,
+   -99.8921,
+   32.8143
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_10.geojson",
+  "truth_hectares": 635.1,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 634.7
+ },
+ "solar_train_east_11": {
+  "name": "Mammoth North Solar, Starke County, IN",
+  "role": "training",
+  "eia_id": 65957,
+  "p_year": 2024,
+  "lon": -86.5862,
+  "lat": 41.1972,
+  "bbox": [
+   -86.6811,
+   41.1637,
+   -86.5519,
+   41.2237
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_11.geojson",
+  "truth_hectares": 627.0,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 626.7
+ },
+ "solar_valid_east_12": {
+  "name": "AEUG Union Solar, LLC, Union County, OH",
+  "role": "validation",
+  "eia_id": 64660,
+  "p_year": 2024,
+  "lon": -83.4664,
+  "lat": 40.4418,
+  "bbox": [
+   -83.5056,
+   40.3947,
+   -83.4241,
+   40.4852
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_valid_east_12.geojson",
+  "truth_hectares": 616.4,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 616.9
+ },
+ "solar_train_east_13": {
+  "name": "Corazon Energy, LLC, Webb County, TX",
+  "role": "training",
+  "eia_id": 64538,
+  "p_year": 2021,
+  "lon": -99.2318,
+  "lat": 27.6568,
+  "bbox": [
+   -99.2834,
+   27.6291,
+   -99.2121,
+   27.6765
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_13.geojson",
+  "truth_hectares": 597.1,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 596.7
+ },
+ "solar_train_east_14": {
+  "name": "Cutlass Solar II, Brazoria County, TX",
+  "role": "training",
+  "eia_id": 66262,
+  "p_year": 2024,
+  "lon": -95.4217,
+  "lat": 29.2408,
+  "bbox": [
+   -95.4405,
+   29.2085,
+   -95.3714,
+   29.2705
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_14.geojson",
+  "truth_hectares": 594.7,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 594.6
+ },
+ "solar_train_east_15": {
+  "name": "Muscle Shoals, Colbert County, AL",
+  "role": "training",
+  "eia_id": 62462,
+  "p_year": 2021,
+  "lon": -87.9197,
+  "lat": 34.7633,
+  "bbox": [
+   -87.9459,
+   34.7397,
+   -87.8899,
+   34.7867
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_east_15.geojson",
+  "truth_hectares": 576.6,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 577.6
+ },
+ "solar_valid_east_16": {
+  "name": "Noble Solar, Denton County, TX",
+  "role": "validation",
+  "eia_id": 65271,
+  "p_year": 2022,
+  "lon": -97.3024,
+  "lat": 33.3321,
+  "bbox": [
+   -97.3404,
+   33.3094,
+   -97.2696,
+   33.3612
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_valid_east_16.geojson",
+  "truth_hectares": 563.0,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 563.0
+ },
+ "solar_train_west_01": {
+  "name": "McFarland A Solar and Storage, Yuma County, AZ",
+  "role": "training",
+  "eia_id": 66636,
+  "p_year": 2023,
+  "lon": -113.47,
+  "lat": 32.9372,
+  "bbox": [
+   -113.5179,
+   32.9154,
+   -113.424,
+   32.9658
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_01.geojson",
+  "truth_hectares": 1020.5,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 1020.8
+ },
+ "solar_train_west_02": {
+  "name": "2W Permian Solar Project Hybrid, Andrews County, TX",
+  "role": "training",
+  "eia_id": 63255,
+  "p_year": 2021,
+  "lon": -102.5722,
+  "lat": 32.0919,
+  "bbox": [
+   -102.6077,
+   32.0785,
+   -102.5037,
+   32.131
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_02.geojson",
+  "truth_hectares": 871.8,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 872.2
+ },
+ "solar_train_west_03": {
+  "name": "Taygete Energy Project, LLC, Pecos County, TX",
+  "role": "training",
+  "eia_id": 62483,
+  "p_year": 2021,
+  "lon": -103.1612,
+  "lat": 31.1829,
+  "bbox": [
+   -103.1929,
+   31.1643,
+   -103.0752,
+   31.2141
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_03.geojson",
+  "truth_hectares": 855.0,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 854.8
+ },
+ "solar_valid_west_04": {
+  "name": "Prospero Solar II, Andrews County, TX",
+  "role": "validation",
+  "eia_id": 64325,
+  "p_year": 2021,
+  "lon": -102.879,
+  "lat": 32.2735,
+  "bbox": [
+   -102.9272,
+   32.2497,
+   -102.8276,
+   32.2975
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_valid_west_04.geojson",
+  "truth_hectares": 842.8,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 842.7
+ },
+ "solar_train_west_05": {
+  "name": "Sonoran Solar Energy, Maricopa County, AZ",
+  "role": "training",
+  "eia_id": 66627,
+  "p_year": 2023,
+  "lon": -112.5403,
+  "lat": 33.2441,
+  "bbox": [
+   -112.5785,
+   33.2198,
+   -112.5059,
+   33.2723
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_05.geojson",
+  "truth_hectares": 824.1,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 824.0
+ },
+ "solar_train_west_06": {
+  "name": "Sun Streams 3, Maricopa County, AZ",
+  "role": "training",
+  "eia_id": 67285,
+  "p_year": 2024,
+  "lon": -112.8016,
+  "lat": 33.3122,
+  "bbox": [
+   -112.8652,
+   33.2819,
+   -112.7836,
+   33.3862
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_06.geojson",
+  "truth_hectares": 822.7,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 823.1
+ },
+ "solar_train_west_07": {
+  "name": "Atrisco Solar LLC, Bernalillo County, NM",
+  "role": "training",
+  "eia_id": 67003,
+  "p_year": 2024,
+  "lon": -106.8455,
+  "lat": 35.1991,
+  "bbox": [
+   -106.8767,
+   35.171,
+   -106.8124,
+   35.2238
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_07.geojson",
+  "truth_hectares": 816.3,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 816.2
+ },
+ "solar_valid_west_08": {
+  "name": "Arica Solar, Riverside County, CA",
+  "role": "validation",
+  "eia_id": 65744,
+  "p_year": 2024,
+  "lon": -115.2652,
+  "lat": 33.7227,
+  "bbox": [
+   -115.3049,
+   33.6988,
+   -115.2198,
+   33.7491
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_valid_west_08.geojson",
+  "truth_hectares": 768.5,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 769.1
+ },
+ "solar_train_west_09": {
+  "name": "Juno Solar Project, Borden County, TX",
+  "role": "training",
+  "eia_id": 63328,
+  "p_year": 2021,
+  "lon": -101.6295,
+  "lat": 32.7774,
+  "bbox": [
+   -101.6625,
+   32.7564,
+   -101.5871,
+   32.8011
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_09.geojson",
+  "truth_hectares": 756.0,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 756.8
+ },
+ "solar_train_west_10": {
+  "name": "Slate Hybrid, Kings County, CA",
+  "role": "training",
+  "eia_id": 63727,
+  "p_year": 2021,
+  "lon": -119.8742,
+  "lat": 36.219,
+  "bbox": [
+   -119.9027,
+   36.1809,
+   -119.8495,
+   36.264
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_10.geojson",
+  "truth_hectares": 734.8,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 735.6
+ },
+ "solar_train_west_11": {
+  "name": "Lumina Solar Project, Scurry County, TX",
+  "role": "training",
+  "eia_id": 65645,
+  "p_year": 2024,
+  "lon": -100.9805,
+  "lat": 32.9246,
+  "bbox": [
+   -101.0202,
+   32.8926,
+   -100.9285,
+   32.9581
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_11.geojson",
+  "truth_hectares": 705.1,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 704.8
+ },
+ "solar_valid_west_12": {
+  "name": "RE Maplewood, Pecos County, TX",
+  "role": "validation",
+  "eia_id": 61346,
+  "p_year": 2021,
+  "lon": -102.2495,
+  "lat": 30.9825,
+  "bbox": [
+   -102.2731,
+   30.9512,
+   -102.1951,
+   30.9998
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_valid_west_12.geojson",
+  "truth_hectares": 684.0,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 684.7
+ },
+ "solar_train_west_13": {
+  "name": "Sun Mountain Solar 1, Pueblo County, CO",
+  "role": "training",
+  "eia_id": 65032,
+  "p_year": 2021,
+  "lon": -104.5228,
+  "lat": 38.1701,
+  "bbox": [
+   -104.5502,
+   38.1457,
+   -104.4883,
+   38.2042
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_13.geojson",
+  "truth_hectares": 674.6,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 674.5
+ },
+ "solar_train_west_14": {
+  "name": "Titan Solar Project, Culberson County, TX",
+  "role": "training",
+  "eia_id": 63320,
+  "p_year": 2021,
+  "lon": -104.4587,
+  "lat": 31.6783,
+  "bbox": [
+   -104.4863,
+   31.6634,
+   -104.433,
+   31.7094
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_14.geojson",
+  "truth_hectares": 665.3,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 665.9
+ },
+ "solar_train_west_15": {
+  "name": "Daggett 3, San Bernardino County, CA",
+  "role": "training",
+  "eia_id": 64852,
+  "p_year": 2023,
+  "lon": -116.7749,
+  "lat": 34.8709,
+  "bbox": [
+   -116.8142,
+   34.8445,
+   -116.74,
+   34.8886
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_train_west_15.geojson",
+  "truth_hectares": 662.5,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 661.7
+ },
+ "solar_valid_west_16": {
+  "name": "Desert Quartzite, Riverside County, CA",
+  "role": "validation",
+  "eia_id": 59871,
+  "p_year": 2024,
+  "lon": -114.7456,
+  "lat": 33.5609,
+  "bbox": [
+   -114.772,
+   33.5369,
+   -114.7182,
+   33.5829
+  ],
+  "reference": [
+   "2019-01",
+   "2020-12"
+  ],
+  "skip_months": [],
+  "truth": "truth/comparison/solar_valid_west_16.geojson",
+  "truth_hectares": 641.7,
+  "truth_window": [
+   "2022-01",
+   "2024-12"
+  ],
+  "truth_hectares_on_grid": 641.2
+ }
+}
