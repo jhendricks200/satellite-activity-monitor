@@ -229,7 +229,7 @@ repository. Their fingerprints are in `models/prithvi_*.json`.
 The 100M version was run next under the protocol's escalation rule (0.906
 on the farms, 0.470 on the cities). The 300M version needs a graphics card:
 
-    python colab_bundle.py      # packs the finished pictures and the code it needs into one zip
+    python colab_bundle.py      # packs the finished pictures and the code it needs into two zips
 
-`notebooks/prithvi_300M_colab.ipynb` then runs `colab_v5.py` on that zip in
+`notebooks/prithvi_300M_colab.ipynb` then runs `colab_v5.py` on them in
 Google Colab, with the same training loop.

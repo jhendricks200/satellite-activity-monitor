@@ -1,10 +1,10 @@
 """Pack what a machine with a graphics card needs to train and score a larger Prithvi.
 
-    python colab_bundle.py        # writes out/colab/fcm_v5_bundle.zip
+    python colab_bundle.py        # writes out/colab/fcm_v5_bundle_1.zip and _2.zip
 
 For V5 of docs/M4_COMPARISON_PROTOCOL.md. This repository is private and
-its pictures are not in git, so the Colab notebook is handed one zip. It
-holds the finished pictures, which are the same arrays the smaller
+its pictures are not in git, so the Colab notebook is handed two zips. They
+hold the finished pictures, which are the same arrays the smaller
 versions were trained and scored on, and the few code files that
 colab_v5.py runs. A fingerprint of every array goes into manifest.json
 so the other machine can check that nothing changed on the way.
@@ -90,12 +90,22 @@ def main():
             manifest["groups"][group].append(entry)
         print(group, len(manifest["groups"][group]), "sites", flush=True)
     (OUT / "bundle" / "manifest.json").write_text(json.dumps(manifest, indent=1))
-    with zipfile.ZipFile(OUT / "fcm_v5_bundle.zip", "w", zipfile.ZIP_BZIP2) as bundle:    # bzip2 packs these pictures a third smaller than plain zip
-        for path in sorted((OUT / "bundle").rglob("*")):
-            bundle.write(path, path.relative_to(OUT))
-        for path in CODE:
-            bundle.write(path, path)
-    print("wrote", OUT / "fcm_v5_bundle.zip", round((OUT / "fcm_v5_bundle.zip").stat().st_size / 1e6), "MB")
+    zip_up(list(groups))
+
+
+def zip_up(groups):
+    """Two zips of about 300 MB each, which move more easily than one. bzip2 packs these pictures a third smaller than plain zip."""
+    members = {"fcm_v5_bundle_1.zip": [OUT / "bundle" / groups[0]],
+               "fcm_v5_bundle_2.zip": [OUT / "bundle" / group for group in groups[1:]] + [OUT / "bundle" / "manifest.json"]}
+    for name, paths in members.items():
+        with zipfile.ZipFile(OUT / name, "w", zipfile.ZIP_BZIP2) as bundle:
+            for path in paths:
+                for file in sorted(path.rglob("*.npy")) if path.is_dir() else [path]:
+                    bundle.write(file, file.relative_to(OUT))
+            if name.endswith("2.zip"):
+                for path in CODE:
+                    bundle.write(path, path)
+        print("wrote", OUT / name, round((OUT / name).stat().st_size / 1e6), "MB")
 
 
 if __name__ == "__main__":

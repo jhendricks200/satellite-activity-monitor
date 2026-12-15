@@ -656,14 +656,14 @@ Changes made to the code after V4 was scored, so that it can run there:
 - `train_prithvi.py` takes its training pictures from a source that can be
   swapped. `colab_bundle.py` packs the finished pictures (the arrays V3 and
   V4 were trained and scored on, at full precision, each with a SHA-256
-  fingerprint) and the few code files into one zip, because the repository
+  fingerprint) and the few code files into two zips, because the repository
   is private and the pictures are not in git. `colab_v5.py` trains and
-  scores from that zip and refuses an array whose fingerprint differs.
+  scores from them and refuses an array whose fingerprint differs.
 - The model download is written in pieces under a temporary name and waits
   when Hugging Face turns a request away.
 
 Check that these changes alter nothing: `colab_v5.py` was run from the
-unpacked zip with the tiny model on this machine. Both training logs match
+unpacked bundle with the tiny model on this machine. Both training logs match
 V3's pass for pass, both weights files have the same SHA-256 as V3's, and
 every Track S, Track B, cross check and guard score equals the V3 figure
 above. The recipe, the labels and the thresholds' procedure are untouched.
