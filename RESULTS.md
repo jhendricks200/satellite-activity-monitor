@@ -415,3 +415,176 @@ on buildings going up on vegetated land, which is what most of the flagged
 area at Alabuga looks like. A brightness measure or a seasonal model would
 be a change to the detector and would need its own frozen protocol, fresh
 blind sites (these two have now been seen) and a rescore of every site.
+
+# Milestone 4: does a more complex method earn its cost?
+
+The protocol is `docs/M4_COMPARISON_PROTOCOL.md`, frozen in commit a4d8f60
+before anything was run. Every version's code, settings, weights and
+threshold were committed in 5b0a472, before any imagery of the four test
+farms was read. Raw numbers are in `out/m4/`. Earlier results above are
+unchanged.
+
+| Version | What it is | Weights | Training |
+|---|---|---|---|
+| V1 | The detector as it stood (`monitor/detect.py`) | none | none |
+| V2 | Revised mathematical detector (`monitor/detect2.py`) | none | none |
+| V3 | Prithvi-EO-2.0 tiny, fine-tuned (`monitor/prithvi.py`) | 6.4 million | about 10 minutes a track |
+
+## Track S: solar farm construction, four unseen farms
+
+Sites were picked by `truth/pick_comparison.py` from the database fields:
+the second and third largest farms of 2024 on each side of 100 degrees
+west. All four outlines passed the 1% area check.
+
+**Headline, F1 over all pixels of the four farms together:**
+
+| Version | Precision | Recall | F1 | False alarms | Found | Flagged outside | Missed |
+|---|---|---|---|---|---|---|---|
+| V1, cropland filter on | 0.525 | 0.060 | 0.108 | 0.91% | 250 ha | 226 ha | 3,894 ha |
+| V1, cropland filter off | 0.330 | 0.163 | 0.218 | 5.53% | 676 ha | 1,371 ha | 3,468 ha |
+| V2 | 0.512 | 0.244 | 0.330 | 3.88% | 1,011 ha | 962 ha | 3,134 ha |
+| V3, Prithvi tiny | 0.791 | 0.873 | **0.830** | 3.85% | 3,616 ha | 954 ha | 528 ha |
+| Cross check: Prithvi tiny trained on OSCD | 0.003 | 0.000 | 0.000 | 0.35% | 0 ha | 87 ha | 4,144 ha |
+
+F1 per farm:
+
+| Farm | Area | V1 on | V1 off | V2 | V3 |
+|---|---|---|---|---|---|
+| Orion III, Milam County, Texas | 1,104 ha | 0.001 | 0.253 | 0.068 | 0.884 |
+| Mockingbird, Lamar County, Texas | 961 ha | 0.000 | 0.027 | 0.192 | 0.806 |
+| Scarlet, Fresno County, California | 1,062 ha | 0.318 | 0.317 | 0.622 | 0.729 |
+| Hecate Frye, Swisher County, Texas | 1,014 ha | 0.028 | 0.217 | 0.072 | 0.927 |
+
+What this shows:
+
+- Prithvi tiny finds 87% of the built area on farms it has never seen.
+  The mathematical detectors find 6% to 24%.
+- V2 beats V1 on the headline, and beats V1 as it runs at the monitored
+  sites (filter on) at every farm. It is uneven: most of its gain comes
+  from Scarlet, and V1 with the filter off beats it at two of the four
+  farms. The revision fixed desert (Gemini went from 0 to 0.93 during
+  design) far more than it fixed farmland.
+- At Scarlet both V2 and V3 flag about 700 hectares outside the outline
+  (false alarm rates of 25% and 22%). V3's are whole blocks next to the
+  farm with the same tone as the panel arrays. Whether they are later
+  phases not yet in the database or changed farmland has not been checked,
+  so they are counted as false alarms. Another 519 hectares inside other
+  facilities' outlines were left out of scoring there, as the protocol
+  says.
+- Orion III is in the same county as Orion II, which was used to design
+  V2. The rule picked it. It is unseen ground, and it is the farm where V2
+  does worst.
+- A network trained on city change (the cross check) finds no solar farms
+  at all.
+
+Dating consistency, the share of correct pixels dated between January 2022
+and December 2024: V2 0.69, 0.97, 0.83 and 0.78 at the four farms. V1 with
+the filter off: 0.04, 0.09, 0.44 and 0.03. The database gives only the
+year a farm began operating, so this is a consistency check and no more.
+Prithvi compares two pictures and gives no date.
+
+## Track B: building construction, OSCD test cities
+
+F1 over all pixels of the 10 test cities together.
+
+| Version | Precision | Recall | F1 | False alarms |
+|---|---|---|---|---|
+| V1, pair mode (Milestone 2, not rerun) | 0.058 | 0.063 | 0.060 | 5.61% |
+| V2, pair mode | 0.058 | 0.064 | 0.061 | 5.61% |
+| Small network (Milestone 2, not rerun) | 0.355 | 0.408 | 0.380 | 4.05% |
+| V3, Prithvi tiny | 0.707 | 0.278 | **0.399** | 0.63% |
+| Cross check: Prithvi tiny trained on solar farms | 0.252 | 0.473 | 0.329 | 7.64% |
+
+V2's pair mode threshold was chosen on the 14 training cities (0.35, no
+blob filter, F1 0.096 there). Prithvi tiny kept the weights of pass 19 with
+threshold 0.8 (F1 0.51 on the two held-back cities).
+
+What this shows: the revised measures add nothing when there are only two
+pictures, because V2's gains come from the history. Prithvi tiny edges the
+Milestone 2 network (0.399 against 0.380) with far fewer false alarms and
+lower recall. It is still well short of the 0.579 the benchmark's authors
+report. Solar and building results are separate tests and are not
+averaged.
+
+## Guard sites: fires and control
+
+| Site | V1 | V2 | V3, Prithvi tiny (solar weights) |
+|---|---|---|---|
+| Eaton Fire, F1 | 0.821 | 0.800 | 0.002 |
+| Palisades Fire, F1 | 0.807 | 0.763 | 0.012 |
+| Yelabuga control, area flagged | 0.10% | 0.40% | 0.01% |
+
+V2 needs no per-site switch: V1's 0.821 and 0.807 are with the cropland
+filter turned off by hand at the fire sites. Prithvi trained on solar farms
+does not see burn scars at all.
+
+## Selection rule, applied as written
+
+- **V2 meets the rule to replace V1.** Headline 0.330 against the better V1
+  configuration's 0.218 (needed: at least 0.05 above). Eaton 0.800 (floor
+  0.771), Palisades 0.763 (floor 0.757), control 0.40% (bar 1%). The
+  Palisades margin is thin, and V2 flags four times as much of the control
+  as V1.
+- **Prithvi tiny wins Track S and fails the guard**, so under the rule it
+  is a specialist for solar farms and is not used at the monitored sites.
+- Whether to switch the monitored sites to V2 is John's decision. Until
+  then the page shows them as V1 measured them.
+
+## Cost
+
+Measured on this project's cloud machine: four processor cores, no
+graphics card. No money was spent and no Colab was set up.
+
+| | V1 | V2 | V3, Prithvi tiny | Prithvi 100M |
+|---|---|---|---|---|
+| Weights | none | none | 6,390,459 | 88,984,251 |
+| Download | none | none | 129 MB | 455 MB |
+| Training, Track S | none | none | 634 s (20 passes, 393 chips) | see below |
+| Training, Track B | none | none | 577 s (20 passes, 409 chips) | see below |
+| One training step, 8 chips | | | 0.59 s | 5.74 s |
+| Scoring one test farm | 5 to 14 s | 5 to 12 s | 0.6 to 1.7 s | |
+| Pictures it needs per farm | 79 to 82 monthly | 79 to 82 monthly | 8 monthly | 8 monthly |
+| Reading that imagery | 3 to 5 minutes a farm | same | about 40 s a farm | |
+| Peak memory in the test run | 3.3 GB for the whole run | | | |
+
+Prithvi tiny is the cheapest version to run once trained, because it needs
+two summer pictures where the mathematical detectors need the whole
+history. Its cost is the labelled data: 24 farms with official outlines.
+There is no such set for missile plants or refineries.
+
+## Design record for V2
+
+V2 was designed on sites whose scores were already known: Orion II, Gemini,
+the two fires, the control, and the monitored sites for the area flagged.
+What was tried, in order:
+
+1. Comparing like calendar months and adding candidate measures. Overall
+   brightness was tried and dropped: at Gemini the desert outside the farm
+   changed in brightness as much as the farm did. Log near-infrared
+   separated panels from pasture at Orion II.
+2. Smallest shift 0.05 or 0.08 for the indices, 0.15, 0.25 or none for log
+   near-infrared, swing factor 3, 3.5, 4 or 5, with and without the old
+   cropland filter, with and without subtracting the site-wide median
+   shift. Subtracting the median was dropped because it cost 0.09 F1 at
+   Palisades, where a large share of the site burned.
+3. A filter that drops a pixel only if it turns green and gets as green as
+   it used to, within 0.05, 0.10, 0.15 or 0.20.
+
+Chosen: 0.05 and 0.25, factor 3.5, greenness within 0.05. A factor of 3
+scored higher at Orion II (0.40 against 0.29) but flagged 0.73% of the
+control against 0.40%, so the stricter one was kept. On the seen sites the
+final V2 scores Orion II 0.287, Gemini 0.931 (`out/m4/v2_seen_sites.json`).
+It would flag 788 hectares at Alabuga (V1: 437), 40.5 at Tuapse (V1: 6.3)
+and 8.1 at Shahroud (V1: 0). None of those has ground truth.
+
+## Protocol notes
+
+- The Prithvi weights are not in the repository (26 MB each). Their
+  SHA-256 fingerprints, kept pass and threshold were committed in
+  `models/prithvi_tiny_*.json` before the test farms were read.
+- The escalation rule's condition for Prithvi 100M is met on both tracks.
+  It is being fine-tuned on the same machine with the same recipe and will
+  be added here when it finishes.
+- The limits in the protocol stand. Four farms and ten cities are small
+  tests. A network trained on solar outlines learns solar farms. Neither
+  track is a score for a monitored site.

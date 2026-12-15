@@ -80,13 +80,14 @@ function renderTiles(data) {
   const desert = data.monitored.find((s) => s.key === "shahroud_missile");
   const network = data.comparison_b.eaton_fire.network;
   const orion = data.construction.solar_orion.headline_filter_on;
+  const farms = data.versions.solar.all_four_farms;
   const tiles = [
     [`${number(site.flagged_hectares)} ha`, `of lasting change detected at Alabuga since ${site.before.month.slice(0, 4)}, from ${number(site.scenes_used)} satellite scenes`],
     [number(eaton.truth_check.f1, 2), "F1 at a blind wildfire test, scored against the official perimeter"],
     [`${number(control.flagged_percent, 2)}%`, "of the control area flagged as changed"],
     ["Rejected", `A trained neural network scored F1 ${number(network.f1, 2)} at the same blind test, so it was left out`],
     [`${number(desert.flagged_hectares)} ha`, "flagged at a desert site where the pictures show new buildings. A known miss, kept on the page"],
-    [percent(orion.recall, 1), "of a newly built Texas solar farm was found, and none of one in Nevada, in a construction test with rules fixed in advance. A measured miss"],
+    [number(farms["V3 Prithvi tiny"].f1, 2), `F1 on four unseen solar farms for a fine-tuned NASA and IBM model. The simple detector found ${percent(orion.recall, 1)} of the first farm tested and scored ${number(farms["V1, cropland filter off"].f1, 2)} here`],
   ];
   $("tiles").replaceChildren(...tiles.map(([big, what, extra]) =>
     el("div", { class: `tile ${extra || ""}` }, el("span", { class: "big" }, big), el("span", { class: "what" }, what))));
@@ -258,6 +259,8 @@ function renderScorecard(data) {
     + `it found ${number(loose.hit_hectares, 1)} hectares in Texas and flagged ${number(loose.false_alarm_hectares, 1)} outside the farm, `
     + `and changed nothing in Nevada. No setting was changed after the scores were seen.`;
 
+  renderVersions(data.versions);
+
   const a = data.comparison_a, b = data.comparison_b;
   const f1 = (scores) => number(scores.f1, 3);
   $("score-network").replaceChildren(table(
@@ -275,6 +278,46 @@ function renderScorecard(data) {
     [["Palisades Fire", f1(gap.palisades_fire.scores.network_l1c), f1(gap.palisades_fire.scores.network_l2a)],
      ["Eaton Fire", f1(gap.eaton_fire.scores.network_l1c), f1(gap.eaton_fire.scores.network_l2a)]]),
     el("p", { class: "note" }, "The network's score roughly halves on the imagery the monitor uses. It is weak either way, so the mismatch does not change the decision. Two sites and one kind of change: this is a measurement, not a general rule."));
+}
+
+// ---- Three versions on unseen sites ----------------------------------------
+function renderVersions(v) {
+  const farms = v.solar.all_four_farms, cities = v.cities, guard = v.guard;
+  const names = { v1: "V1, cropland filter off", v1on: "V1, cropland filter on", v2: "V2", v3: "V3 Prithvi tiny" };
+  const f1 = (scores) => number(scores.f1, 3);
+  const minutes = (seconds) => `${Math.round(seconds / 60)} min`;
+  // The summary table: one row per version, both tracks and the guard sites side by side.
+  $("score-versions").replaceChildren(table(
+    ["Version", "Weights", "Training", "Solar farms, F1", "City building change, F1", "Eaton Fire, F1", "Control flagged"],
+    [
+      ["Detector as it stood", "none", "none", f1(farms[names.v1]), f1(cities["V1 pair mode (Milestone 2)"].all_test_pixels),
+        f1(guard.eaton_fire.V1), `${number(guard.yelabuga_control.V1.flagged_percent, 2)}%`],
+      ["Revised detector", "none", "none", f1(farms[names.v2]), f1(cities["V2 pair mode"].all_test_pixels),
+        f1(guard.eaton_fire.V2), `${number(guard.yelabuga_control.V2.flagged_percent, 2)}%`],
+      ["Prithvi, smallest size, fine-tuned", `${number(v.speed.tiny.weights / 1e6, 1)} million`,
+        `${minutes(v.training.solar.training_seconds)} a test`, win(f1(farms[names.v3])), win(f1(cities["V3 Prithvi tiny"].all_test_pixels)),
+        f1(guard.eaton_fire["V3 Prithvi tiny (solar weights)"]), `${number(guard.yelabuga_control["V3 Prithvi tiny (solar weights)"].flagged_percent, 2)}%`],
+    ]));
+  $("score-versions-note").textContent =
+    `Solar farms: all pixels of four unseen farms. The detector as it stood is shown with its better setting; as it runs at the monitored sites it scored ${f1(farms[names.v1on])}. `
+    + `City building change: the 10 test cities of the OSCD benchmark, where the detectors are cut down to two pictures and Prithvi was fine-tuned on the benchmark's training cities. `
+    + `The small network of the earlier experiment scored ${f1(cities["Small network (Milestone 2)"].all_test_pixels)} there. `
+    + `At the fire and the control, Prithvi is the version trained on solar farms. Training ran on four processor cores with no graphics card and cost nothing.`;
+
+  const row = (label, s) => [label, number(s.precision, 3), number(s.recall, 3), f1(s), percent(s.false_positive_rate, 2),
+    `${number(s.hit_hectares)} ha`];
+  $("score-farms").replaceChildren(table(
+    ["Version", "Precision", "Recall", "F1", "False alarms", "Found"],
+    [row("Detector as it stood, as run at the monitored sites", farms[names.v1on]),
+     row("Detector as it stood, crop field filter off", farms[names.v1]),
+     row("Revised detector", farms[names.v2]),
+     row("Prithvi, smallest size, fine-tuned", farms[names.v3]).map((cell, i) => i === 3 ? win(cell) : cell)]));
+  const scarlet = v.solar.farms.solar_test_west_1.versions;
+  $("score-farms-note").textContent =
+    `Four farms in Texas and California, ${number(Object.values(v.solar.farms).reduce((sum, farm) => sum + farm.outline_hectares, 0))} hectares of panels in all. `
+    + `Most false alarms are at one farm in Fresno County, where the revised detector and Prithvi each flag about ${number(Math.round((scarlet[names.v2].false_alarm_hectares + scarlet[names.v3].false_alarm_hectares) / 200) * 100)} hectares outside the outline. `
+    + `Whether that ground is later building not yet in the database or changed farmland has not been checked, so it counts against them. `
+    + `A network trained on solar farm outlines learns solar farms: this is no score for buildings or for a monitored site.`;
 }
 
 // ---- Validation sites ----------------------------------------------------

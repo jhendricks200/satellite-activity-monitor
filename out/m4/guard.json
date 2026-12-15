@@ -1,0 +1,87 @@
+{
+ "yelabuga_control": {
+  "V1": {
+   "flagged_percent": 0.1,
+   "seconds": 1.1
+  },
+  "V2": {
+   "flagged_percent": 0.4,
+   "seconds": 1.2
+  },
+  "V3 Prithvi tiny (solar weights)": {
+   "flagged_percent": 0.01,
+   "seconds": 0.3
+  }
+ },
+ "eaton_fire": {
+  "V1": {
+   "flagged_percent": 12.45,
+   "seconds": 54.9,
+   "precision": 0.992,
+   "recall": 0.7,
+   "f1": 0.821,
+   "false_positive_rate": 0.0012,
+   "hit_hectares": 3970.0,
+   "false_alarm_hectares": 32.5,
+   "missed_hectares": 1700.6
+  },
+  "V2": {
+   "flagged_percent": 12.01,
+   "seconds": 34.4,
+   "precision": 0.987,
+   "recall": 0.672,
+   "f1": 0.8,
+   "false_positive_rate": 0.0019,
+   "hit_hectares": 3812.7,
+   "false_alarm_hectares": 49.5,
+   "missed_hectares": 1857.9
+  },
+  "V3 Prithvi tiny (solar weights)": {
+   "flagged_percent": 0.02,
+   "seconds": 6.0,
+   "precision": 1.0,
+   "recall": 0.001,
+   "f1": 0.002,
+   "false_positive_rate": 0.0,
+   "hit_hectares": 5.6,
+   "false_alarm_hectares": 0.0,
+   "missed_hectares": 5665.0
+  }
+ },
+ "palisades_fire": {
+  "V1": {
+   "flagged_percent": 20.26,
+   "seconds": 53.9,
+   "precision": 0.96,
+   "recall": 0.697,
+   "f1": 0.807,
+   "false_positive_rate": 0.0114,
+   "hit_hectares": 6611.8,
+   "false_alarm_hectares": 278.8,
+   "missed_hectares": 2875.2
+  },
+  "V2": {
+   "flagged_percent": 18.71,
+   "seconds": 34.3,
+   "precision": 0.95,
+   "recall": 0.637,
+   "f1": 0.763,
+   "false_positive_rate": 0.013,
+   "hit_hectares": 6045.6,
+   "false_alarm_hectares": 319.2,
+   "missed_hectares": 3441.4
+  },
+  "V3 Prithvi tiny (solar weights)": {
+   "flagged_percent": 0.17,
+   "seconds": 5.4,
+   "precision": 1.0,
+   "recall": 0.006,
+   "f1": 0.012,
+   "false_positive_rate": 0.0,
+   "hit_hectares": 59.0,
+   "false_alarm_hectares": 0.0,
+   "missed_hectares": 9428.0
+  }
+ },
+ "peak_memory_gb": 6.0
+}

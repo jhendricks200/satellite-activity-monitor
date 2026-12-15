@@ -1265,6 +1265,791 @@
    }
   }
  },
+ "versions": {
+  "solar": {
+   "farms": {
+    "solar_test_east_1": {
+     "name": "Orion III Solar Project, Milam County, TX",
+     "outline_hectares": 1104.3,
+     "site_hectares": 11928,
+     "left_out_hectares": 8.0,
+     "months_used": 82,
+     "scenes_used": 573,
+     "versions": {
+      "V1, cropland filter on": {
+       "precision": 0.138,
+       "recall": 0.0,
+       "f1": 0.001,
+       "false_positive_rate": 0.0002,
+       "hit_hectares": 0.3,
+       "false_alarm_hectares": 1.9,
+       "missed_hectares": 1104.2,
+       "seconds": 14.0,
+       "hits_dated_2022_to_2024": 0.0
+      },
+      "V1, cropland filter off": {
+       "precision": 0.461,
+       "recall": 0.175,
+       "f1": 0.253,
+       "false_positive_rate": 0.0209,
+       "hit_hectares": 193.1,
+       "false_alarm_hectares": 225.8,
+       "missed_hectares": 911.4,
+       "seconds": 13.6,
+       "hits_dated_2022_to_2024": 0.035
+      },
+      "V2": {
+       "precision": 0.556,
+       "recall": 0.036,
+       "f1": 0.068,
+       "false_positive_rate": 0.0029,
+       "hit_hectares": 39.8,
+       "false_alarm_hectares": 31.9,
+       "missed_hectares": 1064.7,
+       "seconds": 11.5,
+       "hits_dated_2022_to_2024": 0.69
+      },
+      "V3 Prithvi tiny": {
+       "precision": 0.912,
+       "recall": 0.858,
+       "f1": 0.884,
+       "false_positive_rate": 0.0084,
+       "hit_hectares": 947.4,
+       "false_alarm_hectares": 91.1,
+       "missed_hectares": 157.1,
+       "seconds": 1.7
+      },
+      "V3 Prithvi tiny (OSCD weights, cross check)": {
+       "precision": 0.01,
+       "recall": 0.0,
+       "f1": 0.0,
+       "false_positive_rate": 0.0022,
+       "hit_hectares": 0.2,
+       "false_alarm_hectares": 23.4,
+       "missed_hectares": 1104.3,
+       "seconds": 1.7
+      }
+     }
+    },
+    "solar_test_east_2": {
+     "name": "Mockingbird Solar Center, Lamar County, TX",
+     "outline_hectares": 961.4,
+     "site_hectares": 7463,
+     "left_out_hectares": 0.0,
+     "months_used": 79,
+     "scenes_used": 564,
+     "versions": {
+      "V1, cropland filter on": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "false_positive_rate": 0.0004,
+       "hit_hectares": 0.0,
+       "false_alarm_hectares": 2.4,
+       "missed_hectares": 961.8,
+       "seconds": 7.7,
+       "hits_dated_2022_to_2024": null
+      },
+      "V1, cropland filter off": {
+       "precision": 0.237,
+       "recall": 0.014,
+       "f1": 0.027,
+       "false_positive_rate": 0.0067,
+       "hit_hectares": 13.5,
+       "false_alarm_hectares": 43.7,
+       "missed_hectares": 948.3,
+       "seconds": 7.6,
+       "hits_dated_2022_to_2024": 0.085
+      },
+      "V2": {
+       "precision": 0.661,
+       "recall": 0.112,
+       "f1": 0.192,
+       "false_positive_rate": 0.0085,
+       "hit_hectares": 108.0,
+       "false_alarm_hectares": 55.4,
+       "missed_hectares": 853.8,
+       "seconds": 6.7,
+       "hits_dated_2022_to_2024": 0.97
+      },
+      "V3 Prithvi tiny": {
+       "precision": 0.884,
+       "recall": 0.741,
+       "f1": 0.806,
+       "false_positive_rate": 0.0144,
+       "hit_hectares": 712.6,
+       "false_alarm_hectares": 93.9,
+       "missed_hectares": 249.3,
+       "seconds": 0.9
+      },
+      "V3 Prithvi tiny (OSCD weights, cross check)": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "false_positive_rate": 0.002,
+       "hit_hectares": 0.0,
+       "false_alarm_hectares": 12.8,
+       "missed_hectares": 961.8,
+       "seconds": 0.9
+      }
+     }
+    },
+    "solar_test_west_1": {
+     "name": "Scarlet Solar (CA), Fresno County, CA",
+     "outline_hectares": 1062.2,
+     "site_hectares": 4644,
+     "left_out_hectares": 519.2,
+     "months_used": 82,
+     "scenes_used": 744,
+     "versions": {
+      "V1, cropland filter on": {
+       "precision": 0.567,
+       "recall": 0.221,
+       "f1": 0.318,
+       "false_positive_rate": 0.0587,
+       "hit_hectares": 235.2,
+       "false_alarm_hectares": 179.7,
+       "missed_hectares": 827.3,
+       "seconds": 5.2,
+       "hits_dated_2022_to_2024": 0.441
+      },
+      "V1, cropland filter off": {
+       "precision": 0.555,
+       "recall": 0.221,
+       "f1": 0.317,
+       "false_positive_rate": 0.0615,
+       "hit_hectares": 235.2,
+       "false_alarm_hectares": 188.2,
+       "missed_hectares": 827.3,
+       "seconds": 5.6,
+       "hits_dated_2022_to_2024": 0.441
+      },
+      "V2": {
+       "precision": 0.521,
+       "recall": 0.772,
+       "f1": 0.622,
+       "false_positive_rate": 0.2459,
+       "hit_hectares": 820.3,
+       "false_alarm_hectares": 753.1,
+       "missed_hectares": 242.1,
+       "seconds": 4.6,
+       "hits_dated_2022_to_2024": 0.832
+      },
+      "V3 Prithvi tiny": {
+       "precision": 0.597,
+       "recall": 0.937,
+       "f1": 0.729,
+       "false_positive_rate": 0.2194,
+       "hit_hectares": 995.3,
+       "false_alarm_hectares": 672.0,
+       "missed_hectares": 67.2,
+       "seconds": 0.6
+      },
+      "V3 Prithvi tiny (OSCD weights, cross check)": {
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "false_positive_rate": 0.0144,
+       "hit_hectares": 0.0,
+       "false_alarm_hectares": 44.1,
+       "missed_hectares": 1062.4,
+       "seconds": 0.5
+      }
+     }
+    },
+    "solar_test_west_2": {
+     "name": "Hecate Energy Frye Solar, LLC, Swisher County, TX",
+     "outline_hectares": 1014.3,
+     "site_hectares": 5414,
+     "left_out_hectares": 0.0,
+     "months_used": 82,
+     "scenes_used": 1146,
+     "versions": {
+      "V1, cropland filter on": {
+       "precision": 0.261,
+       "recall": 0.015,
+       "f1": 0.028,
+       "false_positive_rate": 0.0096,
+       "hit_hectares": 14.9,
+       "false_alarm_hectares": 42.3,
+       "missed_hectares": 1000.4,
+       "seconds": 5.9,
+       "hits_dated_2022_to_2024": 0.018
+      },
+      "V1, cropland filter off": {
+       "precision": 0.204,
+       "recall": 0.231,
+       "f1": 0.217,
+       "false_positive_rate": 0.2076,
+       "hit_hectares": 234.2,
+       "false_alarm_hectares": 912.9,
+       "missed_hectares": 781.1,
+       "seconds": 5.8,
+       "hits_dated_2022_to_2024": 0.027
+      },
+      "V2": {
+       "precision": 0.259,
+       "recall": 0.042,
+       "f1": 0.072,
+       "false_positive_rate": 0.0276,
+       "hit_hectares": 42.4,
+       "false_alarm_hectares": 121.4,
+       "missed_hectares": 972.9,
+       "seconds": 5.1,
+       "hits_dated_2022_to_2024": 0.782
+      },
+      "V3 Prithvi tiny": {
+       "precision": 0.908,
+       "recall": 0.947,
+       "f1": 0.927,
+       "false_positive_rate": 0.0221,
+       "hit_hectares": 961.1,
+       "false_alarm_hectares": 97.2,
+       "missed_hectares": 54.2,
+       "seconds": 0.7
+      },
+      "V3 Prithvi tiny (OSCD weights, cross check)": {
+       "precision": 0.003,
+       "recall": 0.0,
+       "f1": 0.0,
+       "false_positive_rate": 0.0016,
+       "hit_hectares": 0.0,
+       "false_alarm_hectares": 6.8,
+       "missed_hectares": 1015.3,
+       "seconds": 0.7
+      }
+     }
+    }
+   },
+   "all_four_farms": {
+    "V1, cropland filter on": {
+     "precision": 0.525,
+     "recall": 0.06,
+     "f1": 0.108,
+     "false_positive_rate": 0.0091,
+     "hit_hectares": 250.4,
+     "false_alarm_hectares": 226.3,
+     "missed_hectares": 3893.7
+    },
+    "V1, cropland filter off": {
+     "precision": 0.33,
+     "recall": 0.163,
+     "f1": 0.218,
+     "false_positive_rate": 0.0553,
+     "hit_hectares": 676.0,
+     "false_alarm_hectares": 1370.6,
+     "missed_hectares": 3468.1
+    },
+    "V2": {
+     "precision": 0.512,
+     "recall": 0.244,
+     "f1": 0.33,
+     "false_positive_rate": 0.0388,
+     "hit_hectares": 1010.6,
+     "false_alarm_hectares": 961.8,
+     "missed_hectares": 3133.5
+    },
+    "V3 Prithvi tiny": {
+     "precision": 0.791,
+     "recall": 0.873,
+     "f1": 0.83,
+     "false_positive_rate": 0.0385,
+     "hit_hectares": 3616.3,
+     "false_alarm_hectares": 954.3,
+     "missed_hectares": 527.7
+    },
+    "V3 Prithvi tiny (OSCD weights, cross check)": {
+     "precision": 0.003,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_positive_rate": 0.0035,
+     "hit_hectares": 0.2,
+     "false_alarm_hectares": 87.2,
+     "missed_hectares": 4143.8
+    }
+   },
+   "weights_fingerprints": {
+    "V3 Prithvi tiny": "1a93c47e266d5d0f",
+    "V3 Prithvi tiny (OSCD weights, cross check)": "7769dc99a687d4c4"
+   },
+   "peak_memory_gb": 3.3
+  },
+  "cities": {
+   "V2 pair mode": {
+    "cities": {
+     "brasilia": {
+      "precision": 0.146,
+      "recall": 0.03,
+      "f1": 0.049,
+      "false_positive_rate": 0.0046,
+      "hit_hectares": 1.6,
+      "false_alarm_hectares": 9.1,
+      "missed_hectares": 50.9
+     },
+     "montpellier": {
+      "precision": 0.204,
+      "recall": 0.038,
+      "f1": 0.065,
+      "false_positive_rate": 0.0109,
+      "hit_hectares": 5.0,
+      "false_alarm_hectares": 19.6,
+      "missed_hectares": 125.5
+     },
+     "norcia": {
+      "precision": 0.008,
+      "recall": 0.083,
+      "f1": 0.014,
+      "false_positive_rate": 0.1425,
+      "hit_hectares": 1.0,
+      "false_alarm_hectares": 130.5,
+      "missed_hectares": 11.2
+     },
+     "rio": {
+      "precision": 0.273,
+      "recall": 0.148,
+      "f1": 0.192,
+      "false_positive_rate": 0.0238,
+      "hit_hectares": 12.7,
+      "false_alarm_hectares": 33.7,
+      "missed_hectares": 72.9
+     },
+     "saclay_w": {
+      "precision": 0.006,
+      "recall": 0.16,
+      "f1": 0.012,
+      "false_positive_rate": 0.2947,
+      "hit_hectares": 8.0,
+      "false_alarm_hectares": 1280.8,
+      "missed_hectares": 42.2
+     },
+     "valencia": {
+      "precision": 0.006,
+      "recall": 0.07,
+      "f1": 0.01,
+      "false_positive_rate": 0.0562,
+      "hit_hectares": 0.7,
+      "false_alarm_hectares": 122.0,
+      "missed_hectares": 9.0
+     },
+     "dubai": {
+      "precision": 0.686,
+      "recall": 0.008,
+      "f1": 0.016,
+      "false_positive_rate": 0.0004,
+      "hit_hectares": 4.0,
+      "false_alarm_hectares": 1.8,
+      "missed_hectares": 482.9
+     },
+     "lasvegas": {
+      "precision": 0.843,
+      "recall": 0.033,
+      "f1": 0.064,
+      "false_positive_rate": 0.0005,
+      "hit_hectares": 15.0,
+      "false_alarm_hectares": 2.8,
+      "missed_hectares": 437.7
+     },
+     "milano": {
+      "precision": 0.184,
+      "recall": 0.14,
+      "f1": 0.159,
+      "false_positive_rate": 0.005,
+      "hit_hectares": 3.4,
+      "false_alarm_hectares": 14.9,
+      "missed_hectares": 20.8
+     },
+     "chongqing": {
+      "precision": 0.684,
+      "recall": 0.174,
+      "f1": 0.277,
+      "false_positive_rate": 0.0063,
+      "hit_hectares": 49.8,
+      "false_alarm_hectares": 23.1,
+      "missed_hectares": 236.6
+     }
+    },
+    "all_test_pixels": {
+     "precision": 0.058,
+     "recall": 0.064,
+     "f1": 0.061,
+     "false_positive_rate": 0.0561,
+     "hit_hectares": 101.0,
+     "false_alarm_hectares": 1638.3,
+     "missed_hectares": 1489.7
+    },
+    "seconds_for_ten_cities": 0.0
+   },
+   "V3 Prithvi tiny": {
+    "cities": {
+     "brasilia": {
+      "precision": 0.795,
+      "recall": 0.353,
+      "f1": 0.489,
+      "false_positive_rate": 0.0024,
+      "hit_hectares": 18.5,
+      "false_alarm_hectares": 4.8,
+      "missed_hectares": 33.9
+     },
+     "montpellier": {
+      "precision": 0.879,
+      "recall": 0.452,
+      "f1": 0.597,
+      "false_positive_rate": 0.0045,
+      "hit_hectares": 59.0,
+      "false_alarm_hectares": 8.1,
+      "missed_hectares": 71.5
+     },
+     "norcia": {
+      "precision": 0.279,
+      "recall": 0.232,
+      "f1": 0.254,
+      "false_positive_rate": 0.008,
+      "hit_hectares": 2.9,
+      "false_alarm_hectares": 7.4,
+      "missed_hectares": 9.4
+     },
+     "rio": {
+      "precision": 0.575,
+      "recall": 0.101,
+      "f1": 0.172,
+      "false_positive_rate": 0.0045,
+      "hit_hectares": 8.6,
+      "false_alarm_hectares": 6.4,
+      "missed_hectares": 76.9
+     },
+     "saclay_w": {
+      "precision": 0.346,
+      "recall": 0.115,
+      "f1": 0.173,
+      "false_positive_rate": 0.0025,
+      "hit_hectares": 5.8,
+      "false_alarm_hectares": 11.0,
+      "missed_hectares": 44.4
+     },
+     "valencia": {
+      "precision": 0.18,
+      "recall": 0.019,
+      "f1": 0.034,
+      "false_positive_rate": 0.0004,
+      "hit_hectares": 0.2,
+      "false_alarm_hectares": 0.8,
+      "missed_hectares": 9.5
+     },
+     "dubai": {
+      "precision": 0.565,
+      "recall": 0.174,
+      "f1": 0.267,
+      "false_positive_rate": 0.0148,
+      "hit_hectares": 85.0,
+      "false_alarm_hectares": 65.3,
+      "missed_hectares": 401.9
+     },
+     "lasvegas": {
+      "precision": 0.76,
+      "recall": 0.371,
+      "f1": 0.499,
+      "false_positive_rate": 0.0097,
+      "hit_hectares": 168.0,
+      "false_alarm_hectares": 53.1,
+      "missed_hectares": 284.7
+     },
+     "milano": {
+      "precision": 0.676,
+      "recall": 0.182,
+      "f1": 0.287,
+      "false_positive_rate": 0.0007,
+      "hit_hectares": 4.4,
+      "false_alarm_hectares": 2.1,
+      "missed_hectares": 19.8
+     },
+     "chongqing": {
+      "precision": 0.788,
+      "recall": 0.313,
+      "f1": 0.448,
+      "false_positive_rate": 0.0065,
+      "hit_hectares": 89.5,
+      "false_alarm_hectares": 24.0,
+      "missed_hectares": 196.9
+     }
+    },
+    "all_test_pixels": {
+     "precision": 0.707,
+     "recall": 0.278,
+     "f1": 0.399,
+     "false_positive_rate": 0.0063,
+     "hit_hectares": 441.9,
+     "false_alarm_hectares": 182.9,
+     "missed_hectares": 1148.9
+    },
+    "seconds_for_ten_cities": 7.1
+   },
+   "V3 Prithvi tiny (solar weights, cross check)": {
+    "cities": {
+     "brasilia": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0059,
+      "hit_hectares": 0.0,
+      "false_alarm_hectares": 11.6,
+      "missed_hectares": 52.4
+     },
+     "montpellier": {
+      "precision": 0.289,
+      "recall": 0.525,
+      "f1": 0.372,
+      "false_positive_rate": 0.0944,
+      "hit_hectares": 68.5,
+      "false_alarm_hectares": 169.0,
+      "missed_hectares": 62.0
+     },
+     "norcia": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0279,
+      "hit_hectares": 0.0,
+      "false_alarm_hectares": 25.5,
+      "missed_hectares": 12.3
+     },
+     "rio": {
+      "precision": 0.1,
+      "recall": 0.062,
+      "f1": 0.077,
+      "false_positive_rate": 0.0339,
+      "hit_hectares": 5.3,
+      "false_alarm_hectares": 48.0,
+      "missed_hectares": 80.2
+     },
+     "saclay_w": {
+      "precision": 0.001,
+      "recall": 0.002,
+      "f1": 0.001,
+      "false_positive_rate": 0.0354,
+      "hit_hectares": 0.1,
+      "false_alarm_hectares": 153.7,
+      "missed_hectares": 50.1
+     },
+     "valencia": {
+      "precision": 0.004,
+      "recall": 0.167,
+      "f1": 0.008,
+      "false_positive_rate": 0.1931,
+      "hit_hectares": 1.6,
+      "false_alarm_hectares": 419.1,
+      "missed_hectares": 8.1
+     },
+     "dubai": {
+      "precision": 0.527,
+      "recall": 0.316,
+      "f1": 0.395,
+      "false_positive_rate": 0.0313,
+      "hit_hectares": 153.8,
+      "false_alarm_hectares": 138.2,
+      "missed_hectares": 333.1
+     },
+     "lasvegas": {
+      "precision": 0.29,
+      "recall": 0.797,
+      "f1": 0.425,
+      "false_positive_rate": 0.1623,
+      "hit_hectares": 360.9,
+      "false_alarm_hectares": 883.9,
+      "missed_hectares": 91.8
+     },
+     "milano": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_positive_rate": 0.0007,
+      "hit_hectares": 0.0,
+      "false_alarm_hectares": 2.0,
+      "missed_hectares": 24.2
+     },
+     "chongqing": {
+      "precision": 0.3,
+      "recall": 0.566,
+      "f1": 0.392,
+      "false_positive_rate": 0.1025,
+      "hit_hectares": 162.1,
+      "false_alarm_hectares": 377.7,
+      "missed_hectares": 124.2
+     }
+    },
+    "all_test_pixels": {
+     "precision": 0.252,
+     "recall": 0.473,
+     "f1": 0.329,
+     "false_positive_rate": 0.0764,
+     "hit_hectares": 752.4,
+     "false_alarm_hectares": 2228.8,
+     "missed_hectares": 838.4
+    },
+    "seconds_for_ten_cities": 7.8
+   },
+   "V1 pair mode (Milestone 2)": {
+    "all_test_pixels": {
+     "precision": 0.058,
+     "recall": 0.063,
+     "f1": 0.06,
+     "false_positive_rate": 0.0561,
+     "hit_hectares": 100.6,
+     "false_alarm_hectares": 1637.3,
+     "missed_hectares": 1490.2
+    }
+   },
+   "Small network (Milestone 2)": {
+    "all_test_pixels": {
+     "precision": 0.355,
+     "recall": 0.408,
+     "f1": 0.38,
+     "false_positive_rate": 0.0405,
+     "hit_hectares": 649.6,
+     "false_alarm_hectares": 1181.2,
+     "missed_hectares": 941.2
+    }
+   },
+   "settings": {
+    "V2 pair mode": {
+     "f1": 0.096,
+     "threshold": 0.35,
+     "min_pixels": 0
+    },
+    "weights_fingerprints": {
+     "V3 Prithvi tiny": "7769dc99a687d4c4",
+     "V3 Prithvi tiny (solar weights, cross check)": "1a93c47e266d5d0f"
+    }
+   },
+   "peak_memory_gb": 0.8
+  },
+  "guard": {
+   "yelabuga_control": {
+    "V1": {
+     "flagged_percent": 0.1,
+     "seconds": 1.1
+    },
+    "V2": {
+     "flagged_percent": 0.4,
+     "seconds": 1.2
+    },
+    "V3 Prithvi tiny (solar weights)": {
+     "flagged_percent": 0.01,
+     "seconds": 0.3
+    }
+   },
+   "eaton_fire": {
+    "V1": {
+     "flagged_percent": 12.45,
+     "seconds": 54.9,
+     "precision": 0.992,
+     "recall": 0.7,
+     "f1": 0.821,
+     "false_positive_rate": 0.0012,
+     "hit_hectares": 3970.0,
+     "false_alarm_hectares": 32.5,
+     "missed_hectares": 1700.6
+    },
+    "V2": {
+     "flagged_percent": 12.01,
+     "seconds": 34.4,
+     "precision": 0.987,
+     "recall": 0.672,
+     "f1": 0.8,
+     "false_positive_rate": 0.0019,
+     "hit_hectares": 3812.7,
+     "false_alarm_hectares": 49.5,
+     "missed_hectares": 1857.9
+    },
+    "V3 Prithvi tiny (solar weights)": {
+     "flagged_percent": 0.02,
+     "seconds": 6.0,
+     "precision": 1.0,
+     "recall": 0.001,
+     "f1": 0.002,
+     "false_positive_rate": 0.0,
+     "hit_hectares": 5.6,
+     "false_alarm_hectares": 0.0,
+     "missed_hectares": 5665.0
+    }
+   },
+   "palisades_fire": {
+    "V1": {
+     "flagged_percent": 20.26,
+     "seconds": 53.9,
+     "precision": 0.96,
+     "recall": 0.697,
+     "f1": 0.807,
+     "false_positive_rate": 0.0114,
+     "hit_hectares": 6611.8,
+     "false_alarm_hectares": 278.8,
+     "missed_hectares": 2875.2
+    },
+    "V2": {
+     "flagged_percent": 18.71,
+     "seconds": 34.3,
+     "precision": 0.95,
+     "recall": 0.637,
+     "f1": 0.763,
+     "false_positive_rate": 0.013,
+     "hit_hectares": 6045.6,
+     "false_alarm_hectares": 319.2,
+     "missed_hectares": 3441.4
+    },
+    "V3 Prithvi tiny (solar weights)": {
+     "flagged_percent": 0.17,
+     "seconds": 5.4,
+     "precision": 1.0,
+     "recall": 0.006,
+     "f1": 0.012,
+     "false_positive_rate": 0.0,
+     "hit_hectares": 59.0,
+     "false_alarm_hectares": 0.0,
+     "missed_hectares": 9428.0
+    }
+   },
+   "peak_memory_gb": 6.0
+  },
+  "speed": {
+   "tiny": {
+    "weights": 6390459,
+    "training_step_seconds_for_8_chips": 0.59,
+    "inference_seconds_for_8_chips": 0.18
+   },
+   "100M": {
+    "weights": 88984251,
+    "training_step_seconds_for_8_chips": 5.74,
+    "inference_seconds_for_8_chips": 1.59
+   }
+  },
+  "training": {
+   "solar": {
+    "track": "solar",
+    "size": "tiny",
+    "training_chips": 393,
+    "validation_chips": 114,
+    "changed_share_of_training_pixels": 0.149,
+    "weights": 6390459,
+    "kept_epoch": 20,
+    "validation_f1": 0.892,
+    "threshold": 0.7,
+    "training_seconds": 634,
+    "weights_sha256": "1a93c47e266d5d0f3162dd3d064a6a18ea49caff308e39c80d80fc3584851ae3"
+   },
+   "oscd": {
+    "track": "oscd",
+    "size": "tiny",
+    "training_chips": 409,
+    "validation_chips": 21,
+    "changed_share_of_training_pixels": 0.025,
+    "weights": 6390459,
+    "kept_epoch": 19,
+    "validation_f1": 0.51,
+    "threshold": 0.8,
+    "training_seconds": 577,
+    "weights_sha256": "7769dc99a687d4c418cabb9164148b3c798d6272d58a1cc965bc8d4cf5793e85"
+   }
+  }
+ },
  "comparison_a": {
   "baseline_pair_mode": {
    "settings": {

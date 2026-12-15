@@ -203,4 +203,24 @@ detector found 0.4% of one and none of the other. The result is in
     python run.py solar_gemini 2019-01-01 2025-10-31
     python construction_check.py                  # scores both, filter on and off
 
-Next: decide whether to change the detector under a new frozen protocol.
+Milestone 4 then asked whether a more complex method earns its cost, under
+`docs/M4_COMPARISON_PROTOCOL.md`. Three versions were committed before four
+unseen solar farms were opened: the detector as it stood, a revised
+detector (`monitor/detect2.py`, still a per-pixel rule) and Prithvi-EO-2.0
+in its smallest size, a pretrained model from IBM, NASA and Jülich,
+fine-tuned for about ten minutes on four processor cores
+(`monitor/prithvi.py`). F1 over the four farms: 0.218, 0.330 and 0.830. On
+the OSCD city benchmark: 0.060, 0.061 and 0.399. Prithvi trained on solar
+farms finds no burn scars, so it is a specialist. The revised detector
+meets the written rule to replace the original at the monitored sites. That
+switch has not been made. Everything is in `RESULTS.md`.
+
+    python -m truth.pick_comparison <uspvdb.geojson>   # test, training and validation farms by rule
+    python comparison_data.py training                 # then: validation
+    python train_prithvi.py solar tiny                 # then: oscd tiny
+    python comparison_data.py test                     # only after every version is committed
+    python compare_construction.py track_s             # also: track_b, guard
+
+The Prithvi model and its weights are downloaded from Hugging Face into
+`data/prithvi/` on first use. The fine-tuned weights are not in the
+repository. Their fingerprints are in `models/prithvi_tiny_*.json`.

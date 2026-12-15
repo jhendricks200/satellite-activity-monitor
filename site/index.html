@@ -73,12 +73,31 @@
 
 <section id="model" class="band paper">
   <div class="section-head">
-    <h2>Why the simpler model won</h2>
+    <h2>When a bigger model earns its place</h2>
+    <p>Two experiments, each with its rules written down first. A small network trained from
+      scratch lost to the simple detector and was left out. A pretrained model from NASA and
+      IBM, fine-tuned for ten minutes, found solar farms the simple detector could not, and
+      could not see a burn scar at all.</p>
+  </div>
+  <div class="rejected">
+    <h3>Three versions, scored on sites none of them had seen</h3>
+    <p>After the detector missed two solar farms, three versions were fixed and committed
+      before the test sites were opened: the detector as it stood, a revised detector that
+      is still a per-pixel rule with no training, and Prithvi-EO-2.0, a model pretrained on
+      4.2 million satellite samples, in its smallest size and fine-tuned on 24 other solar
+      farms. Solar farms and city building change are separate tests.</p>
+    <div id="score-versions"></div>
+    <p class="note" id="score-versions-note"></p>
+    <p>Prithvi wins the solar test by a wide margin and is the cheapest to run once
+      trained, because it needs two summer pictures where the detectors need six years of
+      them. Its cost is labelled data: official outlines of 24 farms. Trained on solar farms
+      it finds no burn scars, so under the rule written beforehand it is a specialist and
+      is not used at the monitored sites. The revised detector meets the rule to replace
+      the original there. That switch has not been made on this page yet.</p>
+    <h3>The earlier experiment: why the simpler model won</h3>
     <p>A trained neural network outperformed the baseline on an academic benchmark. On an
       independent wildfire evaluation, the baseline achieved 0.821 F1 against the network's
       0.161. The network was excluded from deployment.</p>
-  </div>
-  <div class="rejected">
     <p>The network is a small Siamese model trained on OSCD, a public benchmark of Sentinel-2
       image pairs labelled for urban change. The rule for using it was written down before
       any score was seen: it had to beat the simpler detector at a blind site and flag no
@@ -157,13 +176,24 @@
         rescue it.</p>
     </article>
 
+    <article class="card measured wide">
+      <p class="card-tag">Measured</p>
+      <h3>Solar farm construction, three versions on four unseen farms</h3>
+      <p>The second and third largest solar farms of 2024 on each side of the country,
+        picked by rule. Each version's code, settings and weights were committed before
+        the farms' imagery was read.</p>
+      <div id="score-farms"></div>
+      <p class="note" id="score-farms-note"></p>
+    </article>
+
     <article class="card unmeasured wide">
       <p class="card-tag">Not yet measured</p>
       <h3>Construction and strike damage at the monitored sites</h3>
       <p>These are what the monitor is for, and nobody publishes ground truth for sites like
         Alabuga or Tuapse. The wildfire scores show the method finds and dates one kind of
-        change. The solar farm test shows it misses another. Neither is a score for a
-        monitored site.</p>
+        change. The solar farm tests show it misses another, and that a model trained on
+        labelled examples can find it. There are no labelled examples of missile plants or
+        refineries to train on. None of these is a score for a monitored site.</p>
       <p>What the two tests mean for reading the monitor. The detector rarely flags ground
         that did not change, and it misses construction that leaves the colour ratios close
         to where they were. An area flagged at a monitored site is therefore more likely to

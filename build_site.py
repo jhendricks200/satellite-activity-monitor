@@ -175,6 +175,15 @@ def main():
         "checked": [build_checked(k, sites) for k in CHECKED],
         # Written by construction_check.py: both solar sites, with the cropland filter on and off.
         "construction": json.loads(Path("out/construction/results.json").read_text()),
+        # Written by compare_construction.py and train_prithvi.py: three versions on unseen sites.
+        "versions": {
+            "solar": json.loads(Path("out/m4/track_s.json").read_text()),
+            "cities": json.loads(Path("out/m4/track_b.json").read_text()),
+            "guard": json.loads(Path("out/m4/guard.json").read_text()),
+            "speed": json.loads(Path("out/m4/speed.json").read_text()),
+            "training": {track: {k: v for k, v in json.loads(Path(f"models/prithvi_tiny_{track}.json").read_text()).items()
+                                 if k != "epochs"} for track in ("solar", "oscd")},
+        },
         "comparison_a": json.loads(Path("out/m2/comparison_a.json").read_text()),
         "comparison_b": json.loads(Path("out/m2/comparison_b.json").read_text()),
         "reflectance_gap": json.loads(Path("out/m2/reflectance_gap.json").read_text()),

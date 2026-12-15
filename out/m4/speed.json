@@ -1,0 +1,12 @@
+{
+ "tiny": {
+  "weights": 6390459,
+  "training_step_seconds_for_8_chips": 0.59,
+  "inference_seconds_for_8_chips": 0.18
+ },
+ "100M": {
+  "weights": 88984251,
+  "training_step_seconds_for_8_chips": 5.74,
+  "inference_seconds_for_8_chips": 1.59
+ }
+}
