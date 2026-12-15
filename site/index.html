@@ -24,13 +24,23 @@
 <main id="top">
 
 <section class="cover">
-  <p class="kicker">Facility Change Monitor, on free Sentinel-2 imagery</p>
-  <h1>Satellite Change Detection</h1>
-  <p class="lede">Detecting physical changes in satellite imagery, estimating when they
-    occurred and tracing each finding back to its original source.</p>
-  <p class="caveat">Imagery shows change on the ground. It does not show intent. What a
-    facility is comes from the published reporting cited beside it.</p>
-  <div class="tiles" id="tiles"></div>
+  <div class="cover-top">
+    <div class="cover-text">
+      <h1>Satellite Change Detection</h1>
+      <p class="lede">Detecting physical changes in satellite imagery, estimating when they
+        occurred and tracing each finding back to its original source.</p>
+      <p class="caveat"><mark>Imagery shows change on the ground. It does not show intent.</mark> What a
+        facility is comes from the published reporting cited beside it.</p>
+      <p class="cover-readout" id="cover-readout"></p>
+      <ul class="legend">
+        <li><span class="swatch new"></span><span id="cover-new">Began since the previous picture</span></li>
+        <li><span class="swatch earlier"></span>Began earlier</li>
+      </ul>
+      <p class="cover-next"><a href="#monitor">Step through the years and the other sites</a></p>
+    </div>
+    <figure class="viewer cover-viewer" id="cover-viewer"></figure>
+  </div>
+  <dl class="facts" id="tiles"></dl>
 </section>
 
 <section id="monitor" class="band">

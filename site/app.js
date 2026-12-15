@@ -84,15 +84,33 @@ function renderTiles(data) {
   const solarRuns = [farms["V3 Prithvi tiny"].f1, farms["V4 Prithvi 100M"].f1,
     ...Object.values(data.versions.on_card).map((run) => run.track_s.all_test_pixels["own weights"].f1)];
   const tiles = [
-    [`${number(site.flagged_hectares)} ha`, `of lasting change detected at Alabuga since ${site.before.month.slice(0, 4)}, from ${number(site.scenes_used)} satellite scenes`],
+    [number(site.scenes_used), `satellite scenes of Alabuga read since ${site.before.month.slice(0, 4)}. ${number(site.flagged_hectares)} ha of lasting change detected by ${monthName(site.last_month)}`],
     [number(eaton.truth_check.f1, 2), "F1 at a blind wildfire test, scored against the official perimeter"],
     [`${number(control.flagged_percent, 2)}%`, "of the control area flagged as changed"],
     ["Rejected", `A trained neural network scored F1 ${number(network.f1, 2)} at the same blind test, so it was left out`],
     [`${number(desert.flagged_hectares)} ha`, "flagged at a desert site where the pictures show new buildings. A known miss, kept on the page"],
     [`${number(Math.min(...solarRuns), 2)} to ${number(Math.max(...solarRuns), 2)}`, `F1 on four unseen solar farms across ${solarRuns.length} training runs of a fine-tuned NASA and IBM model. The simple detector found ${percent(orion.recall, 1)} of the first farm tested and scored ${number(farms["V1, cropland filter off"].f1, 2)} here`],
   ];
-  $("tiles").replaceChildren(...tiles.map(([big, what, extra]) =>
-    el("div", { class: `tile ${extra || ""}` }, el("span", { class: "big" }, big), el("span", { class: "what" }, what))));
+  $("tiles").replaceChildren(...tiles.map(([big, what]) =>
+    el("div", { class: "fact" }, el("dt", {}, big), el("dd", {}, what))));
+}
+
+// The first screen leads with the proof: the first monitored site, its reference picture
+// against the latest picture from the same month of the year.
+function renderCover(site) {
+  const sameMonth = site.frames.filter((frame) => frame.month.slice(5) === site.before.month.slice(5));
+  const frame = sameMonth[sameMonth.length - 1] || site.frames[site.frames.length - 1];
+  const viewer = makeViewer($("cover-viewer"), site.size, ["change"]);
+  viewer.show({
+    beforeImage: site.before.image, beforeLabel: monthName(site.before.month),
+    afterImage: frame.image, afterLabel: monthName(frame.month),
+    layerImages: { change: frame.overlay },
+    alt: `Satellite pictures of ${site.name}: ${monthName(site.before.month)} and ${monthName(frame.month)}`,
+  });
+  const previous = site.frames[site.frames.indexOf(frame) - 1];
+  if (previous) $("cover-new").textContent = `Began since ${monthName(previous.month)}`;
+  $("cover-readout").replaceChildren(el("strong", {}, `${number(frame.hectares_so_far, 1)} hectares`),
+    ` changed at ${site.name.split(",")[0]} by ${monthName(frame.month)} (estimated)`);
 }
 
 // ---- Monitored sites -----------------------------------------------------
@@ -399,6 +417,7 @@ function renderChecked(sites) {
 
 fetch("data.json").then((response) => response.json()).then((data) => {
   renderTiles(data);
+  renderCover(data.monitored[0]);
   renderMonitored(data.monitored);
   renderScorecard(data);
   renderChecked(data.checked);
