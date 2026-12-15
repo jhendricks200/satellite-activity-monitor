@@ -55,8 +55,10 @@ def load_composites(key, site, start, end):
         ids_path.write_text(json.dumps(ids))
         return ids
 
-    # Months are independent, so several are read at once.
-    with ThreadPoolExecutor(12) as pool:
+    # Months are independent, so several are read at once: fewer on large
+    # sites, where each month holds more in memory.
+    workers = max(2, min(12, 10_000_000 // (grid["width"] * grid["height"])))
+    with ThreadPoolExecutor(workers) as pool:
         results = pool.map(lambda kv: (kv[0], build_month(*kv)), sorted(by_month.items()))
     used = {month: ids for month, ids in results if ids}
 

@@ -76,5 +76,35 @@
     ],
     "cropland_filter": false,
     "truth_hectares": 9489.1
+  },
+  "eaton_fire": {
+    "name": "Eaton Fire, Altadena, California (blind civilian check with ground truth)",
+    "what": "Blind validation site for milestone 2. A wildfire with an official mapped perimeter and a known start date (7 January 2025 local time). Chosen and frozen before any detector was run on it. Settings are copied from the Palisades site without change.",
+    "validation": true,
+    "lon": -118.09,
+    "lat": 34.2,
+    "bbox": [
+      -118.2,
+      34.13,
+      -117.98,
+      34.27
+    ],
+    "reference": [
+      "2022-01",
+      "2024-12"
+    ],
+    "skip_months": [],
+    "cropland_filter": false,
+    "truth": "truth/eaton_perimeter.geojson",
+    "truth_month": "2025-01",
+    "truth_hectares": 5674.1,
+    "sources": [
+      {
+        "title": "WFIGS Interagency Fire Perimeters, incident 2025-CALAC-009087 (14,021 acres = 5,674.1 hectares, discovered 2025-01-08 02:18 UTC)",
+        "by": "National Interagency Fire Center",
+        "date": "2025-01",
+        "url": "https://data-nifc.opendata.arcgis.com/datasets/nifc::wfigs-interagency-fire-perimeters/about"
+      }
+    ]
   }
 }

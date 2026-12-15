@@ -1,0 +1,23 @@
+{
+ "f1": 0.48,
+ "epoch": 4,
+ "threshold": 0.9,
+ "trained_on": [
+  "aguasclaras",
+  "bercy",
+  "bordeaux",
+  "paris",
+  "rennes",
+  "saclay_e",
+  "abudhabi",
+  "cupertino",
+  "pisa",
+  "beihai",
+  "beirut",
+  "mumbai"
+ ],
+ "held_back": [
+  "nantes",
+  "hongkong"
+ ]
+}

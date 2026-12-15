@@ -19,5 +19,7 @@ def monthly_composites(scenes_by_month):
             continue
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", RuntimeWarning)  # all-NaN pixels stay NaN
-            out[month] = np.nanmedian(np.stack(scenes), axis=0)
+            # One band at a time, so the working copy stays small on large sites.
+            bands = [np.nanmedian(np.stack([s[b] for s in scenes]), axis=0) for b in range(scenes[0].shape[0])]
+        out[month] = np.stack(bands)
     return out

@@ -86,3 +86,158 @@ What this shows:
    checks against the published construction windows have not been done.
 3. **Scene IDs listed: pass.** See `out/<site>/summary.json`.
 4. **Tests: pass.** Thirteen of thirteen.
+
+# Milestone 2
+
+The evaluation protocol is in `docs/M2_PROTOCOL.md` and was frozen in commit
+d7fc9fb, before any detector was run on the OSCD test pairs or on the Eaton
+Fire site. Everything below follows it. Raw numbers are in `out/m2/`.
+
+**Outcome: the baseline ships alone. The network is a negative result.** It
+wins on the benchmark it was trained for and loses clearly on this project's
+task. Both halves are reported.
+
+## Comparison A: OSCD test pairs (the network's home ground)
+
+Ten test cities, all pixels counted together.
+
+| Method | Precision | Recall | F1 | False positive rate |
+|---|---|---|---|---|
+| Network | 0.355 | 0.408 | 0.380 | 4.05% |
+| Baseline, pair mode | 0.058 | 0.063 | 0.060 | 5.61% |
+
+Settings, fixed before the test pairs were opened: the network is the epoch
+4 weights with decision threshold 0.9 (F1 0.48 on the two held-back
+training cities); the baseline's threshold is 0.35 with no blob filter (F1
+0.094 on the 14 training pairs).
+
+What this shows:
+
+- The network beats the cut-down baseline by a wide margin here. The pair
+  mode baseline is close to useless on OSCD: the two pictures of a pair are
+  taken in different seasons, so vegetation indices shift almost everywhere,
+  and without a history it cannot tell season from change.
+- The network's own score is modest. The OSCD authors report F1 0.579 for
+  this design with all 13 bands and 0.489 with three (Daudt, Le Saux and
+  Boulch 2018, Table 1). This run reaches 0.380 with six bands, a smaller
+  version of the design (860,849 weights), 50 epochs on four processor cores and no
+  tuning beyond the frozen protocol.
+- Training did not go well and that is left as it happened: the best score
+  on the held-back cities came at epoch 4 of 50 and never improved, while
+  the training loss kept falling. The best threshold also sat at the top
+  of the allowed range (0.9). Both point to a network that fits its
+  training cities more than it learns change in general.
+
+Per city:
+
+| City | Network F1 | Baseline pair mode F1 |
+|---|---|---|
+| brasilia | 0.441 | 0.049 |
+| montpellier | 0.758 | 0.064 |
+| norcia | 0.106 | 0.014 |
+| rio | 0.398 | 0.192 |
+| saclay_w | 0.062 | 0.012 |
+| valencia | 0.050 | 0.010 |
+| dubai | 0.334 | 0.016 |
+| lasvegas | 0.658 | 0.062 |
+| milano | 0.475 | 0.156 |
+| chongqing | 0.333 | 0.277 |
+
+## Comparison B: this project's sites (the baseline's home ground)
+
+The full baseline reads the monthly series. The network is given the
+baseline's own before and after median pictures.
+
+| Site | Method | Precision | Recall | F1 | False positive rate | Share of site flagged |
+|---|---|---|---|---|---|---|
+| Eaton Fire (blind) | Full baseline | 0.992 | 0.700 | 0.821 | 0.12% | 12.45% |
+| Eaton Fire (blind) | Network | 0.849 | 0.089 | 0.161 | 0.34% | 1.85% |
+| Palisades Fire (not blind for the baseline) | Full baseline | 0.960 | 0.697 | 0.807 | 1.14% | 20.26% |
+| Palisades Fire (not blind for the baseline) | Network | 0.851 | 0.094 | 0.170 | 0.64% | 3.09% |
+| Yelabuga town (no-change control) | Full baseline | | | | | 0.10% |
+| Yelabuga town (no-change control) | Network | | | | | 0.65% |
+
+Decision rule, applied as frozen:
+
+1. Network F1 at the Eaton Fire higher than the full baseline's? No:
+   0.161 against 0.821.
+2. Network flags no larger a share of the control? No: 0.65% against
+   0.10%.
+
+Both fail, so the baseline ships alone.
+
+What this shows:
+
+- At the blind site the full baseline held up: precision 0.992, recall
+  0.700, F1 0.821, with the Palisades settings unchanged. Of its correct
+  pixels, 71.5% carry an estimated change month of January 2025, the month
+  of the confirmed event date, and 89% carry January or February.
+- The network finds about 9% of each burn. What it does flag is mostly
+  right (precision about 0.85). It was trained on urban growth, and a burn
+  scar is not what its training data calls change. On the Eaton map its
+  hits are scattered patches of burned hillside along the foot of the
+  mountains. It flags almost nothing in the burned streets of Altadena, so
+  it is not simply picking out destroyed buildings.
+- The Eaton site is in the same region and the same week as Palisades. It
+  shows the settings carry to new ground. It does not show they carry to
+  another climate or season.
+
+## Reflectance gap test
+
+One clear pass before each fire and one after, each read as Level-1C (top of
+atmosphere, like OSCD) and as Level-2A (surface reflectance, like the
+monitor).
+
+| Site | Method | Level-1C F1 | Level-2A F1 | Change |
+|---|---|---|---|---|
+| Palisades Fire | Network | 0.198 | 0.106 | -0.092 |
+| Palisades Fire | Baseline, pair mode | 0.814 | 0.701 | -0.113 |
+| Eaton Fire | Network | 0.228 | 0.111 | -0.117 |
+| Eaton Fire | Baseline, pair mode | 0.621 | 0.693 | +0.072 |
+
+Passes used: Palisades S2A_11SLT_20250102_0_L2A and S2B_11SLT_20250308_0_L2A;
+Eaton S2B_11SLT_20241218_0_L2A and S2C_11SLT_20250303_0_L2A. All four were
+fully clear over the site. Precision, recall and false positive rates for
+every cell are in `out/m2/reflectance_gap.json`.
+
+Median reflectance over the Palisades site, before pass, Level-1C against
+Level-2A: blue 0.099 against 0.024, red 0.060 against 0.040,
+near-infrared 0.136 against 0.149, shortwave infrared 0.126 against
+0.141. The gap is large in the visible bands, where the atmosphere
+scatters most, and small in the infrared.
+
+What this shows:
+
+- For the network the gap is real and it hurts: F1 falls by about half at
+  both sites when it is fed surface reflectance in place of the
+  top-of-atmosphere imagery it was trained on (0.198 to 0.106 and 0.228 to
+  0.111). Both scores are low either way, so the gap is not what decides
+  comparison B.
+- For the index baseline the sign differs by site (down 0.113 at Palisades,
+  up 0.072 at Eaton), so two sites give no general answer. The Palisades
+  drop has a specific cause: with surface reflectance, 3,227 of its 3,745
+  false-alarm hectares lie on open ocean, where reflectance is near zero and
+  index ratios swing on noise. The full baseline does not show this,
+  because its spread test absorbs noisy pixels.
+- This is two sites, two passes each, one kind of change. It measures the
+  gap for fire scars in southern California in winter and nothing wider.
+
+## Changes made after seeing scores
+
+No setting was changed after its score was seen. The network's weights,
+both methods' thresholds, the site settings and the decision rule were all
+fixed before the scores they produced.
+
+Things done after the protocol was frozen, for the record:
+
+- After the reflectance gap scores were seen, one extra count was run to
+  explain the Palisades result: how many false-alarm hectares lie on water.
+  It changes no score and is reported above.
+- Before the Eaton site was scored, the code that reads and combines passes
+  was changed to use less memory (16-bit scenes, medians one band at a
+  time, fewer months read at once on large sites). The first Eaton run had
+  been stopped by the machine for lack of memory before producing any
+  result. Monthly pictures built earlier for other sites were not rebuilt.
+- The protocol does not name a source for Level-1C imagery. Google's public
+  Sentinel-2 bucket was used, because the Level-1C bucket behind Earth
+  Search charges the reader.

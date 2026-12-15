@@ -1,0 +1,178 @@
+{
+ "palisades_fire": {
+  "passes": {
+   "before": {
+    "scene": "S2A_11SLT_20250102_0_L2A",
+    "clear_share": 1.0
+   },
+   "after": {
+    "scene": "S2B_11SLT_20250308_0_L2A",
+    "clear_share": 1.0
+   }
+  },
+  "band_medians": {
+   "l1c": {
+    "before": {
+     "blue": 0.0992,
+     "green": 0.0745,
+     "red": 0.0604,
+     "nir": 0.1355,
+     "swir16": 0.1256,
+     "swir22": 0.077
+    },
+    "after": {
+     "blue": 0.0976,
+     "green": 0.0806,
+     "red": 0.0716,
+     "nir": 0.1492,
+     "swir16": 0.1588,
+     "swir22": 0.1141
+    }
+   },
+   "l2a": {
+    "before": {
+     "blue": 0.0237,
+     "green": 0.0361,
+     "red": 0.0395,
+     "nir": 0.1488,
+     "swir16": 0.1406,
+     "swir22": 0.0898
+    },
+    "after": {
+     "blue": 0.0403,
+     "green": 0.0521,
+     "red": 0.0587,
+     "nir": 0.1685,
+     "swir16": 0.181,
+     "swir22": 0.1387
+    }
+   }
+  },
+  "scores": {
+   "network_l1c": {
+    "precision": 0.563,
+    "recall": 0.12,
+    "f1": 0.198,
+    "false_positive_rate": 0.036,
+    "hit_hectares": 1136.5,
+    "false_alarm_hectares": 882.8,
+    "missed_hectares": 8349.1
+   },
+   "baseline_pair_mode_l1c": {
+    "precision": 0.91,
+    "recall": 0.736,
+    "f1": 0.814,
+    "false_positive_rate": 0.0281,
+    "hit_hectares": 6978.4,
+    "false_alarm_hectares": 689.1,
+    "missed_hectares": 2507.2
+   },
+   "network_l2a": {
+    "precision": 0.422,
+    "recall": 0.06,
+    "f1": 0.106,
+    "false_positive_rate": 0.0321,
+    "hit_hectares": 573.4,
+    "false_alarm_hectares": 786.2,
+    "missed_hectares": 8912.2
+   },
+   "baseline_pair_mode_l2a": {
+    "precision": 0.656,
+    "recall": 0.753,
+    "f1": 0.701,
+    "false_positive_rate": 0.1528,
+    "hit_hectares": 7140.5,
+    "false_alarm_hectares": 3745.4,
+    "missed_hectares": 2345.1
+   }
+  }
+ },
+ "eaton_fire": {
+  "passes": {
+   "before": {
+    "scene": "S2B_11SLT_20241218_0_L2A",
+    "clear_share": 1.0
+   },
+   "after": {
+    "scene": "S2C_11SLT_20250303_0_L2A",
+    "clear_share": 1.0
+   }
+  },
+  "band_medians": {
+   "l1c": {
+    "before": {
+     "blue": 0.1019,
+     "green": 0.0859,
+     "red": 0.0778,
+     "nir": 0.1698,
+     "swir16": 0.1392,
+     "swir22": 0.0932
+    },
+    "after": {
+     "blue": 0.1029,
+     "green": 0.0898,
+     "red": 0.0851,
+     "nir": 0.1862,
+     "swir16": 0.1617,
+     "swir22": 0.114
+    }
+   },
+   "l2a": {
+    "before": {
+     "blue": 0.0309,
+     "green": 0.0463,
+     "red": 0.0535,
+     "nir": 0.1746,
+     "swir16": 0.1433,
+     "swir22": 0.1027
+    },
+    "after": {
+     "blue": 0.0412,
+     "green": 0.0635,
+     "red": 0.0711,
+     "nir": 0.2061,
+     "swir16": 0.1752,
+     "swir22": 0.1287
+    }
+   }
+  },
+  "scores": {
+   "network_l1c": {
+    "precision": 0.612,
+    "recall": 0.14,
+    "f1": 0.228,
+    "false_positive_rate": 0.019,
+    "hit_hectares": 794.2,
+    "false_alarm_hectares": 503.9,
+    "missed_hectares": 4876.4
+   },
+   "baseline_pair_mode_l1c": {
+    "precision": 0.721,
+    "recall": 0.545,
+    "f1": 0.621,
+    "false_positive_rate": 0.045,
+    "hit_hectares": 3089.2,
+    "false_alarm_hectares": 1192.5,
+    "missed_hectares": 2581.4
+   },
+   "network_l2a": {
+    "precision": 0.552,
+    "recall": 0.062,
+    "f1": 0.111,
+    "false_positive_rate": 0.0107,
+    "hit_hectares": 350.1,
+    "false_alarm_hectares": 283.8,
+    "missed_hectares": 5320.5
+   },
+   "baseline_pair_mode_l2a": {
+    "precision": 0.934,
+    "recall": 0.551,
+    "f1": 0.693,
+    "false_positive_rate": 0.0083,
+    "hit_hectares": 3125.0,
+    "false_alarm_hectares": 220.7,
+    "missed_hectares": 2545.6
+   }
+  }
+ }
+}

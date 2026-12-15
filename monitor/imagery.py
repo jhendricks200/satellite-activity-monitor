@@ -8,6 +8,8 @@ the two shortwave infrared bands and the scene classification are 20 m.
 Everything is resampled onto one 10 m grid so the bands line up. Resampling
 adds no detail, so anything built on shortwave infrared is 20 m information.
 """
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
 import rasterio
 from rasterio.enums import Resampling
@@ -80,9 +82,9 @@ def read_scene(item, grid, min_clear=0.1):
     clear = ~np.isin(scl, BAD_SCL)
     if clear.mean() < min_clear:
         return None
-    stack = np.stack([
-        read_band(item.assets[b].href, grid, Resampling.bilinear).astype("float32")
-        for b in BANDS
-    ])
+    # The six band files are fetched at the same time; the wait is the network.
+    with ThreadPoolExecutor(len(BANDS)) as pool:
+        bands = pool.map(lambda b: read_band(item.assets[b].href, grid, Resampling.bilinear), BANDS)
+        stack = np.stack([band.astype("float32") for band in bands])
     stack[:, ~clear] = np.nan
-    return stack / 10000.0  # surface reflectance, 0 to 1
+    return (stack / 10000.0).astype("float16")  # surface reflectance, 0 to 1; 16-bit to save memory

@@ -1,0 +1,54 @@
+{
+ "yelabuga_control": {
+  "baseline_full": {
+   "flagged_percent": 0.1
+  },
+  "network": {
+   "flagged_percent": 0.65
+  }
+ },
+ "eaton_fire": {
+  "baseline_full": {
+   "flagged_percent": 12.45,
+   "precision": 0.992,
+   "recall": 0.7,
+   "f1": 0.821,
+   "false_positive_rate": 0.0012,
+   "hit_hectares": 3970.0,
+   "false_alarm_hectares": 32.5,
+   "missed_hectares": 1700.6
+  },
+  "network": {
+   "flagged_percent": 1.85,
+   "precision": 0.849,
+   "recall": 0.089,
+   "f1": 0.161,
+   "false_positive_rate": 0.0034,
+   "hit_hectares": 505.6,
+   "false_alarm_hectares": 90.1,
+   "missed_hectares": 5165.1
+  }
+ },
+ "palisades_fire": {
+  "baseline_full": {
+   "flagged_percent": 20.26,
+   "precision": 0.96,
+   "recall": 0.697,
+   "f1": 0.807,
+   "false_positive_rate": 0.0114,
+   "hit_hectares": 6611.8,
+   "false_alarm_hectares": 278.8,
+   "missed_hectares": 2875.2
+  },
+  "network": {
+   "flagged_percent": 3.09,
+   "precision": 0.851,
+   "recall": 0.094,
+   "f1": 0.17,
+   "false_positive_rate": 0.0064,
+   "hit_hectares": 894.4,
+   "false_alarm_hectares": 156.9,
+   "missed_hectares": 8592.5
+  }
+ }
+}

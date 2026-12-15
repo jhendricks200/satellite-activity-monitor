@@ -64,3 +64,11 @@ def test_downloaded_outline_is_caught_by_the_area_check():
     mask = score.truth_mask(ROOT / "truth/palisades_perimeter_as_downloaded.geojson", imagery.site_grid(SITE))
     with pytest.raises(ValueError):
         score.check_area(mask, SITE["truth_hectares"])
+
+
+def test_eaton_outline_is_valid_and_matches_official_area():
+    site = json.loads((ROOT / "sites.json").read_text())["eaton_fire"]
+    for feature in json.loads((ROOT / site["truth"]).read_text())["features"]:
+        assert shape(feature["geometry"]).is_valid
+    mask = score.truth_mask(ROOT / site["truth"], imagery.site_grid(site))
+    assert mask.sum() * 0.01 == pytest.approx(site["truth_hectares"], rel=0.005)

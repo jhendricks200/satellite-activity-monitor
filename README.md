@@ -49,6 +49,11 @@ adds no detail. In practice:
    recall, F1 and false positive rate. It first checks that the outline
    covers the officially reported area and stops if it does not.
 
+The month the detector assigns to a change is an estimated change month. It
+comes from imagery alone. A confirmed event date comes from an official
+record and exists only for validation sites. The two are kept apart
+everywhere in the outputs.
+
 ## Sites
 
 `sites.json` holds three kinds of site. Monitored sites are the strategic
@@ -85,7 +90,7 @@ fixed before the run.
 The civilian validation site was added after these criteria were written, so
 it has no pass bar. Its scores are reported as measured.
 
-**Milestone 2, learned detector**
+**Milestone 2, learned detector** (full frozen protocol: `docs/M2_PROTOCOL.md`)
 
 The two detectors want different inputs. The baseline reads a pixel's whole
 history, month after month. The network reads two pictures. OSCD supplies
@@ -139,6 +144,20 @@ damage, demolition or earthworks, and it will not be presented as if it did.
 
 ## Status
 
-Milestone 1: data pipeline and baseline detector on one monitored site, a
-no-change control and a civilian validation site. Next: the learned detector and its comparison, more
-sites, and the website.
+Milestone 1 is done: data pipeline and baseline detector on one monitored
+site, a no-change control and a civilian validation site.
+
+Milestone 2 is done, and its answer is no: the learned detector does not
+ship. Trained on OSCD, it beat a cut-down baseline on the OSCD test pairs
+(F1 0.380 against 0.060) and lost to the full baseline on this project's
+task (F1 0.161 against 0.821 at a blind wildfire site, with more false
+alarms on the no-change control). The baseline ships alone. Details,
+including the measured cost of the top-of-atmosphere gap, are in
+`RESULTS.md`.
+
+    python train.py              # train the network on OSCD (needs data/oscd)
+    python compare_oscd.py       # comparison A
+    python compare_sites.py      # comparison B
+    python reflectance_gap.py    # reflectance gap test
+
+Next: more monitored sites and the website.

@@ -1,0 +1,236 @@
+{
+ "baseline_pair_mode": {
+  "settings": {
+   "f1": 0.094,
+   "threshold": 0.35,
+   "min_pixels": 0
+  },
+  "cities": {
+   "brasilia": {
+    "precision": 0.143,
+    "recall": 0.029,
+    "f1": 0.049,
+    "false_positive_rate": 0.0046,
+    "hit_hectares": 1.5,
+    "false_alarm_hectares": 9.1,
+    "missed_hectares": 50.9
+   },
+   "montpellier": {
+    "precision": 0.203,
+    "recall": 0.038,
+    "f1": 0.064,
+    "false_positive_rate": 0.0109,
+    "hit_hectares": 5.0,
+    "false_alarm_hectares": 19.4,
+    "missed_hectares": 125.6
+   },
+   "norcia": {
+    "precision": 0.008,
+    "recall": 0.083,
+    "f1": 0.014,
+    "false_positive_rate": 0.1425,
+    "hit_hectares": 1.0,
+    "false_alarm_hectares": 130.5,
+    "missed_hectares": 11.2
+   },
+   "rio": {
+    "precision": 0.273,
+    "recall": 0.148,
+    "f1": 0.192,
+    "false_positive_rate": 0.0238,
+    "hit_hectares": 12.6,
+    "false_alarm_hectares": 33.7,
+    "missed_hectares": 72.9
+   },
+   "saclay_w": {
+    "precision": 0.006,
+    "recall": 0.16,
+    "f1": 0.012,
+    "false_positive_rate": 0.2947,
+    "hit_hectares": 8.0,
+    "false_alarm_hectares": 1280.6,
+    "missed_hectares": 42.2
+   },
+   "valencia": {
+    "precision": 0.005,
+    "recall": 0.067,
+    "f1": 0.01,
+    "false_positive_rate": 0.0559,
+    "hit_hectares": 0.7,
+    "false_alarm_hectares": 121.4,
+    "missed_hectares": 9.0
+   },
+   "dubai": {
+    "precision": 0.687,
+    "recall": 0.008,
+    "f1": 0.016,
+    "false_positive_rate": 0.0004,
+    "hit_hectares": 4.0,
+    "false_alarm_hectares": 1.8,
+    "missed_hectares": 482.9
+   },
+   "lasvegas": {
+    "precision": 0.842,
+    "recall": 0.032,
+    "f1": 0.062,
+    "false_positive_rate": 0.0005,
+    "hit_hectares": 14.7,
+    "false_alarm_hectares": 2.8,
+    "missed_hectares": 438.0
+   },
+   "milano": {
+    "precision": 0.182,
+    "recall": 0.137,
+    "f1": 0.156,
+    "false_positive_rate": 0.0049,
+    "hit_hectares": 3.3,
+    "false_alarm_hectares": 14.9,
+    "missed_hectares": 20.9
+   },
+   "chongqing": {
+    "precision": 0.684,
+    "recall": 0.174,
+    "f1": 0.277,
+    "false_positive_rate": 0.0063,
+    "hit_hectares": 49.8,
+    "false_alarm_hectares": 23.1,
+    "missed_hectares": 236.6
+   }
+  },
+  "all_test_pixels": {
+   "precision": 0.058,
+   "recall": 0.063,
+   "f1": 0.06,
+   "false_positive_rate": 0.0561,
+   "hit_hectares": 100.6,
+   "false_alarm_hectares": 1637.3,
+   "missed_hectares": 1490.2
+  }
+ },
+ "network": {
+  "settings": {
+   "f1": 0.48,
+   "epoch": 4,
+   "threshold": 0.9,
+   "trained_on": [
+    "aguasclaras",
+    "bercy",
+    "bordeaux",
+    "paris",
+    "rennes",
+    "saclay_e",
+    "abudhabi",
+    "cupertino",
+    "pisa",
+    "beihai",
+    "beirut",
+    "mumbai"
+   ],
+   "held_back": [
+    "nantes",
+    "hongkong"
+   ]
+  },
+  "cities": {
+   "brasilia": {
+    "precision": 0.518,
+    "recall": 0.383,
+    "f1": 0.441,
+    "false_positive_rate": 0.0094,
+    "hit_hectares": 20.1,
+    "false_alarm_hectares": 18.7,
+    "missed_hectares": 32.3
+   },
+   "montpellier": {
+    "precision": 0.714,
+    "recall": 0.809,
+    "f1": 0.758,
+    "false_positive_rate": 0.0236,
+    "hit_hectares": 105.6,
+    "false_alarm_hectares": 42.4,
+    "missed_hectares": 25.0
+   },
+   "norcia": {
+    "precision": 0.061,
+    "recall": 0.406,
+    "f1": 0.106,
+    "false_positive_rate": 0.084,
+    "hit_hectares": 5.0,
+    "false_alarm_hectares": 76.9,
+    "missed_hectares": 7.3
+   },
+   "rio": {
+    "precision": 0.54,
+    "recall": 0.315,
+    "f1": 0.398,
+    "false_positive_rate": 0.0162,
+    "hit_hectares": 27.0,
+    "false_alarm_hectares": 23.0,
+    "missed_hectares": 58.6
+   },
+   "saclay_w": {
+    "precision": 0.033,
+    "recall": 0.489,
+    "f1": 0.062,
+    "false_positive_rate": 0.1644,
+    "hit_hectares": 24.6,
+    "false_alarm_hectares": 714.4,
+    "missed_hectares": 25.6
+   },
+   "valencia": {
+    "precision": 0.028,
+    "recall": 0.201,
+    "f1": 0.05,
+    "false_positive_rate": 0.0307,
+    "hit_hectares": 1.9,
+    "false_alarm_hectares": 66.7,
+    "missed_hectares": 7.7
+   },
+   "dubai": {
+    "precision": 0.598,
+    "recall": 0.231,
+    "f1": 0.334,
+    "false_positive_rate": 0.0171,
+    "hit_hectares": 112.6,
+    "false_alarm_hectares": 75.6,
+    "missed_hectares": 374.3
+   },
+   "lasvegas": {
+    "precision": 0.713,
+    "recall": 0.611,
+    "f1": 0.658,
+    "false_positive_rate": 0.0204,
+    "hit_hectares": 276.8,
+    "false_alarm_hectares": 111.3,
+    "missed_hectares": 175.9
+   },
+   "milano": {
+    "precision": 0.539,
+    "recall": 0.425,
+    "f1": 0.475,
+    "false_positive_rate": 0.0029,
+    "hit_hectares": 10.3,
+    "false_alarm_hectares": 8.8,
+    "missed_hectares": 13.9
+   },
+   "chongqing": {
+    "precision": 0.602,
+    "recall": 0.23,
+    "f1": 0.333,
+    "false_positive_rate": 0.0118,
+    "hit_hectares": 65.8,
+    "false_alarm_hectares": 43.5,
+    "missed_hectares": 220.6
+   }
+  },
+  "all_test_pixels": {
+   "precision": 0.355,
+   "recall": 0.408,
+   "f1": 0.38,
+   "false_positive_rate": 0.0405,
+   "hit_hectares": 649.6,
+   "false_alarm_hectares": 1181.2,
+   "missed_hectares": 941.2
+  }
+ }
+}
