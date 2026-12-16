@@ -283,6 +283,7 @@ function renderOpening(data) {
     const off = $("comparison").classList.toggle("bare");
     $("overlay").setAttribute("aria-checked", !off);
   };
+  renderScarlet(data.versions.on_card["300M"].track_s.farms.solar_test_west_1["own weights"]);
   $("copy-code").onclick = async () => {
     try {
       await navigator.clipboard.writeText($("snippet").textContent);
@@ -293,6 +294,41 @@ function renderOpening(data) {
     }
     setTimeout(() => ($("copy-code").textContent = "Copy code"), 2300);
   };
+}
+
+function renderScarlet(scores) {
+  const figure = $("scarlet");
+  const viewer = makeViewer(figure, [860, 540], ["scored"]);
+  viewer.show({
+    beforeImage: "img/scarlet/2019.jpg",
+    beforeLabel: "July 2019",
+    afterImage: "img/scarlet/2025.jpg",
+    afterLabel: "July 2025",
+    layerImages: { scored: "img/scarlet/scored.png" },
+    alt: "Solar arrays replaced fields at Scarlet in Fresno County between July 2019 and July 2025.",
+  });
+  const key = el("div", { class: "scarlet-key" });
+  for (const [kind, label, area] of [
+    ["hit", "Detected", scores.hit_hectares],
+    ["false-alarm", "False alarms", scores.false_alarm_hectares],
+    ["miss", "Missed", scores.missed_hectares],
+  ]) {
+    key.append(el("span", { class: kind }, label, el("strong", {}, number(area, 1) + " ha")));
+  }
+  const toggle = $("scarlet-toggle");
+  function update() {
+    viewer.setLayerVisible("scored", toggle.checked);
+    figure.classList.toggle("scored", toggle.checked);
+  }
+  toggle.onchange = update;
+  update();
+  const caption = figure.querySelector("figcaption");
+  caption.replaceChildren(
+    key,
+    "Drag to compare July 6, 2019 and July 6, 2025. Prithvi used summer composites. " +
+      "Totals cover the full test area and exclude neighboring solar farms.",
+  );
+  figure.querySelector("input").setAttribute("aria-label", "Compare Scarlet Solar in 2019 and 2025");
 }
 
 function renderBenchmark(solar, fire, city, control) {
@@ -377,7 +413,8 @@ function buildScaleHud(widthKm, renderedPx) {
 function makeViewer(figure, size, layerNames, siteKey) {
   const stage = el("div", { class: "stage" });
   stage.style.aspectRatio = `${size[0]} / ${size[1]}`;
-  stage.style.width = `min(100%, calc(max(290px, 100svh - var(--mast-h) - 162px) * ${size[0] / size[1]}))`;
+  if (siteKey)
+    stage.style.width = `min(100%, calc(max(290px, 100svh - var(--mast-h) - 162px) * ${size[0] / size[1]}))`;
 
   const before = el("img", { alt: "", width: size[0], height: size[1], draggable: "false" });
   const after = el("img", { alt: "", width: size[0], height: size[1], draggable: "false" });

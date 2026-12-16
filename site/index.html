@@ -126,21 +126,26 @@
         <div class="story" id="decision">
           <div>
             <h2>Why I kept the simpler detector</h2>
+            <div class="scarlet-head">
+              <h3>Scarlet Solar, California</h3>
+              <label><input id="scarlet-toggle" type="checkbox" checked /> Prithvi 300M</label>
+            </div>
+            <figure id="scarlet"></figure>
+          </div>
+          <div>
+            <p>
+              Prithvi 300M detected 93% of the mapped panel area at Scarlet. It also flagged 436 hectares
+              outside the farm. On the Eaton Fire, the same model missed almost the entire burn scar.
+            </p>
+            <p>
+              The revised rules passed my selection test. Across four solar farms, the pooled F1 score rose
+              from 0.218 to 0.330. Most of that gain came from Scarlet. At two farms, the score fell.
+            </p>
             <figure class="farm-change">
               <figcaption>Change in F1 with the revised rules</figcaption>
               <div id="farm-deltas"></div>
               <small>The original detector’s crop filter was off for this comparison. It runs with the filter on at the monitored sites.</small>
             </figure>
-          </div>
-          <div>
-            <p>
-              The revised rules passed my selection test. Across four solar farms, the pooled F1 score rose
-              from 0.218 to 0.330. Most of that gain came from Scarlet. At two farms, the score fell.
-            </p>
-            <p>
-              Prithvi found solar farms the original rules missed. The same model missed almost the entire
-              Eaton Fire burn scar.
-            </p>
             <p>
               I kept the original detector at all three monitored sites. Their true accuracy is still unknown.
               The monitor estimates where the ground changed and when. Imagery alone cannot establish intent.

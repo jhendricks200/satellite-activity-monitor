@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -13,6 +14,21 @@ MASK = ROOT / "out/m4/v5/flag_maps_300M.npz"
 
 
 class SiteEvidenceTests(unittest.TestCase):
+    def test_scarlet_overlay_matches_test_scores(self):
+        from build_scarlet import KEY, OUTPUT, imagery, test_layer
+
+        site = json.loads((ROOT / "comparison_sites.json").read_text())[KEY]
+        grid = imagery.site_grid(site)
+        expected = test_layer(site, grid)
+        with Image.open(OUTPUT / "scored.png") as overlay:
+            np.testing.assert_array_equal(np.asarray(overlay), expected)
+        for year in (2019, 2025):
+            with Image.open(OUTPUT / f"{year}.jpg") as scene:
+                self.assertEqual(scene.size, (grid["width"], grid["height"]))
+        values = json.loads((SITE / "data.json").read_text())["versions"]["on_card"]["300M"]
+        scores = values["track_s"]["farms"][KEY]["own weights"]
+        self.assertEqual((scores["recall"], scores["false_alarm_hectares"]), (0.932, 436.4))
+
     def test_prediction_overlay_matches_saved_grid(self):
         svg = (SITE / "eaton-300m.svg").read_text()
         with np.load(MASK) as archive:
