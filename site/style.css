@@ -40,26 +40,26 @@
 }
 
 :root {
-  /* Light mode — Cool Gallery Alabaster + Mineral Slate + Orbital Teal */
+  /* Light mode — Cool Gallery Alabaster + Editorial Cobalt + Vermilion Data */
   --canvas: #f8f9fa;
   --surface: #ffffff;
-  --surface-alt: #eef2f5;
-  --surface-hover: #e5ebf0;
-  --ink: #141920;
-  --muted: #4b5563;
-  --subtle: #5c6675;
+  --surface-alt: #f0f2f5;
+  --surface-hover: #e7eaef;
+  --ink: #141619;
+  --muted: #4b5058;
+  --subtle: #606670;
   --ink-inv: #ffffff;
-  --line: #dde3e9;
-  --line-strong: #b6c1cc;
-  --accent: #0b6e69;
-  --accent-hover: #085551;
-  --accent-soft: #e3f2f0;
-  --signal: #b83d1d;
-  --signal-soft: #fcece7;
-  --matte: #0e1318;
-  --snow-band: #dce3ea;
-  --shadow-plate: 0 1px 2px rgba(15, 23, 32, 0.04), 0 8px 24px -16px rgba(15, 23, 32, 0.08);
-  --shadow-pop: 0 12px 32px -8px rgba(15, 23, 32, 0.16);
+  --line: #e0e3e8;
+  --line-strong: #bcc2cb;
+  --accent: #1b4d89;
+  --accent-hover: #123766;
+  --accent-soft: #e6eff9;
+  --signal: #b93b21;
+  --signal-soft: #fcece8;
+  --matte: #101214;
+  --snow-band: #dfe3e8;
+  --shadow-plate: 0 1px 2px rgba(17, 18, 20, 0.04), 0 8px 24px -16px rgba(17, 18, 20, 0.08);
+  --shadow-pop: 0 12px 32px -8px rgba(17, 18, 20, 0.16);
 
   /* Typography */
   --serif: "Besley", Georgia, "Times New Roman", serif;
@@ -93,25 +93,25 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #0c1015;
-  --surface: #131a22;
-  --surface-alt: #1a232e;
-  --surface-hover: #222e3c;
-  --ink: #edf1f5;
-  --muted: #a4b1c0;
-  --subtle: #8b9aad;
-  --ink-inv: #0c1015;
-  --line: #232f3d;
-  --line-strong: #3a4a5e;
-  --accent: #5cd4c4;
-  --accent-hover: #83e2d5;
-  --accent-soft: #132d2d;
-  --signal: #f28666;
-  --signal-soft: #2e1b17;
-  --matte: #070a0e;
-  --snow-band: #1e2a36;
-  --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 28px -16px rgba(0, 0, 0, 0.45);
-  --shadow-pop: 0 16px 36px -8px rgba(0, 0, 0, 0.55);
+  --canvas: #111214;
+  --surface: #181a1d;
+  --surface-alt: #212428;
+  --surface-hover: #2a2e34;
+  --ink: #f1f2f4;
+  --muted: #a6abb3;
+  --subtle: #8b919a;
+  --ink-inv: #111214;
+  --line: #2a2d33;
+  --line-strong: #41464f;
+  --accent: #6ba3e8;
+  --accent-hover: #90bdf2;
+  --accent-soft: #1a2738;
+  --signal: #e8745a;
+  --signal-soft: #2e1c18;
+  --matte: #090a0b;
+  --snow-band: #25282e;
+  --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -16px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 16px 36px -8px rgba(0, 0, 0, 0.6);
 }
 
 /* ---- Reset & Base -------------------------------------------------------- */
@@ -159,8 +159,8 @@ body {
   color: var(--ink);
 }
 [data-theme="dark"] ::selection {
-  background: #1b4b47;
-  color: #f2f8f7;
+  background: #233b5c;
+  color: #f2f6fc;
 }
 
 a,
@@ -2073,9 +2073,9 @@ input[type="checkbox"] {
 
 .code {
   margin-block: var(--s-5);
-  background: #0e1318;
-  color: #edf2f7;
-  border: 1px solid #24303e;
+  background: #121417;
+  color: #f1f2f4;
+  border: 1px solid #2b2f36;
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -2084,10 +2084,10 @@ input[type="checkbox"] {
   align-items: center;
   justify-content: space-between;
   padding: var(--s-3) var(--s-5);
-  border-bottom: 1px solid #222d3a;
+  border-bottom: 1px solid #252930;
   font-family: var(--mono);
   font-size: 0.78rem;
-  color: #9aa8b8;
+  color: #9ba1aa;
 }
 .code button {
   min-height: 36px;
@@ -2095,15 +2095,15 @@ input[type="checkbox"] {
   font-family: var(--sans);
   font-size: var(--text-sm);
   font-weight: 500;
-  color: #edf2f7;
-  border: 1px solid #3a4a5c;
+  color: #f1f2f4;
+  border: 1px solid #414752;
   border-radius: var(--radius-sm);
 }
 @media (hover: hover) and (pointer: fine) {
   .code button:hover {
-    background: #1c2632;
-    border-color: #5cd4c4;
-    color: #5cd4c4;
+    background: #22262c;
+    border-color: #6ba3e8;
+    color: #6ba3e8;
   }
 }
 .code pre {
@@ -2111,7 +2111,7 @@ input[type="checkbox"] {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #3a4a5e #0e1318;
+  scrollbar-color: #414752 #121417;
 }
 .code code {
   font-family: var(--mono);
