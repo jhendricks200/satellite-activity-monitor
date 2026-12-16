@@ -2,8 +2,8 @@
 
     python colab_bundle.py        # writes out/colab/fcm_v5_bundle_1.zip and _2.zip
 
-For V5 of docs/M4_COMPARISON_PROTOCOL.md. This repository is private and
-its pictures are not in git, so the Colab notebook is handed two zips. They
+For V5 of docs/M4_COMPARISON_PROTOCOL.md. The training arrays are excluded
+from Git, so the Colab notebook is handed two zips. They
 hold the finished pictures, which are the same arrays the smaller
 versions were trained and scored on, and the few code files that
 colab_v5.py runs. A fingerprint of every array goes into manifest.json

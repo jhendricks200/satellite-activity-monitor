@@ -1,6 +1,6 @@
 # Running V5 (Prithvi 300M) from the command line
 
-For whoever runs it, a person or a coding agent. V5 is the last version in
+V5 is the last version in
 `docs/M4_COMPARISON_PROTOCOL.md`: the 300 million weight Prithvi-EO-2.0
 model, fine-tuned with the same pictures, labels and training loop as the
 two smaller versions. The run produces one file, `v5_results.json`. That
@@ -23,50 +23,49 @@ graphics path was written without a machine to try it on, so do step 4.
 
 ## Steps
 
-1. Use the code on the branch of pull request 3:
+1. Follow the [reproduction guide](REPRODUCE.md) to prepare the OSCD
+   data, solar training, validation and test pictures, both fire sites and
+   the control. You can skip training the smaller models for the bundle.
 
-       git fetch origin && git checkout claude/m3-site && git pull
+2. From the repository root, build the arrays and transfer archives.
 
-2. Put `fcm_v5_bundle_1.zip` and `fcm_v5_bundle_2.zip` beside the repository
-   and check they are the files that were made for this run:
+       python colab_bundle.py
 
-       shasum -a 256 ../fcm_v5_bundle_1.zip ../fcm_v5_bundle_2.zip
+   On the same machine use `out/colab/bundle` directly as the first
+   argument to both commands below. On another machine copy the two
+   archives from `out/colab/`, compare their SHA-256 checksums with
+   your local copies and extract both into the same directory. Use
+   the resulting `bundle` directory. Run your checked-out code.
+
+   The original run used the following archive hashes. New archives
+   include the current code and file timestamps, so their hashes differ.
+
        # a28c853b358a39c113bb8f9d7d83c009f185bccc3b0048159d9ded854c44c0c1
        # c0df9c4363d8b820db08a0e6a9a4078e83cccdeae60714892b3bc168121aba36
 
-   Unpack both into one folder with Python, because the zips use bzip2 and
-   some unzip programs cannot read that:
-
-       python -c "import sys, zipfile; [zipfile.ZipFile(z).extractall('../v5_bundle') for z in sys.argv[1:]]" ../fcm_v5_bundle_1.zip ../fcm_v5_bundle_2.zip
-
-   Only `../v5_bundle/bundle/` is used. The code files inside the zips are a
-   copy for Colab. Run the code in this repository.
-
-3. Install what the run needs, in a fresh environment:
-
-       python -m venv ../v5_env && source ../v5_env/bin/activate
-       pip install torch numpy timm einops rasterio
+3. Use the Python environment from the README on the target machine.
+   For NVIDIA hardware install a matching CUDA build of PyTorch and
+   torchvision. Check that PyTorch can see the GPU before training.
 
 4. Try the path with the small model first. It takes about 20 minutes on
    four processors and less on a graphics card:
 
-       python colab_v5.py ../v5_bundle/bundle out/v5_smoke tiny
+       python colab_v5.py out/colab/bundle out/v5_smoke tiny
 
    The lines `track_s ALL` and `track_b ALL` should show an F1 for
-   `own weights` close to 0.830 and 0.399. On processors they are exactly
-   those. If an Apple machine stops on an operation its graphics chip does
+   `own weights` close to 0.830 and 0.399. Results can vary across machines. If an Apple machine stops on an operation its graphics chip does
    not support, set `PYTORCH_ENABLE_MPS_FALLBACK=1` and run again. That
    moves the one operation to the processors and changes nothing else.
 
 5. The run itself, once:
 
-       python colab_v5.py ../v5_bundle/bundle out/v5 300M
+       python colab_v5.py out/colab/bundle out/v5 300M
 
    It prints a line after each of the 20 passes on each track, then the
    scores. A track whose log is complete is not trained again, so a run
    that was cut off can be started again with the same command.
 
-6. Hand back `out/v5/v5_results.json`. Keep the rest of `out/v5/` (two
+6. Compare the new scores in `out/v5/v5_results.json`. Keep the rest of `out/v5/` (two
    weights files of about 1.2 GB, two training logs, the flag maps).
 
 ## What must not change

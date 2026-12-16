@@ -41,7 +41,7 @@ def tune_baseline(pairs):
 def load_network():
     settings = json.loads(Path("models/network.json").read_text())
     model = SiamDiff()
-    model.load_state_dict(torch.load("models/network.pt"))
+    model.load_state_dict(torch.load("models/network.pt", map_location="cpu", weights_only=True))
     return model, settings
 
 

@@ -1,12 +1,81 @@
-# Facility Change Monitor
+# Satellite Activity Monitor
 
-Watches strategic facilities on free Sentinel-2 satellite imagery and finds
-the month each change on the ground began.
+I built a change detector for Sentinel-2 imagery and tested whether a fine-tuned
+Earth observation model could replace it. **Prithvi 300M scored 0.848 F1
+on four unseen solar farms. With the same solar weights, it scored 0.002
+on the Eaton Fire.** The original rules scored 0.821 there.
 
-Imagery shows change on the ground. It does not show intent. What a facility
-is comes from the published reporting cited for each site in `sites.json`.
+I kept the original detector at all three monitored sites. The revised
+rules passed the selection test, but most of their gain came from one farm.
+None of the three sites has independent labels for measuring accuracy.
+The monitor estimates when the ground changed. Imagery alone cannot establish intent.
 
-### What the imagery can and cannot resolve
+[Results and failures](RESULTS.md) · [Selection protocol](docs/M4_COMPARISON_PROTOCOL.md) · [Data and credits](docs/SOURCES.md)
+
+| Scarlet Solar, July 2019 | Same area, July 2025 |
+| --- | --- |
+| ![Fields before construction](site/img/scarlet/2019.jpg) | ![Rows of solar panels after construction](site/img/scarlet/2025.jpg) |
+
+Contains modified Copernicus Sentinel data (2019, 2025). These single scenes
+illustrate one farm. The scores below use composites.
+
+## Explore the saved results
+
+From the repository root, serve the included viewer with Python 3.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Open [the monitor](http://127.0.0.1:8000/). Compare dates, inspect the
+prediction overlays and open Validation to see the mistakes. The viewer
+works without credentials, a GPU, training data or a build step.
+
+## What the benchmarks measure
+
+| Method | Solar F1 | City F1 | Eaton F1 |
+| --- | ---: | ---: | ---: |
+| Original rules | 0.218 | 0.060 | 0.821 |
+| Revised rules | 0.330 | 0.061 | 0.800 |
+| Prithvi tiny, CPU | 0.830 | 0.399 | 0.002 |
+| Prithvi 100M, CPU | 0.906 | 0.470 | 0.148 |
+| Prithvi 300M, L4 | 0.848 | 0.330 | 0.002 |
+
+Solar pools pixels across four held-out farms. The original rules scored
+0.218 with the cropland filter off and 0.108 with it on. City uses ten OSCD test pairs
+and a reduced pair mode for the rules. Each learned model uses separate
+solar and city weights. Eaton tests transfer of the solar weights, with
+the cropland filter disabled for the original rules.
+
+The tiny model scored 0.901 on solar and 0.259 on cities when retrained
+on the L4. That spread limits conclusions about model size.
+[CPU and GPU comparison](out/m4/v5_tiny_on_card/reproducibility_notes.md)
+
+## Verify the evidence locally
+
+Tested on macOS arm64 with Python 3.12. Use a fresh environment from
+the repository root. The commands below use a POSIX shell.
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+After installation the tests run offline, including pixel comparisons of
+the Eaton and Scarlet overlays against saved predictions. They do not
+retrain models. The direct dependency pins describe this verification
+environment. Original GPU run versions are recorded separately.
+
+| Question | Start here |
+| --- | --- |
+| How is change dated? | [Detector](monitor/detect.py) and [site sources](sites.json) |
+| What failed before the final runs? | [First comparison](out/m4/first_run/) and [experiment log](RESULTS.md) |
+| Can I check a score? | [Scorer](monitor/score.py), [300M metrics](out/m4/v5/v5_results.json) and [overlay tests](tests/test_site.py) |
+| Can I run the experiments? | [Reproduction guide](docs/REPRODUCE.md) and [300M run sheet](docs/V5_RUN.md) |
+
+## What the imagery can and cannot resolve
 
 Sentinel-2 does not record every band at the same detail. The blue, green,
 red and near-infrared bands are 10 m a pixel. The two shortwave infrared
@@ -69,14 +138,6 @@ the same satellite scenes, used to put a ceiling on false alarms: what is
 flagged there is either a false alarm or real change nobody has checked. A validation site
 is a civilian event with official ground truth, used to put numbers on the
 detector, because nobody publishes ground truth for the strategic sites.
-
-## Run it
-
-    pip install -r requirements.txt
-    python run.py alabuga 2019-04-01 2026-11-30
-    python run.py yelabuga_control 2019-04-01 2026-11-30
-    python run.py palisades_fire 2022-01-01 2025-07-31
-    python -m pytest -q
 
 ## Acceptance criteria
 
@@ -149,96 +210,3 @@ What the benchmark can and cannot show: OSCD is 24 Sentinel-2 image pairs
 (14 for training, 10 for testing), labelled mostly for urban growth. A score
 on it measures skill at urban change. It says nothing reliable about fire
 damage, demolition or earthworks, and it will not be presented as if it did.
-
-## Status
-
-Milestone 1 is done: data pipeline and baseline detector on one monitored
-site, a no-change control and a civilian validation site.
-
-Milestone 2 is done, and its answer is no: the learned detector does not
-ship. Trained on OSCD, it beat a cut-down baseline on the OSCD test pairs
-(F1 0.380 against 0.060) and lost to the full baseline on this project's
-task (F1 0.161 against 0.821 at a blind wildfire site, with more false
-alarms on the no-change control). The baseline ships alone. Details,
-including the measured cost of the top-of-atmosphere gap, are in
-`RESULTS.md`.
-
-    python train.py              # train the network on OSCD (needs data/oscd)
-    python compare_oscd.py       # comparison A
-    python compare_sites.py      # comparison B
-    python reflectance_gap.py    # reflectance gap test
-
-Milestone 3 is in progress: the website. `build_site.py` reruns the detector
-on the cached monthly pictures and writes the pictures and `site/data.json`.
-The page itself is three plain files with no libraries: `site/index.html`
-(the text), `site/style.css` (the look) and `site/app.js` (fills the page
-from `data.json`).
-
-    python run.py tuapse_refinery 2022-04-01 2026-11-30
-    python run.py shahroud_missile 2022-01-01 2026-11-30
-    python build_site.py                       # after every run.py command and construction_check.py
-    python -m http.server 8000 --directory site
-
-The page puts the scorecard up front and keeps three things apart: wildfire
-validation, which the detector passes; a construction test on two solar
-farms, which it fails; and construction and strike damage at the monitored
-sites, which has no number.
-
-A second monitored site, the Tuapse oil refinery, was added during this
-milestone. Its numbers and the one setting chosen after a first run are in
-`RESULTS.md`.
-
-A third, the Shahroud missile production site in Iran, is a recorded miss:
-the detector flagged nothing on bare desert where the pictures show new
-buildings. It stays on the page as a known limit.
-
-Construction was then tested against independent ground truth: two solar
-farms from the U.S. Large-Scale Solar Photovoltaic Database, picked by a
-rule that was committed first (`docs/M3_CONSTRUCTION_PROTOCOL.md`). The
-detector found 0.4% of one and none of the other. The result is in
-`RESULTS.md` and on the scorecard, and no setting was changed.
-
-    python -m truth.pick_solar <uspvdb.geojson>   # applies the site rule
-    python run.py solar_orion 2019-01-01 2025-10-31
-    python run.py solar_gemini 2019-01-01 2025-10-31
-    python construction_check.py                  # scores both, filter on and off
-
-Milestone 4 then asked whether a more complex method earns its cost, under
-`docs/M4_COMPARISON_PROTOCOL.md`. Three versions were committed before four
-unseen solar farms were opened: the detector as it stood, a revised
-detector (`monitor/detect2.py`, still a per-pixel rule) and Prithvi-EO-2.0
-in its smallest size, a pretrained model from IBM, NASA and Jülich,
-fine-tuned for about ten minutes on four processor cores
-(`monitor/prithvi.py`). F1 over the four farms: 0.218, 0.330 and 0.830. On
-the OSCD city benchmark: 0.060, 0.061 and 0.399. Prithvi trained on solar
-farms finds no burn scars, so it is a specialist. The revised detector
-meets the written rule to replace the original at the monitored sites, but
-its gain came mostly from one farm, so the original stays there for now.
-Everything is in `RESULTS.md`.
-
-    python -m truth.pick_comparison <uspvdb.geojson>   # test, training and validation farms by rule
-    python comparison_data.py training                 # then: validation
-    python train_prithvi.py solar tiny                 # then: oscd tiny
-    python comparison_data.py test                     # only after every version is committed
-    python compare_construction.py track_s             # also: track_b, guard
-
-The Prithvi model and its weights are downloaded from Hugging Face into
-`data/prithvi/` on first use. The fine-tuned weights are not in the
-repository. Their fingerprints are in `models/prithvi_*.json`.
-
-The 100M version was run next under the protocol's escalation rule (0.906
-on the farms, 0.470 on the cities). The 300M version needs a graphics card:
-
-    python colab_bundle.py      # packs the finished pictures and the code it needs into two zips
-
-`docs/V5_RUN.md` gives the steps to run `colab_v5.py` on them from the
-command line, with the same training loop. `notebooks/prithvi_300M_colab.ipynb`
-does the same in Google Colab.
-
-It was run on 15 December on a rented NVIDIA L4 and scored 0.848 on the
-farms and 0.330 on the cities, below the 100M version on both. The tiny
-version, trained again on the same card with the same data and seed, scored
-0.901 and 0.259 against 0.830 and 0.399 on processors, so one training run
-moves the score about as much as model size does. `RESULTS.md` has both runs
-and what can and cannot be concluded. The returned files are in `out/m4/v5/`
-and `out/m4/v5_tiny_on_card/`.

@@ -1,6 +1,6 @@
 """One picture for a post: the original detector and Prithvi 100M on one held-out solar farm.
 
-    python figures/solar_farm_comparison.py <out.png>
+    python -m figures.solar_farm_comparison <out.png>
 
 Four panels at one Sentinel-2 pixel per picture pixel, so nothing is
 resampled or smoothed: before, after, and the after picture with each
@@ -33,7 +33,8 @@ FONTS = "/usr/share/fonts/opentype/inter/"
 
 
 def font(weight, size):
-    return ImageFont.truetype(f"{FONTS}Inter-{weight}.otf", size)
+    path = Path(FONTS) / f"Inter-{weight}.otf"
+    return ImageFont.truetype(str(path), size) if path.is_file() else ImageFont.load_default(size=size)
 
 
 def scene(name, grid):

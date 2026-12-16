@@ -7,3 +7,18 @@ models/prithvi_*.pt
 out/m4/*.npy
 out/colab/
 out/v5*/
+
+# Local environments, credentials, notebook state and generated bundles
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+*.part
+fcm_v5_bundle_*.zip
+.coverage

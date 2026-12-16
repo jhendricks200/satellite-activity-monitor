@@ -10,9 +10,10 @@ full size. Both are trained, the encoder slowly.
 The model definition (prithvi_mae.py) and the weights are downloaded from
 Hugging Face into data/prithvi/ and are not part of this repository.
 """
-import importlib.util
+import hashlib
+import types
 import json
-import shutil
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -32,26 +33,63 @@ CHIP = 224     # pixels on a side, the size the model was pretrained on
 PATCH = 16
 
 
+# Upstream revisions for new runs. LFS digests cover the actual weight files.
+PINS = {
+    "tiny": {
+        "revision": "335eadc2c45ad5abe7bd307223e1c48c5b60c41b",
+        "Prithvi_EO_V2_tiny_TL.pt": "d47326db9bad502b611f73e3e3f3a0e68b7b82640d67c22c795417f7209f8d70",
+        "config.json": "d7f9e36d2253cb82d296bfd95a9a651f2af455c0cfe8a5ea775b2e3d196ad170",
+        "prithvi_mae.py": "9cee9a8cb17c3859d6365a7e58f723e0f4c08e3e29aa4b8e6523506db70321da",
+    },
+    "100M": {
+        "revision": "2c84e383194986040f883cc43d7869002c425e1b",
+        "Prithvi_EO_V2_100M_TL.pt": "d45406d5fc51af1d9657d48f2e2c3ff077408a2e1113f9a242889a4fe4469b17",
+        "config.json": "76a4ff07481a6dfddcfe0bbbcfa2fcaef92fb742cf2c98eef63eac0658a01c58",
+        "prithvi_mae.py": "9cee9a8cb17c3859d6365a7e58f723e0f4c08e3e29aa4b8e6523506db70321da",
+    },
+    "300M": {
+        "revision": "63adbd39c271da4c42f447e69b1a7c91a338cdc9",
+        "Prithvi_EO_V2_300M_TL.pt": "3629cedfbb350faafcb0dac902ae0d3c927e25ce8d9e0024aa1276ec66956ddb",
+        "config.json": "44297f9983b6a98aa2d774c84f1129fb80f818a8a7135cc8c9ae29afae7290a6",
+        "prithvi_mae.py": "9cee9a8cb17c3859d6365a7e58f723e0f4c08e3e29aa4b8e6523506db70321da",
+    },
+}
+
+
+def _verify(path, expected):
+    with path.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    if digest != expected:
+        raise ValueError(f"SHA-256 mismatch for {path}. Move the file aside before retrying.")
+
+
 def fetch(size):
-    """Download the model's three files once. Returns their folder."""
+    """Verify the local cache and install only complete, verified downloads."""
     repo, weights = SIZES[size]
+    pin = PINS[size]
     folder = ROOT / size
     folder.mkdir(parents=True, exist_ok=True)
     for name in ("config.json", "prithvi_mae.py", weights):
-        if not (folder / name).exists():
-            url = f"https://huggingface.co/ibm-nasa-geospatial/{repo}/resolve/main/{name}"
-            request = urllib.request.Request(url, headers={"User-Agent": "facility-change-monitor/0.1"})
-            for attempt in range(5):
-                try:
-                    # In pieces, under a temporary name: the largest weights file is 1.3 GB and a cut-off copy must not be kept.
-                    with urllib.request.urlopen(request) as response, open(folder / (name + ".part"), "wb") as file:
-                        shutil.copyfileobj(response, file)
-                    break
-                except urllib.error.HTTPError as error:     # the site turns away bursts of requests; wait and ask again
-                    if error.code != 429 or attempt == 4:
-                        raise
-                    time.sleep(30)
-            (folder / (name + ".part")).rename(folder / name)
+        path = folder / name
+        if path.exists():
+            _verify(path, pin[name])
+            continue
+        url = f"https://huggingface.co/ibm-nasa-geospatial/{repo}/resolve/{pin['revision']}/{name}"
+        request = urllib.request.Request(url, headers={"User-Agent": "facility-change-monitor/0.1"})
+        for attempt in range(5):
+            try:
+                with tempfile.TemporaryDirectory(dir=folder) as temp:
+                    partial = Path(temp) / name
+                    with urllib.request.urlopen(request, timeout=120) as response, partial.open("wb") as file:
+                        while block := response.read(1024 * 1024):
+                            file.write(block)
+                    _verify(partial, pin[name])
+                    partial.replace(path)
+                break
+            except urllib.error.HTTPError as error:
+                if error.code != 429 or attempt == 4:
+                    raise
+                time.sleep(30)
     return folder
 
 
@@ -59,9 +97,14 @@ def load_encoder(size):
     """The pretrained encoder, set up for two pictures, and the scaling its pretraining used."""
     folder = fetch(size)
     config = json.loads((folder / "config.json").read_text())["pretrained_cfg"]
-    spec = importlib.util.spec_from_file_location("prithvi_mae", folder / "prithvi_mae.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    # Execute verified source directly, never an unrelated cached bytecode file.
+    source = folder / "prithvi_mae.py"
+    code = source.read_bytes()
+    if hashlib.sha256(code).hexdigest() != PINS[size][source.name]:
+        raise ValueError("Prithvi source changed after verification")
+    module = types.ModuleType("prithvi_mae")
+    module.__file__ = str(source)
+    exec(compile(code, str(source), "exec"), module.__dict__)
     keys = ("img_size", "patch_size", "in_chans", "embed_dim", "depth", "num_heads", "decoder_embed_dim",
             "decoder_depth", "decoder_num_heads", "mlp_ratio", "coords_encoding", "coords_scale_learn")
     model = module.PrithviMAE(num_frames=2, **{k: config[k] for k in keys})
