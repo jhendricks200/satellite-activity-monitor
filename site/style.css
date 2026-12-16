@@ -1262,9 +1262,16 @@ button[aria-selected="true"] .tab-loc {
 }
 .desk {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(350px, 1fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.45fr) minmax(350px, 1fr);
+  align-items: stretch;
   gap: var(--s-6);
+}
+.viewer.plate {
+  position: static;
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .panel {
   min-width: 0;
@@ -1273,6 +1280,8 @@ button[aria-selected="true"] .tab-loc {
   border-radius: var(--radius);
   padding: var(--s-5);
   box-shadow: var(--shadow-plate);
+  display: flex;
+  flex-direction: column;
 }
 .area {
   padding-bottom: var(--s-4);
@@ -1383,26 +1392,50 @@ button[aria-selected="true"] .tab-loc {
   flex-wrap: wrap;
   list-style: none;
   padding: 0;
-  margin: var(--s-4) 0;
+  margin: var(--s-4) 0 0;
   gap: var(--s-2) var(--s-5);
   font-size: var(--text-sm);
 }
-.panel h4 {
-  margin: var(--s-6) 0 var(--s-3);
+.monitor-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--s-6);
+  margin-top: var(--s-6);
+  align-items: start;
 }
-.jump {
+.monitor-onset,
+.monitor-meta {
+  padding: var(--s-6);
+}
+.onset-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+.monitor-meta h4 {
+  margin-bottom: var(--s-3);
+}
+.monitor-meta .sources {
+  margin-top: 0;
+  margin-bottom: var(--s-4);
+}
+.jump {
+  display: inline-flex;
+  align-items: center;
   gap: var(--s-3);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink);
-  margin-bottom: var(--s-3);
 }
 select {
   background: var(--surface);
   max-width: 62%;
+}
+.onset-head select {
+  max-width: none;
 }
 #jump-note {
   font-size: var(--text-sm);
@@ -2312,6 +2345,10 @@ input[type="checkbox"] {
   .desk {
     grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
   }
+  .monitor-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
   .stage-coords {
     display: none;
   }
@@ -2350,7 +2387,7 @@ input[type="checkbox"] {
   }
 
   /* Responsive Monitor desk stacking: keep satellite imagery right at the top */
-  #monitor-panel {
+  #monitor-panel .desk {
     display: flex;
     flex-direction: column;
     gap: var(--s-4);
@@ -2377,25 +2414,6 @@ input[type="checkbox"] {
   #monitor-panel .frame-controls {
     order: -1;
     margin: 0;
-  }
-  #monitor-panel .frame-head {
-    display: none;
-  }
-  #monitor-panel .frame-toolbar {
-    display: flex;
-    gap: var(--s-2);
-  }
-  #frame-select {
-    display: block;
-    flex: 1;
-    max-width: 100%;
-    min-width: 0;
-  }
-  #monitor-frames {
-    display: none;
-  }
-  /* Move Play button cleanly next to date select on mobile via flex order */
-  #monitor-panel .frame-controls {
     display: flex;
     align-items: center;
     gap: var(--s-2);
@@ -2409,8 +2427,19 @@ input[type="checkbox"] {
     display: none;
   }
   #monitor-panel .frame-toolbar {
+    display: flex;
+    gap: var(--s-2);
     flex: 1;
     order: 1;
+  }
+  #frame-select {
+    display: block;
+    flex: 1;
+    max-width: 100%;
+    min-width: 0;
+  }
+  #monitor-frames {
+    display: none;
   }
   #monitor-panel .play-btn {
     min-height: 44px;
@@ -2444,6 +2473,10 @@ input[type="checkbox"] {
   }
   #monitor-panel .panel > *:not(.area, .frame-controls, .legend, .overlay-bar) {
     order: 4;
+  }
+  .monitor-onset,
+  .monitor-meta {
+    padding: var(--s-4);
   }
 
   .bench .meter {

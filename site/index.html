@@ -178,73 +178,83 @@
           </div>
           <div class="tabs" id="monitor-tabs" role="tablist" aria-label="Monitored sites"></div>
         </div>
-        <div class="desk" id="monitor-panel" role="tabpanel">
-          <figure class="viewer" id="monitor-viewer"></figure>
-          <aside class="panel">
-            <div class="area" aria-live="polite" aria-atomic="true">
-              <p>Estimated area flagged</p>
-              <h3 id="monitor-readout"></h3>
-              <p id="through"></p>
-            </div>
-            <div class="frame-controls">
-              <div class="frame-head">
-                <p id="frame-base"></p>
-                <button type="button" class="play-btn" id="monitor-play">Play</button>
+        <div id="monitor-panel" role="tabpanel">
+          <div class="desk">
+            <figure class="viewer plate" id="monitor-viewer"></figure>
+            <aside class="panel">
+              <div class="area" aria-live="polite" aria-atomic="true">
+                <p>Estimated area flagged</p>
+                <h3 id="monitor-readout"></h3>
+                <p id="through"></p>
               </div>
-              <div class="frame-toolbar">
-                <select aria-label="Comparison image date" id="frame-select"></select>
+              <div class="frame-controls">
+                <div class="frame-head">
+                  <p id="frame-base"></p>
+                  <button type="button" class="play-btn" id="monitor-play">Play</button>
+                </div>
+                <div class="frame-toolbar">
+                  <select aria-label="Comparison image date" id="frame-select"></select>
+                  <div
+                    class="frames"
+                    id="monitor-frames"
+                    role="group"
+                    aria-label="Choose the picture on the right"
+                  ></div>
+                </div>
+              </div>
+              <div class="overlay-bar">
+                <span class="overlay-label">Detected change</span>
                 <div
-                  class="frames"
-                  id="monitor-frames"
+                  class="segmented"
+                  id="monitor-overlay-mode"
                   role="group"
-                  aria-label="Choose the picture on the right"
-                ></div>
+                  aria-label="Detected change overlay visibility"
+                >
+                  <button type="button" data-opacity="1" aria-pressed="true">Full</button>
+                  <button type="button" data-opacity="0.5" aria-pressed="false">50%</button>
+                  <button type="button" data-opacity="0" aria-pressed="false">Off</button>
+                </div>
               </div>
-            </div>
-            <div class="overlay-bar">
-              <span class="overlay-label">Detected change</span>
-              <div
-                class="segmented"
-                id="monitor-overlay-mode"
-                role="group"
-                aria-label="Detected change overlay visibility"
-              >
-                <button type="button" data-opacity="1" aria-pressed="true">Full</button>
-                <button type="button" data-opacity="0.5" aria-pressed="false">50%</button>
-                <button type="button" data-opacity="0" aria-pressed="false">Off</button>
+              <p id="monitor-what"></p>
+              <p class="note" id="scene-range"></p>
+              <ul class="legend">
+                <li><span class="swatch new"></span>Began since the previous picture</li>
+                <li><span class="swatch earlier"></span>Began earlier</li>
+              </ul>
+            </aside>
+          </div>
+          <div class="monitor-details">
+            <div class="plate monitor-onset">
+              <div class="onset-head">
+                <h4>Estimated onset of change</h4>
+                <label class="jump"
+                  >Inspect a month
+                  <select id="jump-month"></select
+                ></label>
               </div>
-            </div>
-            <p id="monitor-what"></p>
-            <p class="note" id="scene-range"></p>
-            <ul class="legend">
-              <li><span class="swatch new"></span>Began since the previous picture</li>
-              <li><span class="swatch earlier"></span>Began earlier</li>
-            </ul>
-            <h4>Estimated onset of change</h4>
-            <label class="jump"
-              >Inspect a month
-              <select id="jump-month"></select
-            ></label>
-            <p role="status" id="jump-note"></p>
-            <div class="chart" id="monitor-chart"></div>
-            <p class="note">
-              Hectares of lasting change, by the month the detector estimates it began. These are estimates
-              from imagery, not confirmed dates. <span id="monitor-winter"></span>
-            </p>
-            <details>
-              <summary>Monthly area estimates</summary>
-              <div id="monitor-table"></div>
-            </details>
-            <details>
-              <summary><span id="scene-count"></span></summary>
+              <p role="status" id="jump-note"></p>
+              <div class="chart" id="monitor-chart"></div>
               <p class="note">
-                Each ID is a Sentinel-2 scene that can be looked up in the Copernicus Browser.
+                Hectares of lasting change, by the month the detector estimates it began. These are estimates
+                from imagery, not confirmed dates. <span id="monitor-winter"></span>
               </p>
-              <ul class="scenes" id="monitor-scenes"></ul>
-            </details>
-            <h4>What the site is</h4>
-            <ul class="sources" id="monitor-sources"></ul>
-          </aside>
+            </div>
+            <div class="plate monitor-meta">
+              <h4>What the site is</h4>
+              <ul class="sources" id="monitor-sources"></ul>
+              <details>
+                <summary>Monthly area estimates</summary>
+                <div id="monitor-table"></div>
+              </details>
+              <details>
+                <summary><span id="scene-count"></span></summary>
+                <p class="note">
+                  Each ID is a Sentinel-2 scene that can be looked up in the Copernicus Browser.
+                </p>
+                <ul class="scenes" id="monitor-scenes"></ul>
+              </details>
+            </div>
+          </div>
         </div>
         <nav class="view-pager" aria-label="Section navigation">
           <a href="#overview" data-nav="overview">Overview</a>
@@ -572,7 +582,7 @@
         </div>
         <div class="tabs" id="check-tabs" role="tablist" aria-label="Validation sites"></div>
         <div class="desk" id="check-panel" role="tabpanel">
-          <figure class="viewer" id="check-viewer"></figure>
+          <figure class="viewer plate" id="check-viewer"></figure>
           <aside class="panel">
             <h3 id="check-name"></h3>
             <p id="check-what"></p>
