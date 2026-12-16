@@ -1,4 +1,4 @@
-// Facility Change Monitor. Reads data.json (written by build_site.py) and fills the page.
+// Satellite Activity Monitor. Reads data.json (written by build_site.py) and fills the page.
 // Plain HTML, CSS and JavaScript, no libraries.
 
 const $ = (id) => document.getElementById(id);
@@ -173,7 +173,7 @@ function initRouter(data) {
       (name === "overview"
         ? ""
         : $("navigation").querySelector("[aria-current]").textContent.trim() + " | ") +
-      "Facility Change Monitor";
+      "Satellite Activity Monitor";
   }
   document.addEventListener("click", (e) => {
     const link = e.target.closest('a[href^="#"]');
