@@ -79,9 +79,10 @@ function table(headers, rows) {
 const win = (text) => el("td", { class: "win nowrap" }, text);
 const nowrapCell = (text) => el("td", { class: "nowrap" }, text);
 function f1Cell(value, isWinner = false) {
-  const td = el("td", { class: `metric-bar nowrap${isWinner ? " win" : ""}` }, number(value, 3));
-  td.style.setProperty("--bar", `${Math.round(Math.max(0, Math.min(1, value)) * 84)}%`);
-  return td;
+  const pct = Math.round(Math.max(0, Math.min(1, value)) * 100);
+  const bar = el("span", { class: "cell-meter", "aria-hidden": "true", style: `--val:${pct}%` });
+  const val = el("span", { class: "cell-val" }, number(value, 3));
+  return el("td", { class: `metric-cell nowrap${isWinner ? " win" : ""}` }, bar, val);
 }
 
 // ---- Dark / Light Theme Toggle -------------------------------------------
@@ -146,6 +147,13 @@ function initRouter(data) {
     for (const a of document.querySelectorAll(".mast-nav a")) {
       if (a.dataset.nav === name) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
+    }
+    if (name === "model") {
+      const subTarget = key === "training" || key === "earlier" ? "#" + key : "#model";
+      for (const a of document.querySelectorAll("#model-subnav a")) {
+        if (a.getAttribute("href") === subTarget) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      }
     }
     if (name === "monitor") {
       monitor ??= renderMonitored(data.monitored);
@@ -262,7 +270,7 @@ function renderOpening(data) {
       "figcaption",
       {},
       el("div", {}, el("h3", {}, label), el("p", {}, area)),
-      el("strong", {}, el("small", {}, "F1"), stat),
+      el("strong", { class: i ? "score-miss" : "score-good" }, el("small", {}, "F1"), stat),
     );
     const figure = el(
       "figure",
@@ -750,7 +758,13 @@ function renderMonitored(sites) {
 
   $("monitor-tabs").replaceChildren(
     ...sites.map((site, index) => {
-      const tab = el("button", { type: "button", role: "tab" }, site.name.split(" ")[0]);
+      const region = site.name.split(", ")[1] || "";
+      const tab = el(
+        "button",
+        { type: "button", role: "tab" },
+        el("span", {}, site.name.split(" ")[0]),
+        ...(region ? [el("span", { class: "tab-loc" }, region)] : []),
+      );
       tab.addEventListener("click", () => showSite(index));
       return tab;
     }),
@@ -801,10 +815,10 @@ function renderTimeline(site, uptoMonth, onSelectMonth) {
     return;
   }
   const width = 520,
-    height = 200,
-    left = 32,
-    bottom = 36,
-    top = 22;
+    height = 216,
+    left = 34,
+    bottom = 34,
+    top = 36;
   const barSpace = (width - left) / rows.length;
   const barWidth = Math.max(3, barSpace - 2);
   const peak = Math.max(...rows.map((row) => row.hectares));
@@ -839,7 +853,7 @@ function renderTimeline(site, uptoMonth, onSelectMonth) {
         const xGap = left + index * barSpace - 2;
         add("rect", { class: "snow-band", x: xGap, y: top, width: 4, height: height - top - bottom });
         if (!snowLabelPlaced) {
-          add("text", { class: "snow-label", x: xGap + 4, y: top - 7 }, "Shaded vertical gaps: Nov-Mar snow");
+          add("text", { class: "snow-label", x: left, y: 14 }, "Shaded vertical gaps: Nov-Mar snow");
           snowLabelPlaced = true;
         }
       }
@@ -847,6 +861,7 @@ function renderTimeline(site, uptoMonth, onSelectMonth) {
   }
 
   let cursorX = null;
+  let peakLabel = null;
   rows.forEach((row, index) => {
     const x = left + index * barSpace + 1;
     const barTop = y(row.hectares);
@@ -876,12 +891,12 @@ function renderTimeline(site, uptoMonth, onSelectMonth) {
       rx: Math.min(2, barWidth / 2),
       "pointer-events": "none",
     });
-    if (row.hectares === peak) {
-      add(
-        "text",
-        { class: "value", x: x + barWidth / 2, y: barTop - 5, "text-anchor": "middle" },
-        `${number(row.hectares, peak < 10 ? 1 : 0)} ha`,
-      );
+    if (row.hectares === peak && !peakLabel) {
+      peakLabel = {
+        x: Math.min(width - 28, Math.max(left + 24, x + barWidth / 2)),
+        y: Math.max(top - 6, barTop - 10),
+        text: `${number(row.hectares, peak < 10 ? 1 : 0)} ha`,
+      };
     }
     const year = row.month.slice(0, 4);
     const startsYear = index === 0 || rows[index - 1].month.slice(0, 4) !== year;
@@ -895,11 +910,17 @@ function renderTimeline(site, uptoMonth, onSelectMonth) {
   if (cursorX !== null && uptoMonth < rows[rows.length - 1].month) {
     add("line", { class: "cursor-line", x1: cursorX, x2: cursorX, y1: top, y2: height - bottom });
   }
+  // Draw peak annotation last so its halo cleanly clears gridlines and cursor line
+  if (peakLabel) {
+    add("text", { class: "value", x: peakLabel.x, y: peakLabel.y, "text-anchor": "middle" }, peakLabel.text);
+  }
   $("monitor-chart").replaceChildren(svg);
 }
 
 function showTip(x, y, text) {
   const tip = $("tip");
+  const wasVisible = !tip.hidden;
+  tip.classList.toggle("instant", wasVisible);
   tip.textContent = text;
   const clampedX = Math.max(84, Math.min(window.innerWidth - 84, x));
   const clampedY = Math.max(44, y);
@@ -908,7 +929,9 @@ function showTip(x, y, text) {
   tip.hidden = false;
 }
 function hideTip() {
-  $("tip").hidden = true;
+  const tip = $("tip");
+  tip.hidden = true;
+  tip.classList.remove("instant");
 }
 
 // ---- Scorecard -----------------------------------------------------------
@@ -1055,7 +1078,7 @@ function renderFarmDeltas(farms, names) {
   const max = Math.max(...rows.map(({ delta }) => Math.abs(delta))) || 1;
   $("farm-deltas").replaceChildren(
     ...rows.sort((a, b) => b.delta - a.delta).map(({ label, delta }) =>
-      el("div", { class: "farm-row" },
+      el("div", { class: `farm-row ${delta < 0 ? "is-loss" : "is-gain"}` },
         el("span", {}, label),
         el("span", { class: "farm-axis", "aria-hidden": true },
           el("span", { class: delta < 0 ? "loss" : "gain", style: `width:${50 * Math.abs(delta) / max}%` }),

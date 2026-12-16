@@ -10,6 +10,7 @@
     />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="data:," />
+    <link rel="preload" href="fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="img/eaton_fire/after.jpg" as="image" />
     <script>
@@ -80,7 +81,7 @@
 
       <section id="overview" class="view" data-view="overview">
         <div class="opening">
-          <div>
+          <div class="opening-title">
             <h1>Detecting change<br />with Sentinel-2</h1>
             <p class="byline">By John Hendricks</p>
           </div>
@@ -96,14 +97,16 @@
             </div>
           </div>
         </div>
-        <div class="comparison" id="comparison" data-active="0">
+        <div class="comparison plate" id="comparison" data-active="0">
           <div class="plate-head">
             <h2>Eaton Fire <span>Altadena, California</span></h2>
+            <span class="stamp">Sentinel-2, July 2025</span>
+          </div>
+          <div class="plate-controls">
             <div class="key">
               <span><i class="swatch new"></i>Flagged area</span
               ><span><i class="swatch outline"></i>Official fire perimeter</span>
             </div>
-            <span class="stamp">Sentinel-2, July 2025</span>
             <button
               id="overlay"
               type="button"
@@ -124,41 +127,46 @@
           </div>
         </div>
         <div class="story" id="decision">
-          <div>
-            <h2>Why I kept the simpler detector</h2>
-            <div class="scarlet-head">
-              <h3>Scarlet Solar, California</h3>
-              <label><input id="scarlet-toggle" type="checkbox" checked /> Prithvi 300M</label>
+          <h2 class="story-heading">Why I kept the simpler detector</h2>
+          <div class="story-grid">
+            <div class="scarlet-plate plate">
+              <div class="scarlet-head">
+                <h3>Scarlet Solar, California</h3>
+                <label><input id="scarlet-toggle" type="checkbox" checked /> Prithvi 300M</label>
+              </div>
+              <figure id="scarlet"></figure>
             </div>
-            <figure id="scarlet"></figure>
-          </div>
-          <div>
-            <p>
-              Prithvi 300M detected 93% of the mapped panel area at Scarlet. It also flagged 436 hectares
-              outside the farm. On the Eaton Fire, the same model missed almost the entire burn scar.
-            </p>
-            <p>
-              The revised rules passed my selection test. Across four solar farms, the pooled F1 score rose
-              from 0.218 to 0.330. Most of that gain came from Scarlet. At two farms, the score fell.
-            </p>
-            <figure class="farm-change">
-              <figcaption>Change in F1 with the revised rules</figcaption>
-              <div id="farm-deltas"></div>
-              <small>The original detector’s crop filter was off for this comparison. It runs with the filter on at the monitored sites.</small>
-            </figure>
-            <p>
-              I kept the original detector at all three monitored sites. Their true accuracy is still unknown.
-              The monitor estimates where the ground changed and when. Imagery alone cannot establish intent.
-            </p>
-            <a href="#scorecard" data-nav="scorecard">See the failures and corrections</a>
+            <div class="story-body">
+              <p>
+                Prithvi 300M detected 93% of the mapped panel area at Scarlet. It also flagged 436 hectares
+                outside the farm. On the Eaton Fire, the same model missed almost the entire burn scar.
+              </p>
+              <p>
+                The revised rules passed my selection test. Across four solar farms, the pooled F1 score rose
+                from 0.218 to 0.330. Most of that gain came from Scarlet. At two farms, the score fell.
+              </p>
+              <figure class="farm-change">
+                <figcaption>Change in F1 with the revised rules</figcaption>
+                <div id="farm-deltas"></div>
+                <small>The original detector’s crop filter was off for this comparison. It runs with the filter on at the monitored sites.</small>
+              </figure>
+              <p>
+                I kept the original detector at all three monitored sites. Their true accuracy is still unknown.
+                The monitor estimates where the ground changed and when. Imagery alone cannot establish intent.
+              </p>
+              <a class="story-link" href="#scorecard" data-nav="scorecard">See the failures and corrections</a>
+            </div>
           </div>
         </div>
-        <a class="feature" href="#monitor" data-nav="monitor">
-          <img src="img/alabuga/2026-07.jpg" loading="lazy" alt="Alabuga in July 2026" />
-          <div>
+        <a class="feature plate" href="#monitor" data-nav="monitor">
+          <div class="feature-media">
+            <img src="img/alabuga/2026-07.jpg" loading="lazy" alt="Alabuga in July 2026" />
+          </div>
+          <div class="feature-copy">
             <h2>Alabuga, 2020 to 2026</h2>
+            <p class="feature-coords">55.82°N, 52.03°E · Tatarstan, Russia</p>
             <p id="alabuga-summary"></p>
-            <span>Open the satellite viewer</span>
+            <span class="feature-cta">Open the satellite viewer</span>
           </div>
         </a>
       </section>
@@ -178,16 +186,20 @@
               <h3 id="monitor-readout"></h3>
               <p id="through"></p>
             </div>
-            <p id="frame-base"></p>
-            <div class="frame-toolbar">
-              <select aria-label="Comparison image date" id="frame-select"></select>
-              <button type="button" class="play-btn" id="monitor-play">Play</button>
-              <div
-                class="frames"
-                id="monitor-frames"
-                role="group"
-                aria-label="Choose the picture on the right"
-              ></div>
+            <div class="frame-controls">
+              <div class="frame-head">
+                <p id="frame-base"></p>
+                <button type="button" class="play-btn" id="monitor-play">Play</button>
+              </div>
+              <div class="frame-toolbar">
+                <select aria-label="Comparison image date" id="frame-select"></select>
+                <div
+                  class="frames"
+                  id="monitor-frames"
+                  role="group"
+                  aria-label="Choose the picture on the right"
+                ></div>
+              </div>
             </div>
             <div class="overlay-bar">
               <span class="overlay-label">Detected change</span>
@@ -250,15 +262,16 @@
             Training on city imagery was a separate experiment.
           </p>
         </div>
-        <nav class="subnav" aria-label="Benchmark sections">
-          <a href="#model">Model results</a><a href="#training">Training cost</a
-          ><a href="#earlier">Earlier network</a><a href="#corrections">Corrections</a
+        <nav class="subnav" id="model-subnav" aria-label="Benchmark sections">
+          <a href="#model" aria-current="true">Model results</a><a href="#training">Training cost</a
+          ><a href="#earlier">Earlier network</a><a class="subnav-jump" href="#corrections">Corrections</a
           ><a
+            class="subnav-ext"
             href="https://github.com/jhendricks200/facility-change-monitor/blob/67d5ee87cc2d471c59e76fbf6df5e02c404e75de/docs/M4_COMPARISON_PROTOCOL.md#L129-L149"
             >Evaluation protocol</a
           >
         </nav>
-        <div id="model-visual"></div>
+        <div class="plate bench-plate" id="model-visual"></div>
         <div class="explain">
           <div>
             <h3>Why the baseline has two solar scores</h3>
@@ -448,7 +461,7 @@
             </p>
           </article>
 
-          <figure class="gemini wide">
+          <figure class="gemini plate wide">
             <div>
               <img loading="lazy" src="img/solar_gemini/before.jpg" alt="Bare ground in July 2020" /><span
                 >July 2020</span
@@ -677,7 +690,7 @@
           </p>
         </div>
         <div class="repro-grid">
-          <div>
+          <div class="repro-specs plate">
             <h3>Prithvi 300M</h3>
             <p>Trained on solar farms, evaluated on the Eaton Fire</p>
             <dl class="stats">
@@ -707,7 +720,7 @@
               >
             </div>
           </div>
-          <div>
+          <div class="repro-verify plate">
             <h3>Count the flagged pixels</h3>
             <p>
               Run from the
@@ -728,8 +741,10 @@ with np.load("out/m4/v5/flag_maps_300M.npz") as data:
     print(pixels, pixels * 0.01)</code></pre>
             </div>
             <div class="result">
-              <strong>450 pixels</strong><strong>4.5 hectares</strong
-              ><a
+              <div class="result-metrics">
+                <strong>450 pixels</strong><strong>4.5 hectares</strong>
+              </div>
+              <a
                 href="https://github.com/jhendricks200/facility-change-monitor/blob/67d5ee87cc2d471c59e76fbf6df5e02c404e75de/out/m4/v5/flag_maps_300M.npz"
                 >Open prediction mask</a
               >
@@ -739,7 +754,7 @@ with np.load("out/m4/v5/flag_maps_300M.npz") as data:
             </p>
           </div>
         </div>
-        <div class="story">
+        <div class="repro-story">
           <h3>What you can reproduce</h3>
           <div>
             <p>
