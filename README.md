@@ -210,3 +210,9 @@ What the benchmark can and cannot show: OSCD is 24 Sentinel-2 image pairs
 (14 for training, 10 for testing), labelled mostly for urban growth. A score
 on it measures skill at urban change. It says nothing reliable about fire
 damage, demolition or earthworks, and it will not be presented as if it did.
+
+## License
+
+The code is released under the [MIT License](LICENSE). Imagery, reference
+data, pretrained models and typefaces keep the terms of their sources,
+listed in [Data and credits](docs/SOURCES.md).

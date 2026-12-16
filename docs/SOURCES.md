@@ -38,5 +38,5 @@ those downloads and fine-tuned Prithvi weights.
 
 The [font directory](../site/fonts/) includes the SIL Open Font License
 notices for Archivo, Besley, IBM Plex and Newsreader. Upstream licenses
-apply to their respective materials. No project-wide software license
-has been selected.
+apply to their respective materials. The project's own code is released
+under the [MIT License](../LICENSE).
