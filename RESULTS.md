@@ -328,7 +328,7 @@ rescore of every site.
 
 This is the first test of the detector against independent ground truth for
 construction. The protocol is `docs/M3_CONSTRUCTION_PROTOCOL.md`. It was
-committed (df0cdcc) before the truth data was downloaded and before any
+committed (8a370b8) before the truth data was downloaded and before any
 imagery for these sites was read.
 
 Ground truth is the U.S. Large-Scale Solar Photovoltaic Database, version
@@ -418,9 +418,9 @@ blind sites (these two have now been seen) and a rescore of every site.
 
 # Milestone 4: does a more complex method earn its cost?
 
-The protocol is `docs/M4_COMPARISON_PROTOCOL.md`, frozen in commit a4d8f60
+The protocol is `docs/M4_COMPARISON_PROTOCOL.md`, frozen in commit c4d5d42
 before anything was run. Every version's code, settings, weights and
-threshold were committed in 5b0a472, before any imagery of the four test
+threshold were committed in a7aaf1c, before any imagery of the four test
 farms was read. Raw numbers are in `out/m4/`. Earlier results above are
 unchanged.
 
@@ -597,7 +597,7 @@ and 8.1 at Shahroud (V1: 0). None of those has ground truth.
 Run because the escalation rule's condition was met (V3 was well above the
 mathematical detectors on both tracks). Same data, labels and recipe as V3,
 on the same machine. Its weights' fingerprints, kept pass and threshold were
-committed (ad2e620, 98393dc) before it was scored. The test farms had been
+committed (d074ad9, f98df7e) before it was scored. The test farms had been
 scored once already by V1 to V3, and nothing was adjusted in between. The
 first run's files are kept in `out/m4/first_run/`, and the rerun reproduces
 every earlier number exactly.
@@ -686,7 +686,7 @@ version, the seconds, the peak memory and the weights' fingerprints.
 
 Run once on 15 December 2026 on a rented NVIDIA L4 graphics card in Google
 Colab, by a coding agent on John's computer following `docs/V5_RUN.md`,
-with the code at commit b048c66 and the bundled pictures. TF32 was off.
+with the code at commit 9c6dcd6 and the bundled pictures. TF32 was off.
 Peak card memory was 10.3 GB. The run used 2.05 compute units of an
 existing subscription and no new money. The files that came back are in
 `out/m4/v5/`. The weights (1.2 GB each) stay on John's computer, with

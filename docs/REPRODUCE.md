@@ -139,3 +139,12 @@ before using downloaded or cached files. A mismatch stops the run. Keep
 old caches separate if comparing model revisions. The pins establish a
 reference for future runs. The original upstream revisions were not recorded.
 Source catalogs, hardware and library versions can also change results.
+
+## Commit ids
+
+Commit messages were cleaned before this repository was published, which
+changed every commit id. The ids cited in `RESULTS.md` and the protocols
+are the public ones. Run outputs under `out/` and `site/data.json` keep the
+ids they were written with during development: `b048c66` is `9c6dcd6` here
+and `366f015` is `c308180`. The Milestone 2 protocol commit `d7fc9fb` was
+folded into the Milestone 2 merge and has no separate commit here.

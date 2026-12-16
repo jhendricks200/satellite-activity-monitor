@@ -20,7 +20,7 @@ misses, and is the gain worth its cost in computing?
 
 | Version | What it is |
 |---|---|
-| V1 | The detector as it stands (`monitor/detect.py` at commit 3e64137) |
+| V1 | The detector as it stands (`monitor/detect.py` at commit 34471ef) |
 | V2 | A revised mathematical detector, still a per-pixel rule with no training |
 | V3 | Prithvi-EO-2.0 tiny (about 5 million weights), fine-tuned on this machine's processors |
 | V4 | Prithvi-EO-2.0 100M, fine-tuned on this machine, only if the escalation rule below is met |
