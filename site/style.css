@@ -547,6 +547,57 @@ h1 {
 .feature h2 {
   font-size: clamp(32px, 3vw, 46px);
 }
+.story {
+  scroll-margin-top: 76px;
+}
+.farm-change {
+  margin-top: clamp(22px, 2vw, 34px);
+  font-size: clamp(14px, 1.12vw, 18px);
+}
+.farm-change figcaption {
+  font-weight: 600;
+  margin-bottom: 0.7em;
+}
+.farm-change small {
+  display: block;
+  color: var(--muted);
+  font-size: max(13px, 0.91em);
+  line-height: 1.45;
+  margin-top: 0.85em;
+}
+.farm-row {
+  display: grid;
+  grid-template-columns: 6em 1fr 3.6em;
+  column-gap: 0.8em;
+  line-height: 2.2;
+}
+.farm-row > :last-child {
+  text-align: right;
+  font-weight: 550;
+}
+.farm-axis {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.farm-axis::before {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 auto;
+  border-right: 1px solid var(--line-strong);
+}
+.farm-axis span {
+  position: absolute;
+  height: 0.9em;
+}
+.farm-axis .gain {
+  left: 50%;
+  background: var(--accent);
+}
+.farm-axis .loss {
+  right: 50%;
+  background: var(--muted);
+}
 .story p,
 .feature p {
   margin-bottom: 1.3em;

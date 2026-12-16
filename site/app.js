@@ -107,7 +107,7 @@ function initTheme() {
 
 // Keep route changes independent of the comparison controls.
 
-const sections = { training: "model", earlier: "model", corrections: "scorecard" };
+const sections = { decision: "overview", training: "model", earlier: "model", corrections: "scorecard" };
 let monitor, validation;
 function updateAddress(name, fields) {
   if (!$(name).hidden) history.replaceState(null, "", "#" + name + "?" + new URLSearchParams(fields));
@@ -1004,6 +1004,31 @@ function renderScorecard(data) {
   );
 }
 
+function renderFarmDeltas(farms, names) {
+  const labels = {
+    solar_test_east_1: "Orion III",
+    solar_test_east_2: "Mockingbird",
+    solar_test_west_1: "Scarlet",
+    solar_test_west_2: "Hecate Frye",
+  };
+  const rows = Object.entries(farms).map(([id, { name, versions }]) => ({
+    label: labels[id] || name.split(",")[0],
+    delta: versions[names.v2].f1 - versions[names.v1].f1,
+  }));
+  const max = Math.max(...rows.map(({ delta }) => Math.abs(delta))) || 1;
+  $("farm-deltas").replaceChildren(
+    ...rows.sort((a, b) => b.delta - a.delta).map(({ label, delta }) =>
+      el("div", { class: "farm-row" },
+        el("span", {}, label),
+        el("span", { class: "farm-axis", "aria-hidden": true },
+          el("span", { class: delta < 0 ? "loss" : "gain", style: `width:${50 * Math.abs(delta) / max}%` }),
+        ),
+        el("span", {}, (delta < 0 ? "−" : delta > 0 ? "+" : "") + number(Math.abs(delta), 3)),
+      ),
+    ),
+  );
+}
+
 // ---- Three versions on unseen sites --------------------------------------
 function renderVersions(v) {
   const farms = v.solar.all_four_farms,
@@ -1053,6 +1078,7 @@ function renderVersions(v) {
     card["300M"].guard.yelabuga_control.flagged_percent,
     card.tiny.guard.yelabuga_control.flagged_percent,
   ]);
+  renderFarmDeltas(v.solar.farms, names);
   const farmScores = (versions) => [names.v1, names.v2, names.v4].map((name) => f1Cell(versions[name].f1));
   const splitRows = Object.values(v.solar.farms).map((farm) => [
     farm.name.split(",")[0],

@@ -123,15 +123,23 @@
             <a href="#reproduce" data-nav="reproduce">How I scored this</a>
           </div>
         </div>
-        <div class="story">
+        <div class="story" id="decision">
           <div>
             <h2>Why I kept the simpler detector</h2>
+            <figure class="farm-change">
+              <figcaption>Change in F1 with the revised rules</figcaption>
+              <div id="farm-deltas"></div>
+              <small>The original detector’s crop filter was off for this comparison. It runs with the filter on at the monitored sites.</small>
+            </figure>
           </div>
           <div>
             <p>
-              Prithvi found solar farms the original rules missed. Those same solar weights missed almost the
-              entire burn scar. The revised rules passed my selection test, but most of the improvement came
-              from one farm.
+              The revised rules passed my selection test. Across four solar farms, the pooled F1 score rose
+              from 0.218 to 0.330. Most of that gain came from Scarlet. At two farms, the score fell.
+            </p>
+            <p>
+              Prithvi found solar farms the original rules missed. The same model missed almost the entire
+              Eaton Fire burn scar.
             </p>
             <p>
               I kept the original detector at all three monitored sites. Their true accuracy is still unknown.
