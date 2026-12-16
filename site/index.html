@@ -9,8 +9,8 @@
       content="Detecting physical changes in free Sentinel-2 satellite imagery, estimating when they occurred, and scoring the method in the open."
     />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="mark.svg" />
-    <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="img/eaton_fire/after.jpg" as="image" />
     <script>
       (function () {
@@ -27,9 +27,7 @@
     <a class="skip" href="#top">Skip to content</a>
     <header class="mast">
       <div class="shell">
-        <a class="mast-name" href="#overview" data-nav="overview"
-          ><i class="mark" aria-hidden="true"></i>Facility Change Monitor</a
-        >
+        <a class="mast-name" href="#overview" data-nav="overview">Facility Change Monitor</a>
         <nav class="mast-nav" id="navigation" aria-label="Sections">
           <a href="#overview" data-nav="overview" aria-current="page">Overview</a>
           <a href="#monitor" data-nav="monitor">Monitor</a>
@@ -37,9 +35,7 @@
           <a href="#scorecard" data-nav="scorecard">Scorecard</a>
           <a href="#validation" data-nav="validation">Validation</a>
           <a href="#method" data-nav="method">Method</a>
-          <a class="reproduce-link" href="#reproduce" data-nav="reproduce"
-            ><span aria-hidden="true">&lt; &gt;</span> Reproduce results</a
-          >
+          <a class="reproduce-link" href="#reproduce" data-nav="reproduce">Reproduce results</a>
         </nav>
         <button
           type="button"
@@ -85,13 +81,14 @@
       <section id="overview" class="view" data-view="overview">
         <div class="opening">
           <div>
-            <p class="eyebrow">Satellite change detection <span>/</span> John Hendricks</p>
-            <h1>Why I kept the<br /><em>simpler detector</em></h1>
+            <h1>Detecting change<br />with Sentinel-2</h1>
+            <p class="byline">By John Hendricks</p>
           </div>
           <div class="intro">
             <p>
-              I use Sentinel-2 imagery to track when facilities change. I fine-tuned NASA and IBM’s Prithvi
-              300M on 24 solar farms. It scored 0.848 F1 on four unseen farms and 0.002 on the Eaton Fire.
+              I tested whether NASA and IBM’s Prithvi could replace the rules I use to monitor three
+              facilities. After fine-tuning on 24 solar farms, Prithvi 300M scored 0.848 F1 on four unseen
+              farms and 0.002 on the Eaton Fire.
             </p>
             <div class="links">
               <a href="#model" data-nav="model">Compare all six runs</a
@@ -106,7 +103,7 @@
               <span><i class="swatch new"></i>Flagged area</span
               ><span><i class="swatch outline"></i>Official fire perimeter</span>
             </div>
-            <span class="stamp">Sentinel-2 &nbsp; / &nbsp; July 2025</span>
+            <span class="stamp">Sentinel-2, July 2025</span>
             <button
               id="overlay"
               type="button"
@@ -128,8 +125,7 @@
         </div>
         <div class="story">
           <div>
-            <p class="eyebrow">The deployment decision</p>
-            <h2>Why the original rules stayed</h2>
+            <h2>Why I kept the simpler detector</h2>
           </div>
           <div>
             <p>
@@ -147,8 +143,7 @@
         <a class="feature" href="#monitor" data-nav="monitor">
           <img src="img/alabuga/2026-07.jpg" loading="lazy" alt="Alabuga in July 2026" />
           <div>
-            <p class="eyebrow">Inside the monitor</p>
-            <h2>Six years of change</h2>
+            <h2>Alabuga, 2020 to 2026</h2>
             <p id="alabuga-summary"></p>
             <span>Open the satellite viewer</span>
           </div>
@@ -158,7 +153,6 @@
       <section id="monitor" class="view band" data-view="monitor" hidden>
         <div class="monitor-head">
           <div>
-            <p class="eyebrow">Monitored sites</p>
             <h2 id="monitor-name">Monitor</h2>
           </div>
           <div class="tabs" id="monitor-tabs" role="tablist" aria-label="Monitored sites"></div>
@@ -236,8 +230,7 @@
       <section id="model" class="view band" data-view="model" hidden>
         <div class="section-head">
           <div>
-            <p class="eyebrow">Model comparison</p>
-            <h2>Where Prithvi wins</h2>
+            <h2>Model benchmarks</h2>
           </div>
           <p>
             Prithvi 100M led on solar with 0.906 F1. With the same weights, it scored 0.148 on the Eaton Fire.
@@ -275,8 +268,7 @@
         </p>
         <div class="decision">
           <div>
-            <p class="eyebrow">The replacement test</p>
-            <h3>One farm drove the gain</h3>
+            <h3>Results by solar farm</h3>
             <p>
               The revised detector beat the original on pooled solar F1 by 0.112. It also stayed within 0.05
               at both fires and flagged 0.40% of the control town, below the 1% limit.
@@ -329,7 +321,7 @@
         </div>
 
         <div id="earlier" class="model-block model-earlier">
-          <h3>The earlier experiment: why the simpler model won</h3>
+          <h3>The first network failed the wildfire test</h3>
           <div class="editorial-split">
             <div class="editorial-main">
               <p>
@@ -380,7 +372,7 @@
 
         <div class="cards">
           <article class="card measured">
-            <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Measured</p>
+            <p class="card-status">Measured</p>
             <h3>Wildfire burn scars</h3>
             <p>
               The detector's flagged area, scored pixel by pixel against official fire perimeters from the
@@ -398,7 +390,7 @@
           </article>
 
           <article class="card measured">
-            <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Measured</p>
+            <p class="card-status">Measured</p>
             <h3>A control town with no known change</h3>
             <div id="score-control"></div>
             <p class="note">
@@ -409,7 +401,7 @@
           </article>
 
           <article class="card missed">
-            <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Measured: a miss</p>
+            <p class="card-status">Known miss</p>
             <h3>Construction, tested on two solar farms</h3>
             <p>
               The detector's flagged area, scored pixel by pixel against the outlines of two solar farms that
@@ -428,7 +420,7 @@
           </article>
 
           <article class="card missed">
-            <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Measured: a miss</p>
+            <p class="card-status">Known miss</p>
             <h3>Building on bare desert</h3>
             <div id="score-desert"></div>
             <p>
@@ -458,8 +450,7 @@
               /><span>July 2025</span>
             </div>
             <figcaption>
-              <p class="eyebrow">Gemini Solar &nbsp; / &nbsp; Nevada</p>
-              <h3>A farm the detector missed</h3>
+              <h3>Gemini Solar, Nevada</h3>
               <p>
                 Clearing vegetation changes the spectral ratios the detector measures. On pale desert ground,
                 the new panels barely changed those ratios. The original detector flagged half a hectare, all
@@ -470,7 +461,7 @@
             </figcaption>
           </figure>
           <article class="card measured wide">
-            <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Measured</p>
+            <p class="card-status">Measured</p>
             <h3>Solar farm construction, every version on four unseen farms</h3>
             <p>
               The second and third largest solar farms of 2024 on each side of the country, picked by rule.
@@ -481,7 +472,7 @@
           </article>
 
           <article class="card unmeasured wide">
-            <p class="card-status"><span class="status-mark" aria-hidden="true"></span>Not yet measured</p>
+            <p class="card-status">Not yet measured</p>
             <h3>Construction and strike damage at the monitored sites</h3>
             <div class="unmeasured-grid">
               <div>
@@ -583,86 +574,89 @@
       <section id="method" class="view band" data-view="method" hidden>
         <div class="section-head">
           <h2>Method and limits</h2>
+          <p>
+            The monitor compares each pixel with its own history. The date it reports is the first month a
+            change appears to have lasted.
+          </p>
         </div>
 
-        <div class="links method-links">
-          <a
-            href="https://github.com/jhendricks200/facility-change-monitor/blob/67d5ee87cc2d471c59e76fbf6df5e02c404e75de/monitor/detect.py"
-            >Detector code</a
-          ><a
-            href="https://github.com/jhendricks200/facility-change-monitor/blob/67d5ee87cc2d471c59e76fbf6df5e02c404e75de/docs/M2_PROTOCOL.md"
-            >Blind test protocol</a
-          ><a
-            href="https://github.com/jhendricks200/facility-change-monitor/blob/67d5ee87cc2d471c59e76fbf6df5e02c404e75de/docs/M3_CONSTRUCTION_PROTOCOL.md"
-            >Construction protocol</a
-          ><a
-            href="https://github.com/jhendricks200/facility-change-monitor/blob/67d5ee87cc2d471c59e76fbf6df5e02c404e75de/docs/M4_COMPARISON_PROTOCOL.md"
-            >Model protocol</a
-          >
-        </div>
         <div class="columns">
           <ol class="steps">
             <li>
-              <strong>Find the scenes.</strong> Sentinel-2 scenes over the site are listed from a free public
-              catalogue. A scene is one image tile from one overflight, and a satellite comes over about every
-              five days. Scenes whose whole tile is rated at least 50% cloudy are left out at this step.
+              <strong>Select the satellite scenes</strong>Sentinel-2 passes over a site roughly every five
+              days. Each scene covers one tile from one pass. I exclude tiles with at least 50% cloud cover.
             </li>
             <li>
-              <strong>Keep only clear pixels.</strong> In the scenes that remain, cloud, cloud shadow, haze,
-              snow and missing data are removed pixel by pixel. A scene with less than a tenth of the site
-              clear is dropped.
+              <strong>Remove obscured pixels</strong>The monitor masks clouds, cloud shadows, cirrus, snow and
+              missing data. It drops a scene if less than 10% of the site is clear.
             </li>
             <li>
-              <strong>One picture per month.</strong> The clear views in each month are combined into a median
-              picture.
+              <strong>Build a monthly image</strong>For each pixel, the monitor takes the median of the clear
+              observations that month.
             </li>
             <li>
-              <strong>Compare each pixel with its own past.</strong> Four spectral indices (vegetation,
-              built-up, bare soil, burn) are compared between a reference period and the most recent six
-              months. A pixel passes the first test when any index shifts by more than 0.15 and by more than
-              three times its usual variation. At monitored sites a seasonal vegetation filter then excludes
-              cropland. Patches under 0.3 hectares are dropped.
+              <strong>Measure the change</strong>The detector compares vegetation, built-up land, bare soil
+              and burn indices across the reference period and the latest six months. At least one index must
+              shift by more than 0.15 and more than three times its usual variation. At monitored sites, a
+              seasonal vegetation filter excludes cropland. The detector discards patches smaller than 0.3
+              hectares.
             </li>
             <li>
-              <strong>Date it.</strong> The estimated month is when the pixel moved to its new state and
-              stayed there.
+              <strong>Estimate when it began</strong>The detector finds the first month a pixel crosses
+              halfway toward its new state and stays beyond that point in at least 90% of clear months from
+              then on.
             </li>
           </ol>
-          <div>
-            <h4>What the imagery can and cannot resolve</h4>
+          <aside>
+            <h3>Image resolution</h3>
             <p>
               Visible and near-infrared bands are 10 metres a pixel. The shortwave infrared bands and the
               cloud layer are 20 metres, and resampling them adds no detail. The smallest change reported is
               0.3 hectares. Large buildings, earthworks and burn scars are visible. Vehicles, equipment and
               small structures are not.
             </p>
-            <h4>Estimated months and confirmed dates</h4>
+            <h3>Estimated and confirmed dates</h3>
             <p>
               The onset month is an estimate from imagery. At Alabuga the reference period runs from April
               2019 through October 2020. July 2020 is the first photograph in the viewer. A confirmed date
               comes from an official record and exists only for the validation sites.
             </p>
-            <h4>Imagery</h4>
+            <h3>Data sources</h3>
             <p>
               Contains modified Copernicus Sentinel data, 2019 to 2026, read from the Earth Search catalogue.
               Fire perimeters are from the National Interagency Fire Center. Solar farm outlines are from the
               U.S. Large-Scale Solar Photovoltaic Database, version 4.0 (U.S. Geological Survey and Lawrence
               Berkeley National Laboratory).
             </p>
-          </div>
+            <h3>Code and protocols</h3>
+            <div class="links method-links">
+              <a
+                href="https://github.com/jhendricks200/facility-change-monitor/blob/67d5ee87cc2d471c59e76fbf6df5e02c404e75de/monitor/detect.py"
+                >Detector code</a
+              ><a
+                href="https://github.com/jhendricks200/facility-change-monitor/blob/67d5ee87cc2d471c59e76fbf6df5e02c404e75de/docs/M2_PROTOCOL.md"
+                >Blind test protocol</a
+              ><a
+                href="https://github.com/jhendricks200/facility-change-monitor/blob/67d5ee87cc2d471c59e76fbf6df5e02c404e75de/docs/M3_CONSTRUCTION_PROTOCOL.md"
+                >Construction protocol</a
+              ><a
+                href="https://github.com/jhendricks200/facility-change-monitor/blob/67d5ee87cc2d471c59e76fbf6df5e02c404e75de/docs/M4_COMPARISON_PROTOCOL.md"
+                >Model protocol</a
+              >
+            </div>
+          </aside>
         </div>
 
         <nav class="view-pager" aria-label="Section navigation">
           <a href="#validation" data-nav="validation">Validation</a>
-          <a href="#overview" data-nav="overview">Back to Overview</a>
+          <a href="#reproduce" data-nav="reproduce">Reproduce results</a>
         </nav>
       </section>
 
       <section id="reproduce" class="view band" data-view="reproduce" hidden>
         <div class="section-head">
           <div>
-            <p class="eyebrow">Reproduce results</p>
-            <h2>Check the fire result</h2>
+            <h2>Reproducing the Eaton Fire result</h2>
           </div>
           <p>
             The saved prediction mask lets you check how much ground Prithvi flagged. Computing F1 also
@@ -672,7 +666,7 @@
         <div class="repro-grid">
           <div>
             <h3>Prithvi 300M</h3>
-            <p>Solar training &nbsp; / &nbsp; Eaton Fire evaluation</p>
+            <p>Trained on solar farms, evaluated on the Eaton Fire</p>
             <dl class="stats">
               <dt>Hardware</dt>
               <dd>NVIDIA L4</dd>
@@ -766,7 +760,7 @@ with np.load("out/m4/v5/flag_maps_300M.npz") as data:
     </main>
 
     <footer class="foot">
-      <span>Facility Change Monitor &nbsp; / &nbsp; John Hendricks</span
+      <span>Facility Change Monitor by John Hendricks</span
       ><span>Contains modified Copernicus Sentinel data, 2019 to 2026.</span
       ><a
         href="https://github.com/jhendricks200/facility-change-monitor/blob/67d5ee87cc2d471c59e76fbf6df5e02c404e75de/README.md"

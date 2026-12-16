@@ -164,7 +164,7 @@ function initRouter(data) {
     document.title =
       (name === "overview"
         ? ""
-        : $("navigation").querySelector("[aria-current]").textContent.trim().replace("< > ", "") + " | ") +
+        : $("navigation").querySelector("[aria-current]").textContent.trim() + " | ") +
       "Facility Change Monitor";
   }
   document.addEventListener("click", (e) => {
