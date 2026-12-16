@@ -9,7 +9,49 @@
       content="Detecting physical changes in free Sentinel-2 satellite imagery, estimating when they occurred, and scoring the method in the open."
     />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="data:," />
+    <link rel="canonical" href="https://satellite.johnh.ai/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Satellite Activity Monitor" />
+    <meta property="og:url" content="https://satellite.johnh.ai/" />
+    <meta property="og:title" content="Satellite Activity Monitor" />
+    <meta
+      property="og:description"
+      content="Detecting physical changes in free Sentinel-2 satellite imagery, comparing Prithvi models against per-pixel rules, and scoring the results in the open."
+    />
+    <meta property="og:image" content="https://satellite.johnh.ai/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Sentinel-2 July 2025 imagery of the Eaton Fire comparing the original detector (0.821 F1, 3,970 ha inside perimeter) with Prithvi 300M (0.002 F1, 4.5 ha inside perimeter)."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Satellite Activity Monitor" />
+    <meta
+      name="twitter:description"
+      content="Detecting physical changes in free Sentinel-2 satellite imagery, comparing Prithvi models against per-pixel rules, and scoring the results in the open."
+    />
+    <meta name="twitter:image" content="https://satellite.johnh.ai/og.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Sentinel-2 July 2025 imagery of the Eaton Fire comparing the original detector (0.821 F1, 3,970 ha inside perimeter) with Prithvi 300M (0.002 F1, 4.5 ha inside perimeter)."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Satellite Activity Monitor",
+        "url": "https://satellite.johnh.ai/",
+        "description": "Detecting physical changes in free Sentinel-2 satellite imagery, estimating when they occurred, and scoring the method in the open.",
+        "author": {
+          "@type": "Person",
+          "name": "John Hendricks",
+          "url": "https://johnh.ai/"
+        }
+      }
+    </script>
     <link rel="preload" href="fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="img/eaton_fire/after.jpg" as="image" />
@@ -83,7 +125,7 @@
         <div class="opening">
           <div class="opening-title">
             <h1>Detecting change<br />with Sentinel-2</h1>
-            <p class="byline">By John Hendricks</p>
+            <p class="byline">By <a href="https://johnh.ai/">John Hendricks</a></p>
           </div>
           <div class="intro">
             <p>
@@ -798,7 +840,7 @@ with np.load("out/m4/v5/flag_maps_300M.npz") as data:
     </main>
 
     <footer class="foot">
-      <span>Satellite Activity Monitor by John Hendricks</span
+      <span>Satellite Activity Monitor by <a href="https://johnh.ai/">John Hendricks</a></span
       ><span>Contains modified Copernicus Sentinel data, 2019 to 2026.</span
       ><a
         href="https://github.com/jhendricks200/satellite-activity-monitor/blob/main/README.md"
