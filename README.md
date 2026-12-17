@@ -1,5 +1,7 @@
 # Satellite Activity Monitor
 
+**[Live demo](https://satellite.johnh.ai/)** · Compare predictions on the Eaton Fire and explore satellite imagery over time.
+
 I built a change detector for Sentinel-2 imagery and tested whether a fine-tuned
 Earth observation model could replace it. **Prithvi 300M scored 0.848 F1
 on four unseen solar farms. With the same solar weights, it scored 0.002
@@ -19,7 +21,7 @@ The monitor estimates when the ground changed. Imagery alone cannot establish in
 Contains modified Copernicus Sentinel data (2019, 2025). These single scenes
 illustrate one farm. The scores below use composites.
 
-## Explore the saved results
+## Run the viewer locally
 
 From the repository root, serve the included viewer with Python 3.
 
