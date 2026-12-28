@@ -1,0 +1,574 @@
+{
+ "ran": "2026-12-28T21:11:01.224439+00:00",
+ "commit": "dc398d2b07dba5b59fc2ef50d63ca5fc4703369d",
+ "tracked_files_changed": [],
+ "code_sha256": {
+  "havana_test.py": "9204baa2e712a84dda44dba5e03ee10edf43b84b6b510294e179263f482cbddc",
+  "monitor/pair.py": "43ff499fd8bd14e78f443ed97632debabde9a3d4c43ff47e249f0298ff72a0fd",
+  "monitor/detect.py": "60b4cad65bc298227461830c56452ab66127f40b0a641f5cd414ebed2c2a6219",
+  "monitor/imagery.py": "47bc464448da3fa2f95eac789c9cfdde22fbc9305fe5a6dc214d88f87137e8d6",
+  "monitor/composite.py": "f18fd0c9ce98324127b06a95bf25c785a412ea45c947f781fc2ab533439d5e55",
+  "run.py": "c8d80df7403dc7cbaa69152bf6776a358f9619a13793315d1e77e3ac8bfd5126"
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "rasterio": "1.5.2"
+ },
+ "before_scenes": {
+  "pair": {
+   "earth_search_id": "S2B_17QLF_20261223_0_L2A",
+   "copernicus_product": "S2B_MSIL2A_20261223T160659_N0513_R097_T17QLF_20261223T193525.SAFE",
+   "sensed": "2026-12-23T16:17:01.108000+00:00",
+   "listed": "2026-12-23T20:43:28.717Z",
+   "tile_cloud_percent": 20.563211,
+   "bad_share": {
+    "target": 0.0024,
+    "adjoining_yard": 0.205,
+    "control": 0.4372
+   },
+   "median_blue": {
+    "target": 0.107,
+    "control": 0.0624
+   },
+   "target_scl_counts": {
+    "4": 374,
+    "5": 1199,
+    "6": 78,
+    "8": 4
+   }
+  },
+  "clearpair": {
+   "earth_search_id": "S2C_17QLF_20261208_0_L2A",
+   "copernicus_product": "S2C_MSIL2A_20261208T160641_N0513_R097_T17QLF_20261208T193556.SAFE",
+   "sensed": "2026-12-08T16:16:58.310000+00:00",
+   "listed": "2026-12-08T21:04:32.521Z",
+   "tile_cloud_percent": 3.214531,
+   "bad_share": {
+    "target": 0.0,
+    "adjoining_yard": 0.0,
+    "control": 0.0
+   },
+   "median_blue": {
+    "target": 0.0744,
+    "control": 0.0399
+   },
+   "target_scl_counts": {
+    "4": 534,
+    "5": 1076,
+    "6": 45
+   }
+  }
+ },
+ "after_scene": {
+  "earth_search_id": "S2C_17QLF_20261228_0_L2A",
+  "copernicus_product": "S2C_MSIL2A_20261228T160701_N0513_R097_T17QLF_20261228T193636.SAFE",
+  "sensed": "2026-12-28T16:17:00.631000+00:00",
+  "listed": "2026-12-28T21:06:30.635Z",
+  "tile_cloud_percent": 28.204027,
+  "bad_share": {
+   "target": 0.0,
+   "adjoining_yard": 0.4101,
+   "control": 0.4516
+  },
+  "median_blue": {
+   "target": 0.0798,
+   "control": 0.0741
+  },
+  "target_scl_counts": {
+   "4": 410,
+   "5": 1193,
+   "6": 52
+  }
+ },
+ "reference_scenes_match": true,
+ "reference_stack_matches": true,
+ "results": {
+  "history_floor_on": {
+   "zones": {
+    "target_land": {
+     "pixels": 1585,
+     "pixels_seen": 1585,
+     "pixels_flagged": 212,
+     "hectares_flagged": 2.12,
+     "percent_flagged": 13.38
+    },
+    "target_water": {
+     "pixels": 70,
+     "pixels_seen": 70,
+     "pixels_flagged": 11,
+     "hectares_flagged": 0.11,
+     "percent_flagged": 15.71
+    },
+    "adjoining_yard_land": {
+     "pixels": 1504,
+     "pixels_seen": 1036,
+     "pixels_flagged": 252,
+     "hectares_flagged": 2.52,
+     "percent_flagged": 24.32
+    },
+    "adjoining_yard_water": {
+     "pixels": 3,
+     "pixels_seen": 1,
+     "pixels_flagged": 0,
+     "hectares_flagged": 0.0,
+     "percent_flagged": 0.0
+    },
+    "control_land": {
+     "pixels": 29296,
+     "pixels_seen": 13723,
+     "pixels_flagged": 2102,
+     "hectares_flagged": 21.02,
+     "percent_flagged": 15.32
+    },
+    "control_water": {
+     "pixels": 21005,
+     "pixels_seen": 15928,
+     "pixels_flagged": 93,
+     "hectares_flagged": 0.93,
+     "percent_flagged": 0.58
+    }
+   },
+   "quiet_highest_target_land_percent": 2.15,
+   "quiet_days_at_or_above": 0,
+   "quiet_days": 28,
+   "control_clear_share": 0.468,
+   "control_reportable": false,
+   "signal": null
+  },
+  "history_floor_off": {
+   "zones": {
+    "target_land": {
+     "pixels": 1585,
+     "pixels_seen": 1585,
+     "pixels_flagged": 313,
+     "hectares_flagged": 3.13,
+     "percent_flagged": 19.75
+    },
+    "target_water": {
+     "pixels": 70,
+     "pixels_seen": 70,
+     "pixels_flagged": 18,
+     "hectares_flagged": 0.18,
+     "percent_flagged": 25.71
+    },
+    "adjoining_yard_land": {
+     "pixels": 1504,
+     "pixels_seen": 1036,
+     "pixels_flagged": 296,
+     "hectares_flagged": 2.96,
+     "percent_flagged": 28.57
+    },
+    "adjoining_yard_water": {
+     "pixels": 3,
+     "pixels_seen": 1,
+     "pixels_flagged": 0,
+     "hectares_flagged": 0.0,
+     "percent_flagged": 0.0
+    },
+    "control_land": {
+     "pixels": 29296,
+     "pixels_seen": 13723,
+     "pixels_flagged": 2568,
+     "hectares_flagged": 25.68,
+     "percent_flagged": 18.71
+    },
+    "control_water": {
+     "pixels": 21005,
+     "pixels_seen": 15928,
+     "pixels_flagged": 171,
+     "hectares_flagged": 1.71,
+     "percent_flagged": 1.07
+    }
+   },
+   "quiet_highest_target_land_percent": 7.51,
+   "quiet_days_at_or_above": 0,
+   "quiet_days": 28,
+   "control_clear_share": 0.468,
+   "control_reportable": false,
+   "signal": null
+  },
+  "history_raw": {
+   "zones": {
+    "target_land": {
+     "pixels": 1585,
+     "pixels_seen": 1585,
+     "pixels_flagged": 404,
+     "hectares_flagged": 4.04,
+     "percent_flagged": 25.49
+    },
+    "target_water": {
+     "pixels": 70,
+     "pixels_seen": 70,
+     "pixels_flagged": 28,
+     "hectares_flagged": 0.28,
+     "percent_flagged": 40.0
+    },
+    "adjoining_yard_land": {
+     "pixels": 1504,
+     "pixels_seen": 1036,
+     "pixels_flagged": 369,
+     "hectares_flagged": 3.69,
+     "percent_flagged": 35.62
+    },
+    "adjoining_yard_water": {
+     "pixels": 3,
+     "pixels_seen": 1,
+     "pixels_flagged": 0,
+     "hectares_flagged": 0.0,
+     "percent_flagged": 0.0
+    },
+    "control_land": {
+     "pixels": 29296,
+     "pixels_seen": 13723,
+     "pixels_flagged": 3161,
+     "hectares_flagged": 31.61,
+     "percent_flagged": 23.03
+    },
+    "control_water": {
+     "pixels": 21005,
+     "pixels_seen": 15928,
+     "pixels_flagged": 425,
+     "hectares_flagged": 4.25,
+     "percent_flagged": 2.67
+    }
+   },
+   "quiet_highest_target_land_percent": 11.48,
+   "quiet_days_at_or_above": 0,
+   "quiet_days": 28,
+   "control_clear_share": 0.468,
+   "control_reportable": false,
+   "signal": null
+  },
+  "pair_floor_on": {
+   "zones": {
+    "target_land": {
+     "pixels": 1585,
+     "pixels_seen": 1585,
+     "pixels_flagged": 661,
+     "hectares_flagged": 6.61,
+     "percent_flagged": 41.7
+    },
+    "target_water": {
+     "pixels": 70,
+     "pixels_seen": 66,
+     "pixels_flagged": 20,
+     "hectares_flagged": 0.2,
+     "percent_flagged": 30.3
+    },
+    "adjoining_yard_land": {
+     "pixels": 1504,
+     "pixels_seen": 912,
+     "pixels_flagged": 473,
+     "hectares_flagged": 4.73,
+     "percent_flagged": 51.86
+    },
+    "adjoining_yard_water": {
+     "pixels": 3,
+     "pixels_seen": 1,
+     "pixels_flagged": 0,
+     "hectares_flagged": 0.0,
+     "percent_flagged": 0.0
+    },
+    "control_land": {
+     "pixels": 29296,
+     "pixels_seen": 9728,
+     "pixels_flagged": 4572,
+     "hectares_flagged": 45.72,
+     "percent_flagged": 47.0
+    },
+    "control_water": {
+     "pixels": 21005,
+     "pixels_seen": 9427,
+     "pixels_flagged": 5966,
+     "hectares_flagged": 59.66,
+     "percent_flagged": 63.29
+    }
+   },
+   "quiet_highest_target_land_percent": 14.38,
+   "quiet_days_at_or_above": 0,
+   "quiet_days": 27,
+   "control_clear_share": 0.332,
+   "control_reportable": false,
+   "signal": null
+  },
+  "pair_floor_off": {
+   "zones": {
+    "target_land": {
+     "pixels": 1585,
+     "pixels_seen": 1585,
+     "pixels_flagged": 708,
+     "hectares_flagged": 7.08,
+     "percent_flagged": 44.67
+    },
+    "target_water": {
+     "pixels": 70,
+     "pixels_seen": 66,
+     "pixels_flagged": 21,
+     "hectares_flagged": 0.21,
+     "percent_flagged": 31.82
+    },
+    "adjoining_yard_land": {
+     "pixels": 1504,
+     "pixels_seen": 912,
+     "pixels_flagged": 497,
+     "hectares_flagged": 4.97,
+     "percent_flagged": 54.5
+    },
+    "adjoining_yard_water": {
+     "pixels": 3,
+     "pixels_seen": 1,
+     "pixels_flagged": 0,
+     "hectares_flagged": 0.0,
+     "percent_flagged": 0.0
+    },
+    "control_land": {
+     "pixels": 29296,
+     "pixels_seen": 9728,
+     "pixels_flagged": 5144,
+     "hectares_flagged": 51.44,
+     "percent_flagged": 52.88
+    },
+    "control_water": {
+     "pixels": 21005,
+     "pixels_seen": 9427,
+     "pixels_flagged": 6265,
+     "hectares_flagged": 62.65,
+     "percent_flagged": 66.46
+    }
+   },
+   "quiet_highest_target_land_percent": 21.51,
+   "quiet_days_at_or_above": 0,
+   "quiet_days": 27,
+   "control_clear_share": 0.332,
+   "control_reportable": false,
+   "signal": null
+  },
+  "pair_reference_setting": {
+   "zones": {
+    "target_land": {
+     "pixels": 1585,
+     "pixels_seen": 1585,
+     "pixels_flagged": 29,
+     "hectares_flagged": 0.29,
+     "percent_flagged": 1.83
+    },
+    "target_water": {
+     "pixels": 70,
+     "pixels_seen": 66,
+     "pixels_flagged": 6,
+     "hectares_flagged": 0.06,
+     "percent_flagged": 9.09
+    },
+    "adjoining_yard_land": {
+     "pixels": 1504,
+     "pixels_seen": 912,
+     "pixels_flagged": 108,
+     "hectares_flagged": 1.08,
+     "percent_flagged": 11.84
+    },
+    "adjoining_yard_water": {
+     "pixels": 3,
+     "pixels_seen": 1,
+     "pixels_flagged": 0,
+     "hectares_flagged": 0.0,
+     "percent_flagged": 0.0
+    },
+    "control_land": {
+     "pixels": 29296,
+     "pixels_seen": 9728,
+     "pixels_flagged": 1212,
+     "hectares_flagged": 12.12,
+     "percent_flagged": 12.46
+    },
+    "control_water": {
+     "pixels": 21005,
+     "pixels_seen": 9427,
+     "pixels_flagged": 2877,
+     "hectares_flagged": 28.77,
+     "percent_flagged": 30.52
+    }
+   },
+   "quiet_highest_target_land_percent": 2.78,
+   "quiet_days_at_or_above": 1,
+   "quiet_days": 27,
+   "control_clear_share": 0.332,
+   "control_reportable": false,
+   "signal": null
+  },
+  "clearpair_floor_on": {
+   "zones": {
+    "target_land": {
+     "pixels": 1585,
+     "pixels_seen": 1585,
+     "pixels_flagged": 330,
+     "hectares_flagged": 3.3,
+     "percent_flagged": 20.82
+    },
+    "target_water": {
+     "pixels": 70,
+     "pixels_seen": 70,
+     "pixels_flagged": 23,
+     "hectares_flagged": 0.23,
+     "percent_flagged": 32.86
+    },
+    "adjoining_yard_land": {
+     "pixels": 1504,
+     "pixels_seen": 1036,
+     "pixels_flagged": 418,
+     "hectares_flagged": 4.18,
+     "percent_flagged": 40.35
+    },
+    "adjoining_yard_water": {
+     "pixels": 3,
+     "pixels_seen": 1,
+     "pixels_flagged": 0,
+     "hectares_flagged": 0.0,
+     "percent_flagged": 0.0
+    },
+    "control_land": {
+     "pixels": 29296,
+     "pixels_seen": 13723,
+     "pixels_flagged": 5876,
+     "hectares_flagged": 58.76,
+     "percent_flagged": 42.82
+    },
+    "control_water": {
+     "pixels": 21005,
+     "pixels_seen": 15928,
+     "pixels_flagged": 15544,
+     "hectares_flagged": 155.44,
+     "percent_flagged": 97.59
+    }
+   },
+   "quiet_highest_target_land_percent": 14.38,
+   "quiet_days_at_or_above": 0,
+   "quiet_days": 27,
+   "control_clear_share": 0.468,
+   "control_reportable": false,
+   "signal": null
+  },
+  "clearpair_floor_off": {
+   "zones": {
+    "target_land": {
+     "pixels": 1585,
+     "pixels_seen": 1585,
+     "pixels_flagged": 464,
+     "hectares_flagged": 4.64,
+     "percent_flagged": 29.27
+    },
+    "target_water": {
+     "pixels": 70,
+     "pixels_seen": 70,
+     "pixels_flagged": 23,
+     "hectares_flagged": 0.23,
+     "percent_flagged": 32.86
+    },
+    "adjoining_yard_land": {
+     "pixels": 1504,
+     "pixels_seen": 1036,
+     "pixels_flagged": 479,
+     "hectares_flagged": 4.79,
+     "percent_flagged": 46.24
+    },
+    "adjoining_yard_water": {
+     "pixels": 3,
+     "pixels_seen": 1,
+     "pixels_flagged": 0,
+     "hectares_flagged": 0.0,
+     "percent_flagged": 0.0
+    },
+    "control_land": {
+     "pixels": 29296,
+     "pixels_seen": 13723,
+     "pixels_flagged": 6515,
+     "hectares_flagged": 65.15,
+     "percent_flagged": 47.48
+    },
+    "control_water": {
+     "pixels": 21005,
+     "pixels_seen": 15928,
+     "pixels_flagged": 15598,
+     "hectares_flagged": 155.98,
+     "percent_flagged": 97.93
+    }
+   },
+   "quiet_highest_target_land_percent": 21.51,
+   "quiet_days_at_or_above": 0,
+   "quiet_days": 27,
+   "control_clear_share": 0.468,
+   "control_reportable": false,
+   "signal": null
+  },
+  "clearpair_reference_setting": {
+   "zones": {
+    "target_land": {
+     "pixels": 1585,
+     "pixels_seen": 1585,
+     "pixels_flagged": 1,
+     "hectares_flagged": 0.01,
+     "percent_flagged": 0.06
+    },
+    "target_water": {
+     "pixels": 70,
+     "pixels_seen": 70,
+     "pixels_flagged": 0,
+     "hectares_flagged": 0.0,
+     "percent_flagged": 0.0
+    },
+    "adjoining_yard_land": {
+     "pixels": 1504,
+     "pixels_seen": 1036,
+     "pixels_flagged": 146,
+     "hectares_flagged": 1.46,
+     "percent_flagged": 14.09
+    },
+    "adjoining_yard_water": {
+     "pixels": 3,
+     "pixels_seen": 1,
+     "pixels_flagged": 0,
+     "hectares_flagged": 0.0,
+     "percent_flagged": 0.0
+    },
+    "control_land": {
+     "pixels": 29296,
+     "pixels_seen": 13723,
+     "pixels_flagged": 2655,
+     "hectares_flagged": 26.55,
+     "percent_flagged": 19.35
+    },
+    "control_water": {
+     "pixels": 21005,
+     "pixels_seen": 15928,
+     "pixels_flagged": 14260,
+     "hectares_flagged": 142.6,
+     "percent_flagged": 89.53
+    }
+   },
+   "quiet_highest_target_land_percent": 2.78,
+   "quiet_days_at_or_above": 8,
+   "quiet_days": 27,
+   "control_clear_share": 0.468,
+   "control_reportable": false,
+   "signal": null
+  }
+ },
+ "files_sha256": {
+  "after_bands.npy": "1e1f06cecc5361549174c06c00489ebb327205653189b9139a08538d780370c4",
+  "after_scl.npy": "43952dbebee3a71f053de35fd9c983c812b6bb8d1d553e2c971627661008d79e",
+  "clearpair_before_bands.npy": "b2cb308f7b73b534dea22bd8b2c14d3bf69970cd38c0038592f881e9bbfd22af",
+  "clearpair_before_scl.npy": "619a6624e940de9994f4ef871fcdb7e972c3e7bf3f69acf18e3b97ef87c6bb59",
+  "clearpair_floor_off.npy": "8d9f7aae106e883a5e9c78227925fea65a1cc8872efbb51a190183ca220a6257",
+  "clearpair_floor_on.npy": "1e4f24f3cf96386b439485f9d805df105cbe6796786b0acddd564ce9234afddb",
+  "clearpair_reference_setting.npy": "c7366b4a056c8796a05068748f866220f6e41ea68c6d501ee59ab6cb3a6a006c",
+  "history_floor_off.npy": "be0250ba6401d504aa80056977210f23f9f4592a26e2597eed53a3bf87bc6a80",
+  "history_floor_on.npy": "0edafa2fc1a890c8eb145858b6c39438b631f5be9996811a3aa407b8e9a81c02",
+  "history_raw.npy": "d596df3131d5c9ddcf9c784f044d7bb93d2cb65f9f42dfce021ae1cf44b520c2",
+  "pair_before_bands.npy": "462dd54af1f91355dbf1c5a11bcb9cf75db48a64d5d0705fa79108a901bf123e",
+  "pair_before_scl.npy": "3816934af0ba9f991dfb38feff0187478a46354a2e0762c2809865187c3131e9",
+  "pair_floor_off.npy": "1f50c92851872bf918000d037dce7efd02162d6aaf4af94f920767bdecd5b904",
+  "pair_floor_on.npy": "b52378f9b29862ed6503886acdcce534bd2f10c7cc732fde6742b8204fd3cb60",
+  "pair_reference_setting.npy": "77ddc1a51cba458c90876a286148263ea21b31a9e374472fdf553fb8c6d636f3"
+ }
+}

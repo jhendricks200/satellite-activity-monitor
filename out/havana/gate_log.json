@@ -1,0 +1,27 @@
+{
+ "checked": "2026-12-28T21:10:53.800265+00:00",
+ "scenes": [
+  {
+   "earth_search_id": "S2C_17QLF_20261228_0_L2A",
+   "copernicus_product": "S2C_MSIL2A_20261228T160701_N0513_R097_T17QLF_20261228T193636.SAFE",
+   "sensed": "2026-12-28T16:17:00.631000+00:00",
+   "listed": "2026-12-28T21:06:30.635Z",
+   "tile_cloud_percent": 28.204027,
+   "bad_share": {
+    "target": 0.0,
+    "adjoining_yard": 0.4101,
+    "control": 0.4516
+   },
+   "median_blue": {
+    "target": 0.0798,
+    "control": 0.0741
+   },
+   "target_scl_counts": {
+    "4": 410,
+    "5": 1193,
+    "6": 52
+   },
+   "passed": true
+  }
+ ]
+}
