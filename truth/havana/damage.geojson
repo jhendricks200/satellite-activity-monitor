@@ -1,0 +1,236 @@
+{
+  "type": "FeatureCollection",
+  "name": "Havana | 2026-12-28 | visible structural damage",
+  "coverage": "Partial in both yards. Polygons outline affected buildings or roof bays. Unlabelled areas have unknown damage status. The frozen grader still scores all clear land in both yards.",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HAV-01",
+        "damage_class": "collapse",
+        "zone": "target",
+        "source": "Planet Labs PBC, 2026-12-28 16:16:49 UTC, https://pal.planet.com/portals/eoaa36em/GeneralU.S.StrikesonCuba#5c8c5771-d1a3-4628-8518-c13774630559",
+        "evidence": "South of the green roof, the long grey roof immediately west of the small red roof in the August 24 image is gone on December 28. Light, irregular rubble fills its former footprint. The red roof remains visible.",
+        "planet_pair": "https://indianexpress.com/article/world/us-cuba-tensions-trump-strike-before-and-after-satellite-images-what-attack-did-to-havanas-naval-shipyard-11024901/",
+        "osm_way": 427319629,
+        "osm_version": 1,
+        "osm_snapshot": "2026-12-27T21:21:36Z",
+        "footprint": "Full prestrike OpenStreetMap footprint, unchanged.",
+        "annotator": "OpenAI Codex, visual review",
+        "area_m2": 534.7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.3357067,
+              23.1435354
+            ],
+            [
+              -82.3358308,
+              23.1435245
+            ],
+            [
+              -82.3357918,
+              23.1431479
+            ],
+            [
+              -82.3356677,
+              23.1431588
+            ],
+            [
+              -82.3357067,
+              23.1435354
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HAV-02",
+        "damage_class": "collapse",
+        "zone": "target",
+        "source": "Airbus Defence and Space, Pléiades Neo, 2026-12-28, via Reuters and Infobae, https://www.infobae.com/america/america-latina/2026/12/29/la-habana-antes-y-despues-asi-quedo-el-astillero-naval-cubano-tras-la-operacion-militar-estadounidense/ | Planet Labs PBC, 2026-12-28 16:16:49 UTC, https://pal.planet.com/portals/eoaa36em/GeneralU.S.StrikesonCuba#5c8c5771-d1a3-4628-8518-c13774630559",
+        "evidence": "Of three parallel roofs visible on December 7, the westernmost has lost its continuous roof surface. Irregular debris extends along the bay between the surviving side edges on December 28. The eastern roof remains distinct.",
+        "planet_pair": "https://indianexpress.com/article/world/us-cuba-tensions-trump-strike-before-and-after-satellite-images-what-attack-did-to-havanas-naval-shipyard-11024901/",
+        "osm_way": 1134166154,
+        "osm_version": 1,
+        "osm_snapshot": "2026-12-27T21:21:36Z",
+        "footprint": "Western bay only. The mapped parent combines three roofs. The western edge and end lines follow OSM. The inner edge is estimated 11.5 m east along the end lines from prestrike roof proportions.",
+        "annotator": "OpenAI Codex, visual review",
+        "area_m2": 490.4
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.3346711,
+              23.1440264
+            ],
+            [
+              -82.334559094,
+              23.144034026
+            ],
+            [
+              -82.334590195,
+              23.144418044
+            ],
+            [
+              -82.3347022,
+              23.1444104
+            ],
+            [
+              -82.3346711,
+              23.1440264
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HAV-03",
+        "damage_class": "roof_damage",
+        "zone": "target",
+        "source": "Airbus Defence and Space, Pléiades Neo, 2026-12-28, via Reuters and Infobae, https://www.infobae.com/america/america-latina/2026/12/29/la-habana-antes-y-despues-asi-quedo-el-astillero-naval-cubano-tras-la-operacion-militar-estadounidense/",
+        "evidence": "The 7 December Airbus view shows a continuous middle roof. On 28 December a debris strip interrupts its western edge, with a distinct dark break bordered by bright fragments near midlength. The roof remains visible farther east. Planet does not resolve the break.",
+        "planet_pair": "https://indianexpress.com/article/world/us-cuba-tensions-trump-strike-before-and-after-satellite-images-what-attack-did-to-havanas-naval-shipyard-11024901/",
+        "osm_way": 1134166154,
+        "osm_version": 1,
+        "osm_snapshot": "2026-12-27T21:21:36Z",
+        "footprint": "Middle bay only. The eastern edge follows the OSM recess and continues to the north wall. Estimated width 11.5 m from the prestrike Airbus roof proportions. The gap to HAV-02 and the eastern bay are excluded.",
+        "annotator": "OpenAI Codex, visual review",
+        "area_m2": 488.3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.334496401,
+              23.144039717
+            ],
+            [
+              -82.3343844,
+              23.1440474
+            ],
+            [
+              -82.334401,
+              23.144252
+            ],
+            [
+              -82.334415204,
+              23.144429987
+            ],
+            [
+              -82.334527209,
+              23.144422343
+            ],
+            [
+              -82.334496401,
+              23.144039717
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HAV-04",
+        "damage_class": "roof_damage",
+        "zone": "target",
+        "source": "Airbus Defence and Space, Pléiades Neo, 2026-12-28, via Reuters and Infobae, https://www.infobae.com/america/america-latina/2026/12/29/la-habana-antes-y-despues-asi-quedo-el-astillero-naval-cubano-tras-la-operacion-militar-estadounidense/",
+        "evidence": "Airbus shows a new elongated opening with a bright irregular lip near the west end of the long northern roof on 28 December. The same roof surface is continuous on 7 December. Haze limits the Planet view.",
+        "planet_pair": "https://indianexpress.com/article/world/us-cuba-tensions-trump-strike-before-and-after-satellite-images-what-attack-did-to-havanas-naval-shipyard-11024901/",
+        "osm_way": 1134166150,
+        "osm_version": 1,
+        "osm_snapshot": "2026-12-27T21:21:36Z",
+        "footprint": "Northern crossbar of the L-shaped OSM building. The south eave is extended from the inside corner to the west wall. The separate south-running roof is excluded.",
+        "annotator": "OpenAI Codex, visual review",
+        "area_m2": 1087.1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.3354526,
+              23.1453674
+            ],
+            [
+              -82.335436791,
+              23.145182058
+            ],
+            [
+              -82.3352196,
+              23.1451979
+            ],
+            [
+              -82.3349223,
+              23.1452193
+            ],
+            [
+              -82.3349381,
+              23.1454045
+            ],
+            [
+              -82.3354526,
+              23.1453674
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "HAV-05",
+        "damage_class": "roof_damage",
+        "zone": "target",
+        "source": "Airbus Defence and Space, Pléiades Neo, 2026-12-28, via Reuters and Infobae, https://www.infobae.com/america/america-latina/2026/12/29/la-habana-antes-y-despues-asi-quedo-el-astillero-naval-cubano-tras-la-operacion-militar-estadounidense/ | Planet Labs PBC, 2026-12-28 16:16:49 UTC, https://pal.planet.com/portals/eoaa36em/GeneralU.S.StrikesonCuba#5c8c5771-d1a3-4628-8518-c13774630559",
+        "evidence": "Both 28 December views show a new opening across several roof panels at the northwest corner, with narrow dividers visible across the exposed area. The pale covering was continuous there in both prestrike views. A separate rectangle farther south is not the basis for this label.",
+        "planet_pair": "https://indianexpress.com/article/world/us-cuba-tensions-trump-strike-before-and-after-satellite-images-what-attack-did-to-havanas-naval-shipyard-11024901/",
+        "osm_way": 55214700,
+        "osm_version": 2,
+        "osm_snapshot": "2026-12-27T21:21:36Z",
+        "footprint": "Full prestrike OSM hall footprint. The visible loss is local to the western roof. The area is the building footprint, not the area of missing panels.",
+        "annotator": "OpenAI Codex, visual review",
+        "area_m2": 7441.9
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.33334,
+              23.146083
+            ],
+            [
+              -82.33423,
+              23.1461272
+            ],
+            [
+              -82.3342731,
+              23.1453918
+            ],
+            [
+              -82.3333832,
+              23.1453476
+            ],
+            [
+              -82.33334,
+              23.146083
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
