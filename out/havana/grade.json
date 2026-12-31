@@ -1,0 +1,374 @@
+{
+ "outlines_sha256": "1d53dbd8124f83da090095026e58e132b1269af3e8bc1b5e6005eed321eeae28",
+ "configurations": {
+  "history_floor_on": {
+   "precision": 0.028,
+   "recall": 0.13,
+   "f1": 0.046,
+   "false_positive_rate": 0.1789,
+   "hit_hectares": 0.1,
+   "false_alarm_hectares": 4.5,
+   "missed_hectares": 0.9,
+   "buildings": [
+    {
+     "id": "HAV-01",
+     "pixels_scored": 4,
+     "share_flagged": 0.0,
+     "found": false
+    },
+    {
+     "id": "HAV-02",
+     "pixels_scored": 7,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-03",
+     "pixels_scored": 5,
+     "share_flagged": 0.8,
+     "found": true
+    },
+    {
+     "id": "HAV-04",
+     "pixels_scored": 11,
+     "share_flagged": 0.18181818181818182,
+     "found": false
+    },
+    {
+     "id": "HAV-05",
+     "pixels_scored": 73,
+     "share_flagged": 0.0,
+     "found": false
+    }
+   ]
+  },
+  "history_floor_off": {
+   "precision": 0.034,
+   "recall": 0.21,
+   "f1": 0.059,
+   "false_positive_rate": 0.2332,
+   "hit_hectares": 0.2,
+   "false_alarm_hectares": 5.9,
+   "missed_hectares": 0.8,
+   "buildings": [
+    {
+     "id": "HAV-01",
+     "pixels_scored": 4,
+     "share_flagged": 0.5,
+     "found": true
+    },
+    {
+     "id": "HAV-02",
+     "pixels_scored": 7,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-03",
+     "pixels_scored": 5,
+     "share_flagged": 0.8,
+     "found": true
+    },
+    {
+     "id": "HAV-04",
+     "pixels_scored": 11,
+     "share_flagged": 0.18181818181818182,
+     "found": false
+    },
+    {
+     "id": "HAV-05",
+     "pixels_scored": 73,
+     "share_flagged": 0.0821917808219178,
+     "found": false
+    }
+   ]
+  },
+  "history_raw": {
+   "precision": 0.052,
+   "recall": 0.4,
+   "f1": 0.092,
+   "false_positive_rate": 0.2908,
+   "hit_hectares": 0.4,
+   "false_alarm_hectares": 7.3,
+   "missed_hectares": 0.6,
+   "buildings": [
+    {
+     "id": "HAV-01",
+     "pixels_scored": 4,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-02",
+     "pixels_scored": 7,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-03",
+     "pixels_scored": 5,
+     "share_flagged": 0.8,
+     "found": true
+    },
+    {
+     "id": "HAV-04",
+     "pixels_scored": 11,
+     "share_flagged": 0.18181818181818182,
+     "found": false
+    },
+    {
+     "id": "HAV-05",
+     "pixels_scored": 73,
+     "share_flagged": 0.3150684931506849,
+     "found": true
+    }
+   ]
+  },
+  "pair_floor_on": {
+   "precision": 0.032,
+   "recall": 0.36,
+   "f1": 0.058,
+   "false_positive_rate": 0.4581,
+   "hit_hectares": 0.4,
+   "false_alarm_hectares": 11.0,
+   "missed_hectares": 0.6,
+   "buildings": [
+    {
+     "id": "HAV-01",
+     "pixels_scored": 4,
+     "share_flagged": 0.5,
+     "found": true
+    },
+    {
+     "id": "HAV-02",
+     "pixels_scored": 7,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-03",
+     "pixels_scored": 5,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-04",
+     "pixels_scored": 11,
+     "share_flagged": 0.8181818181818182,
+     "found": true
+    },
+    {
+     "id": "HAV-05",
+     "pixels_scored": 73,
+     "share_flagged": 0.1780821917808219,
+     "found": false
+    }
+   ]
+  },
+  "pair_floor_off": {
+   "precision": 0.048,
+   "recall": 0.58,
+   "f1": 0.089,
+   "false_positive_rate": 0.4785,
+   "hit_hectares": 0.6,
+   "false_alarm_hectares": 11.5,
+   "missed_hectares": 0.4,
+   "buildings": [
+    {
+     "id": "HAV-01",
+     "pixels_scored": 4,
+     "share_flagged": 0.5,
+     "found": true
+    },
+    {
+     "id": "HAV-02",
+     "pixels_scored": 7,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-03",
+     "pixels_scored": 5,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-04",
+     "pixels_scored": 11,
+     "share_flagged": 0.8181818181818182,
+     "found": true
+    },
+    {
+     "id": "HAV-05",
+     "pixels_scored": 73,
+     "share_flagged": 0.4794520547945205,
+     "found": true
+    }
+   ]
+  },
+  "pair_reference_setting": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_positive_rate": 0.0572,
+   "hit_hectares": 0.0,
+   "false_alarm_hectares": 1.4,
+   "missed_hectares": 1.0,
+   "buildings": [
+    {
+     "id": "HAV-01",
+     "pixels_scored": 4,
+     "share_flagged": 0.0,
+     "found": false
+    },
+    {
+     "id": "HAV-02",
+     "pixels_scored": 7,
+     "share_flagged": 0.0,
+     "found": false
+    },
+    {
+     "id": "HAV-03",
+     "pixels_scored": 5,
+     "share_flagged": 0.0,
+     "found": false
+    },
+    {
+     "id": "HAV-04",
+     "pixels_scored": 11,
+     "share_flagged": 0.0,
+     "found": false
+    },
+    {
+     "id": "HAV-05",
+     "pixels_scored": 73,
+     "share_flagged": 0.0,
+     "found": false
+    }
+   ]
+  },
+  "clearpair_floor_on": {
+   "precision": 0.033,
+   "recall": 0.25,
+   "f1": 0.059,
+   "false_positive_rate": 0.2868,
+   "hit_hectares": 0.2,
+   "false_alarm_hectares": 7.2,
+   "missed_hectares": 0.8,
+   "buildings": [
+    {
+     "id": "HAV-01",
+     "pixels_scored": 4,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-02",
+     "pixels_scored": 7,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-03",
+     "pixels_scored": 5,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-04",
+     "pixels_scored": 11,
+     "share_flagged": 0.7272727272727273,
+     "found": true
+    },
+    {
+     "id": "HAV-05",
+     "pixels_scored": 73,
+     "share_flagged": 0.0136986301369863,
+     "found": false
+    }
+   ]
+  },
+  "clearpair_floor_off": {
+   "precision": 0.04,
+   "recall": 0.38,
+   "f1": 0.073,
+   "false_positive_rate": 0.359,
+   "hit_hectares": 0.4,
+   "false_alarm_hectares": 9.1,
+   "missed_hectares": 0.6,
+   "buildings": [
+    {
+     "id": "HAV-01",
+     "pixels_scored": 4,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-02",
+     "pixels_scored": 7,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-03",
+     "pixels_scored": 5,
+     "share_flagged": 1.0,
+     "found": true
+    },
+    {
+     "id": "HAV-04",
+     "pixels_scored": 11,
+     "share_flagged": 0.7272727272727273,
+     "found": true
+    },
+    {
+     "id": "HAV-05",
+     "pixels_scored": 73,
+     "share_flagged": 0.1917808219178082,
+     "found": false
+    }
+   ]
+  },
+  "clearpair_reference_setting": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_positive_rate": 0.0583,
+   "hit_hectares": 0.0,
+   "false_alarm_hectares": 1.5,
+   "missed_hectares": 1.0,
+   "buildings": [
+    {
+     "id": "HAV-01",
+     "pixels_scored": 4,
+     "share_flagged": 0.0,
+     "found": false
+    },
+    {
+     "id": "HAV-02",
+     "pixels_scored": 7,
+     "share_flagged": 0.0,
+     "found": false
+    },
+    {
+     "id": "HAV-03",
+     "pixels_scored": 5,
+     "share_flagged": 0.0,
+     "found": false
+    },
+    {
+     "id": "HAV-04",
+     "pixels_scored": 11,
+     "share_flagged": 0.0,
+     "found": false
+    },
+    {
+     "id": "HAV-05",
+     "pixels_scored": 73,
+     "share_flagged": 0.0,
+     "found": false
+    }
+   ]
+  }
+ }
+}
